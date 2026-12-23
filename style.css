@@ -106,10 +106,12 @@ button,.btn{font:400 1rem/1.4 var(--gothic);letter-spacing:.02em;min-height:48px
 .who{font-size:.9375rem;color:var(--sub);line-height:1.5}
 .who b{display:block;font:900 1.25rem/1.5 var(--mincho);letter-spacing:.04em;color:var(--seal)}
 .who+.sq{grid-template-columns:repeat(10,minmax(0,1fr))}
-.turn .min{font-size:1.125rem;line-height:1.6;margin-top:4px}
-.list{padding-left:1.3em}.list li+li{margin-top:4px}
-.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 8px}
-.kv dt{color:var(--sub);font-size:.9375rem}
+/* 事件の記録。罪名、求刑、事件番号を大きく見せる */
+.record{border-top:1px solid var(--ink)}
+.record>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 16px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.record dt{color:var(--sub);font-size:.9375rem;line-height:1.5}.record dd{text-wrap:pretty}
+.record .b{padding:12px 0}.record .b dd{font:900 clamp(1.25rem,5.8vw,1.625rem)/1.45 var(--mincho);letter-spacing:.03em}
+.record dd span:not(.ph){display:block;font:400 .9375rem/1.6 var(--gothic);letter-spacing:.02em;color:var(--sub)}
 .folds details{border-bottom:1px solid var(--line)}
 summary{min-height:48px;padding:8px 0;cursor:pointer;line-height:1.6;align-content:center}
 details>div{padding:0 0 16px}
@@ -117,7 +119,6 @@ details.plain summary{min-height:44px;padding:4px 0;font-size:.9375rem}details.p
 textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:var(--ink);resize:vertical}
 .check{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
 .check input{width:24px;height:24px;flex:none;accent-color:var(--ink);margin:0}
-.nextcase{display:flex;gap:16px;align-items:center}
 
 /* 一覧と記録 */
 .rows{list-style:none;margin:0;padding:0}
@@ -133,7 +134,7 @@ textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;b
 .tri>span{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
 .tri b{font:900 1rem/1.5 var(--mincho)!important;color:var(--ink)}.tri .real b{color:var(--seal)}
 .cmp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 16px}
-.cmp dt{color:var(--sub);font-size:.9375rem}.cmp dd,.kv dd{text-wrap:pretty}.cmp dd{font-family:var(--mincho);font-weight:600;line-height:1.6}
+.cmp dt{color:var(--sub);font-size:.9375rem}.cmp dd{text-wrap:pretty}.cmp dd{font-family:var(--mincho);font-weight:600;line-height:1.6}
 @media (min-width:600px){main{padding:0 24px}.bar,.dock{margin:0 -24px;padding-left:24px;padding-right:24px}h1{font-size:1.875rem}}
 
 /* 判決のすぐ下 */
