@@ -135,3 +135,7 @@ textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;b
 .cmp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 16px}
 .cmp dt{color:var(--sub);font-size:.9375rem}.cmp dd,.kv dd{text-wrap:pretty}.cmp dd{font-family:var(--mincho);font-weight:600;line-height:1.6}
 @media (min-width:600px){main{padding:0 24px}.bar,.dock{margin:0 -24px;padding-left:24px;padding-right:24px}h1{font-size:1.875rem}}
+
+/* 判決のすぐ下 */
+.first{font-family:var(--mincho);font-weight:600;font-size:1.125rem;line-height:1.7}
+.doc{display:inline-flex;align-items:center;min-height:44px}
