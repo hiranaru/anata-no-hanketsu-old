@@ -8,7 +8,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
-  "version": "2026-12-23-9",
+  "version": "2026-12-23-10",
   "files": [
     {
       "id": "conflict",
@@ -1171,19 +1171,21 @@ window.CASE_DATA = {
       "year": 1995,
       "instance": "一審",
       "reasonHeavier": [
-        "患者本人の意思表示がなかった"
+        "余命がわずかでも、命を違法に絶ったことに変わりはない",
+        "末期医療への信頼を損なうおそれがある"
       ],
       "reasonLighter": [
         "家族から強く求められていた",
         "医師一人に負担が集中していた",
-        "懲戒解雇された"
+        "懲戒解雇された",
+        "家族は処罰を望んでいない"
       ],
       "source": {
         "type": "court",
         "url": "https://square.umin.ac.jp/endoflife/shiryo/pdf/shiryo03/04/312.pdf"
       },
       "checks": {
-        "facts": "none",
+        "facts": "ai",
         "human": null,
         "finality": null
       }
