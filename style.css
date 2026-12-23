@@ -88,7 +88,9 @@ button,.btn{font:400 1rem/1.4 var(--gothic);letter-spacing:.02em;min-height:48px
 .kinds button{flex:1 1 auto;min-height:44px;min-width:44px;padding:4px 8px;font-size:.9375rem}
 .kinds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .act{margin-top:8px;background:var(--bg)}
-@media (min-width:560px){.cells{grid-template-columns:repeat(10,minmax(0,1fr))}}
+/* 21年以上を選べる事件は、1段を6マスにして高さを抑える */
+.cells.many{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px}
+@media (min-width:560px){.cells,.cells.many{grid-template-columns:repeat(10,minmax(0,1fr))}}
 
 /* 結果：あなたの刑と実際の判決を左右に並べる。マスの大きさは同じ */
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5em,100%),1fr));gap:24px 24px;align-items:start}

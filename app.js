@@ -7,8 +7,6 @@ const KIND = { acquittal:'無罪', fine:'罰金', suspended:'執行猶予付き'
 const esc = s => String(s ?? '不明').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cases = D.cases.filter(c => C.SHOW_UNCHECKED || (c.checks.human && c.checks.finality));
 const byId = Object.fromEntries(cases.map(c => [c.id, c]));
-const files = D.files.map(f => ({ ...f, open: f.caseIds.filter(id => byId[id]) })).filter(f => f.open.length);
-const fileOf = c => files.find(f => f.id === c.fileId);
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 記録 ---------- */
@@ -51,16 +49,15 @@ const MEAN = {
   suspended: ['執行猶予', '有罪ですが、すぐには刑務所に入りません。決められた期間、新しい罪を犯さずに過ごせば、入らずに済みます。3年までの懲役に付けられます。'],
   life: ['無期懲役', '期間を決めずに、刑務所に入る刑です。10年たつと、仮に出ることを審査できるようになります。'],
   death: ['死刑', '命を奪う刑です。'],
-  fine: ['罰金', '国にお金を払う刑です。'],
   acquittal: ['無罪', '罪になりません。証拠が足りず、罪を犯したと言い切れない時も、無罪になります。']
 };
-const TIP = { suspended: 'すぐには刑務所に入らない（3年まで）', life: '期間を決めずに刑務所に入る', fine: 'お金を払う', acquittal: '罪にならない', prison: '刑務所に入る' };
+const TIP = { suspended: 'すぐには刑務所に入らない（3年まで）', life: '期間を決めずに刑務所に入る', acquittal: '罪にならない', prison: '刑務所に入る' };
 /* 判決画面の下に出す相談先 */
 const HELP = {
   care: '介護の相談先：お住まいの地域の地域包括支援センター',
   child: '子どもの虐待の相談先：児童相談所（電話 189）',
   sexual: '性犯罪や性暴力の相談先：ワンストップ支援センター（電話 #8891）',
-  hard: '性犯罪や性暴力の相談先：ワンストップ支援センター（電話 #8891）'
+  wish: 'つらい気持ちを話せる相談先：よりそいホットライン（電話 0120-279-338、24時間）'
 };
 const WORD = {
   suspended: c => `すぐには刑務所に入りません。${c.answer.probationYears}年間、新しい罪を犯さずに過ごせば、入らずに済みます。`,
@@ -93,8 +90,8 @@ const board = (c, start) => {
   return {
     get value() { return cur ? cur.kind + (cur.m ? '-' + cur.m : '') : null; },
     html: `<div class="now"><b id="now" aria-live="polite"></b><span id="tip"></span></div>
-      <div class="cells" role="group" aria-label="懲役の年数。1マスが1年">${cells.map(n => `<button type="button" class="cell" data-n="${n}" aria-label="${n}年"${n < min ? ' disabled' : ''}>${n}</button>`).join('')}</div>
-      <div class="kinds" role="group" aria-label="ほかの刑">${[['acquittal', '無罪', 1], ['fine', '罰金', r.fine], ['suspended', '執行猶予', r.suspended], ['life', '無期', r.life], ['death', '死刑', r.death]].filter(x => x[2]).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>`,
+      <div class="cells${max > 20 ? ' many' : ''}" role="group" aria-label="懲役の年数。1マスが1年">${cells.map(n => `<button type="button" class="cell" data-n="${n}" aria-label="${n}年"${n < min ? ' disabled' : ''}>${n}</button>`).join('')}</div>
+      <div class="kinds" role="group" aria-label="ほかの刑">${[['acquittal', '無罪', 1], ['suspended', '執行猶予', r.suspended], ['life', '無期', r.life], ['death', '死刑', r.death]].filter(x => x[2]).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>`,
     bind(root, onChange) {
       const now = root.querySelector('#now'), tip = root.querySelector('#tip');
       const paint = () => {
@@ -134,23 +131,22 @@ const answer = (c, k) => {
 let fresh = null;
 
 /* ---------- 画面 ---------- */
-let allFiles = false;
+let shown = 8;
+const main = t => t.replace(/（.*$/, '');
 const home = () => {
-  const mid = cases.find(c => progress(c.id) > 0 && !done(c.id)), first = files.flatMap(f => f.open).find(id => !done(id));
-  const to = mid || byId[first], upto = Math.max(2, files.findIndex(f => f.open.some(id => !done(id))) + 1), list = allFiles ? files : files.slice(0, upto);
+  const mid = cases.find(c => progress(c.id) > 0 && !done(c.id)), to = mid || cases.find(c => !done(c.id)), last = to ? cases.indexOf(to) + 1 : 0, n = Math.max(shown, Math.min(cases.length, last + 3)), list = cases.slice(0, n);
   show(`<div class="grow"><header class="hero"><h1 aria-label="あなたの判決">${A.logo}</h1>${A.court}
-      <div class="cta">${to ? `<a class="btn main" href="#case-${to.id}">${mid ? '続きから読む' : done(files[0].open[0]) ? '次の事件を読む' : '最初の事件を読む'}</a>` : '<a class="btn main" href="#records">わたしの記録を見る</a>'}</div></header>
+      <div class="cta">${to ? `<a class="btn main" href="#case-${to.id}">${mid ? '続きから読む' : cases.some(c => done(c.id)) ? '次の事件を読む' : '最初の事件を読む'}</a>` : '<a class="btn main" href="#records">わたしの記録を見る</a>'}</div></header>
     <p class="how gap32">まず、事件の見出しだけを読んで、刑を決めます。次に、くわしい事情を3つ読みます。考えが変わったら、刑を変えます。最後に、実際の判決と見比べます。</p>
     <p class="how gap16">${cases.length}件とも、日本の裁判所で判決が出た実際の事件です。どの事件も、最後に判決文を読めます。</p>
-    ${saveNote()}
-    <div class="gap48">${list.map(f => `<section aria-labelledby="f-${f.id}"><h2 id="f-${f.id}">${esc(f.title)}</h2>
-      <ul class="rows gap8">${f.open.map(id => { const c = byId[id], r = rec(id);
-        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body">${f.famous || c.source.show ? `<span class="sub">${esc(c.source.listName || c.source.known)}</span>` : ''}<b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
-      ${f.open.length === 3 && f.open.every(done) ? `<li><a class="row" href="#file-${f.id}"><span class="body"><b>3件の判決を並べて読む</b></span>${A.next}</a></li>` : ''}</ul></section>`).join('')}</div>
-    ${list.length < files.length ? '<button type="button" class="wide gap24" id="more">もっと見る</button>' : ''}
+    ${to ? '' : `<p class="how gap16">${cases.length}件を全部読みました。</p>`}${saveNote()}
+    <section class="gap48" aria-labelledby="list"><h2 id="list">事件の一覧</h2>
+      <ul class="rows gap8">${list.map(c => { const r = rec(c.id);
+        return `<li><a class="row" href="#case-${c.id}">${A.ex[c.id] || ''}<span class="body">${c.source.show ? `<span class="sub">${esc(c.source.known)}</span>` : ''}<b>${esc(c.headline)}</b>${done(c.id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(main(c.answer.display))}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}</ul></section>
+    ${n < cases.length ? `<button type="button" class="wide gap24" id="more">もっと見る</button>` : ''}
     <div class="two gap48"><a class="btn" href="#records">わたしの記録</a><a class="btn" href="#about">このサイトについて</a></div></div>`);
   const more = document.getElementById('more');
-  if (more) more.addEventListener('click', () => { const y = scrollY; allFiles = true; home(); scrollTo(0, y); app.querySelectorAll('.rows')[upto].querySelector('a').focus({ preventScroll: true }); });
+  if (more) more.addEventListener('click', () => { const y = scrollY; shown = n + 10; home(); scrollTo(0, y); app.querySelectorAll('.row')[n].focus({ preventScroll: true }); });
 };
 
 /* 読む前の注意。内容の重さに合わせて、種類ごとに1回だけ出す */
@@ -159,9 +155,11 @@ const WARN = {
   child: '幼い子どもや小学生が亡くなった実際の事件',
   sexual: '性暴力の実際の事件',
   youth: '10代の少年が起こした、つらい内容を含む実際の事件',
-  hard: '家庭の中の、つらい内容を含む実際の事件'
+  captive: '子どもが長い間閉じ込められた、実際の事件',
+  captive2: '人が閉じ込められて亡くなった、実際の事件',
+  wish: '重い病気の人の死をめぐる、つらい内容を含む実際の事件'
 };
-const kindOf = c => c.care || (fileOf(c).death ? 'death' : '');
+const kindOf = c => c.care;
 const notice = (kind, next) => {
   show(`${top()}<div class="grow"><h1 class="gap16">読む前に</h1><p class="read gap16">ここから先は、${WARN[kind]}を扱います。読みたくない時は、一覧へ戻って、ほかの事件を選んでください。</p></div>
     <div class="bar"><button type="button" class="main" id="ok">読む</button></div>`, '読む前に');
@@ -176,7 +174,7 @@ const past = (c, n, body) => show(`${top(n, n ? `case-${c.id}-${n - 1}` : '')}<d
 const play = (c, n) => {
   const told = [c.headline, ...c.facts.map(f => f.text)].slice(0, n + 1), now = told.pop();
   const body = `${told.length ? `<div class="told">${told.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : A.ex[c.id] || ''}
-    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。${fileOf(c).famous || c.source.show ? (c.source.listName ? '' : `「${esc(c.source.known)}」と呼ばれています。`) : ''}</p>` + law(c)}`;
+    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。${c.source.show ? `「${esc(c.source.known)}」と呼ばれています。` : ''}</p>` + law(c)}`;
   if (progress(c.id) > n) return past(c, n, body);
   if (!n) started[c.id] = started[c.id] || Date.now();
   const before = n ? rec(c.id).a[n - 1] : null, b = board(c, before);
@@ -205,7 +203,8 @@ const reveal = () => {
   setTimeout(() => box.classList.remove('wait'), 300 + sq.length * gap + 200);
 };
 
-const nextOf = c => { const o = fileOf(c).open, i = o.indexOf(c.id); const id = [...o.slice(i + 1), ...o.slice(0, i)].find(x => !done(x)); return id ? byId[id] : null; };
+/* 次の事件。終わりまで行ったら、読んでいない事件へ戻る */
+const nextOf = c => { const i = cases.indexOf(c); return [...cases.slice(i + 1), ...cases.slice(0, i)].find(x => !done(x.id)); };
 const shareText = (c, mine) => [c.headline, ...(mine ? [`私の刑は、${label(rec(c.id).a[3])}。`] : []), 'あなたなら、どんな刑にしますか。',
   ...(C.SITE_URL ? [C.SITE_URL.replace(/#.*$/, '') + '#case-' + c.id] : [])].join('\n');
 const copy = async (area, msg) => {
@@ -215,7 +214,7 @@ const copy = async (area, msg) => {
 };
 
 const result = c => {
-  const r = rec(c.id), mine = r.a[3], f = fileOf(c), nx = nextOf(c), all = f.open.length === 3 && f.open.every(done);
+  const r = rec(c.id), mine = r.a[3], nx = nextOf(c);
   const src = c.source, umin = src.host === 'umin', [real, first] = c.answer.display.replace('）', '').split('（');
   const row = (t, v, note, big) => `<div${big ? ' class="b"' : ''}><dt>${t}</dt><dd>${v}${note ? `<span>${note}</span>` : ''}</dd></div>`;
   show(`${top(4)}<div class="grow"><h1 class="read gap8">${esc(c.headline)}</h1>
@@ -228,16 +227,17 @@ const result = c => {
     <p class="gap8">${esc(c.why)}</p>${c.ground && !c.after ? `<p class="gap16">${GROUND[c.ground]}</p>` : ''}
     ${c.after ? `<h3 class="gap24">${esc(c.afterTitle || '心神喪失とは')}</h3><p class="gap8">${esc(c.after)}</p>` : ''}</section>
   <section class="gap48"><h2>裁判の記録</h2><dl class="record gap16">
-    ${src.known ? row('呼び名', esc(src.known)) : ''}${row('裁判所', esc(c.record.court) + (c.record.court === '最高裁判所' ? '' : `（${esc(c.instance.replace('（再審）', ''))}）`))}${row('判決の日', day(c.record.date))}${row('法律で決められた刑', esc(c.lawRange))}</dl>
+    ${src.known ? row('呼び名', esc(src.known)) : ''}${row('裁判所', esc(c.record.court) + (c.record.court === '最高裁判所' ? '' : `（${esc(c.instance.replace('（再審）', ''))}）`))}${row('判決の日', day(c.record.date))}${c.final ? row('そのあと', esc(c.final)) : ''}${row('法律で決められた刑', esc(c.lawRange))}</dl>
     <a class="btn wide gap16" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">判決文を読む（${umin ? '大学病院のネットワークUMIN' : '裁判所のサイト'}、PDF）</a>
+    ${src.wiki ? `<a class="btn wide gap8" href="https://ja.wikipedia.org/wiki/${encodeURIComponent(src.wiki)}" target="_blank" rel="noopener noreferrer">Wikipediaで読む</a>` : ''}
     ${umin ? '' : '<p class="sub gap8">開けない時は、<a href="https://www.courts.go.jp/hanrei/search1/index.html" target="_blank" rel="noopener noreferrer">裁判所の裁判例検索</a>で、事件番号から探せます。</p>'}
-    ${c.checks.human && c.checks.finality ? `<p class="sub gap8">${esc(c.checks.human)}に、人が判決文と照合しました。</p>` : '<p class="sub gap8">このページの内容は、人による照合前です。誤りがある可能性があります。</p>'}</section>
+    ${c.checks.human && c.checks.finality ? `<p class="sub gap8">${esc(c.checks.human)}に、人が判決文と照合しました。</p>` : `<p class="sub gap8">このページの文は、判決文をもとにAIが短くまとめたものです。間違いを見つけた時は、<a href="mailto:${esc(C.CONTACT)}">メールでお知らせください</a>。</p>`}</section>
   <section class="folds">
     <details><summary>この事件をシェア</summary><div><label for="share-text">シェアする文</label><textarea id="share-text" class="gap8" readonly></textarea>
     <label class="check"><input type="checkbox" id="share-mine" checked>自分の刑も入れる</label><button type="button" id="share-go">${navigator.share ? 'シェアする' : '文をコピー'}</button><p id="share-msg" class="sub gap8" aria-live="polite"></p></div></details>
-    ${HELP[c.care || c.fileId] ? `<p class="gap24">${HELP[c.care || c.fileId]}</p>` : ''}</section>
+    ${HELP[c.help] ? `<p class="gap24">${HELP[c.help]}</p>` : ''}</section>
   </div>
-  <div class="bar"><a class="btn main" href="#${nx ? 'case-' + nx.id : all ? 'file-' + f.id : 'home'}">${nx ? '次の事件を読む' : all ? '3件の判決を並べて読む' : '一覧へ戻る'}</a></div>`, c.title);
+  <div class="bar"><a class="btn main" href="#${nx ? 'case-' + nx.id : 'records'}">${nx ? '次の事件を読む' : 'わたしの記録を見る'}</a></div>`, c.title);
   if (fresh === c.id) { fresh = null; reveal(); }
   const area = document.getElementById('share-text'), box = document.getElementById('share-mine'), msg = document.getElementById('share-msg');
   const fill = () => { area.value = shareText(c, box.checked); }; fill(); box.addEventListener('change', fill);
@@ -247,21 +247,10 @@ const result = c => {
   });
 };
 
-const compare = f => {
-  if (!(f.open.length === 3 && f.open.every(done))) return go('home');
-  const cs = f.open.map(id => byId[id]), next = files.find(g => g.id !== f.id && g.open.some(id => !done(id)));
-  const block = (t, v) => `<section><h2>${esc(t)}</h2><dl class="cmp gap8">${cs.map((c, i) => `<dt>${esc(c.title)}</dt><dd>${esc(v[i])}</dd>`).join('')}</dl></section>`;
-  show(`${top()}<div class="grow"><h1 class="gap8">${esc(f.title)}</h1>
-    <section class="gap24"><h2>実際の判決</h2>${cs.map(c => `<p class="who gap16">${esc(c.title)}<b>${esc(c.answer.display)}</b></p>${squares(actualKey(c), 'real')}`).join('')}</section>
-    ${block('あなたの刑', cs.map(c => label(rec(c.id).a[3])))}${block('求刑（検察官が求めた刑）', cs.map(req))}${f.compare.map(r => block(r.label, r.values)).join('')}
-    <p class="gap48">裁判所が、この3件を比べて判断したわけではありません。</p><p class="gap8">ここで一区切りです。</p></div>
-    <div class="bar"><a class="btn main" href="#${next ? 'case-' + next.open.find(id => !done(id)) : 'records'}">${next ? '次の3件を読む' : 'わたしの記録を見る'}</a></div>`, f.title);
-};
-
 const records = () => {
-  const cs = files.flatMap(f => f.open).filter(done).map(id => byId[id]);
+  const cs = cases.filter(c => done(c.id));
   show(`${top()}<div class="grow"><h1>わたしの記録</h1>${saveNote()}
-    ${cs.length ? `<ul class="rows gap16">${cs.map(c => { const a = rec(c.id).a; return `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${esc(c.title)}</b><span class="tri"><span>あなたの刑<b>${esc(label(a[3]))}</b></span><span class="real">実際の判決<b>${esc(c.answer.display)}</b></span></span></span>${A.next}</a></li>`; }).join('')}</ul>` : '<p class="gap16">事件を1件読むと、ここに並びます。</p>'}
+    ${cs.length ? `<ul class="rows gap16">${cs.map(c => { const a = rec(c.id).a; return `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${esc(c.title)}</b><span class="tri"><span>あなたの刑<b>${esc(label(a[3]))}</b></span><span class="real">実際の判決<b>${esc(main(c.answer.display))}</b></span></span></span>${A.next}</a></li>`; }).join('')}</ul>` : '<p class="gap16">事件を1件読むと、ここに並びます。</p>'}
     ${C.TEST_MODE ? `<section class="gap48"><h2>テストの記録</h2><textarea id="log" class="gap8" readonly aria-label="テストの記録"></textarea><button type="button" id="log-copy" class="gap8">テストの記録をコピー</button><p id="log-msg" class="sub" aria-live="polite"></p></section>` : ''}
     <section id="erase"></section></div>`, 'わたしの記録');
   if (C.TEST_MODE) { const area = document.getElementById('log'), t = v => v ? new Date(v).toLocaleString('ja-JP') : '-';
@@ -276,21 +265,20 @@ const records = () => {
   ask(false);
 };
 
-const about = () => show(`${top()}<div class="grow"><h1>このサイトについて</h1>${C.SHOW_UNCHECKED ? '<p class="gap16"><b>これは試作です。</b>事件の内容は照合前で、誤りがある可能性があります。</p>' : ''}
-  ${[['事件の選び方', 'すべて、日本の裁判所で判決が出た実際の刑事事件です。判決文がインターネットで公開されていて、だれでも読める事件だけを選びました。人の名前は伏せています。</p><p class="gap8">無罪になった事件や、裁判所によって結論が変わった事件を、多めに選んでいます。実際の裁判で無罪になる人は、ごくわずかです。2020年に裁判が確定した22万1057人のうち、無罪は76人でした（令和3年版 犯罪白書。書類だけで決まる罰金も含みます）。'],
+const about = () => show(`${top()}<div class="grow"><h1>このサイトについて</h1>${C.SHOW_UNCHECKED ? '<p class="gap16">事件の文は、判決文をもとにAIが短くまとめたものです。間違いがあるかもしれません。見つけた時は、下の連絡先へお知らせください。</p>' : ''}
+  ${[['事件の選び方', 'すべて、日本の裁判所で判決が出た実際の刑事事件です。判決文がインターネットで公開されていて、だれでも読める事件だけを選びました。人の名前は伏せています。</p><p class="gap8">刑務所に入る懲役の判決が出た事件だけを載せています。実際の裁判では、執行猶予や罰金、無罪になることもあります。懲役と一緒に罰金を命じられた事件も含みます。'],
      ['刑はどう決まるか', '罪ごとに、選べる刑の範囲が法律で決められています。裁判所は、まず、したことの重さを見ます。どんなやり方で、どんな結果になり、なぜしたのかです。次に、反省しているか、弁償したか、前科があるかなどを考えに入れます。似た事件の刑とも比べます。検察官が求める刑（求刑）は意見なので、裁判所はそれより軽くも、重くもできます。'],
      ['読む時の注意', '見出しと事情は、判決の一部を短く言い換えたものです。裁判所は、ここに書かれていない証拠や事情も見て判断しています。法律の助言ではありません。'],
      ['記録の扱い', '記録は、この端末の中だけに残ります。運営者には送られません。「わたしの記録」から消せます。'],
      ['運営者', esc(C.OPERATOR || '準備中')], ['誤りの報告と、削除の依頼', C.CONTACT ? `<a class="doc" href="mailto:${esc(C.CONTACT)}">${esc(C.CONTACT)}</a>` : '準備中'],
-     ['訂正の履歴', '2026年12月23日：「長男を殺害した父」と「次男を殺害した父」で、判決文のリンクが切れていたため直しました。17件の求刑を加えました。「老人ホームの殺人」の、法律で決められた刑を直しました。</p><p class="gap8">2026年12月23日：二審の判決が見つかったため、「78歳の知人の死亡」の判決を懲役4年から無罪に直しました。判決文を読めない2件（自転車の死亡事故、コンビニ店長の殺害）を外し、別の2件に入れ替えました。'],
+     ['訂正の履歴', '2026年12月23日：懲役の事件だけに絞り、35件を外しました。新しく23件を加えました。</p><p class="gap8">2026年12月23日：「長男を殺害した父」と「次男を殺害した父」で、判決文のリンクが切れていたため直しました。17件の求刑を加えました。「老人ホームの殺人」の、法律で決められた刑を直しました。</p><p class="gap8">2026年12月23日：二審の判決が見つかったため、「78歳の知人の死亡」の判決を懲役4年から無罪に直しました。判決文を読めない2件（自転車の死亡事故、コンビニ店長の殺害）を外し、別の2件に入れ替えました。'],
      ['書体', 'Zen Old Mincho、BIZ UDPGothic（どちらも SIL Open Font License 1.1）']].map(([h, t]) => `<h2 class="gap32">${h}</h2><p class="gap8">${t}</p>`).join('')}</div>`, 'このサイトについて');
 
 /* ---------- 画面の切り替え ---------- */
 const route = () => {
-  const h = location.hash.slice(1), m = h.match(/^case-(\d+)(?:-(\d))?$/), fm = h.match(/^file-(\w+)$/);
+  const h = location.hash.slice(1), m = h.match(/^case-(\d+)(?:-(\d))?$/);
   if (h === 'records') return records();
   if (h === 'about') return about();
-  if (fm) { const f = files.find(x => x.id === fm[1]); return f ? compare(f) : home(); }
   if (!m) return home();
   const c = byId[m[1]];
   if (!c) return show(`${top()}<div class="grow"><h1 class="gap16">この事件は、いま公開していません</h1></div><div class="bar"><a class="btn main" href="#home">一覧へ戻る</a></div>`);
