@@ -8,7 +8,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
-  "version": "2026-12-23-8",
+  "version": "2026-12-23-9",
   "files": [
     {
       "id": "conflict",
@@ -1761,28 +1761,22 @@ window.CASE_DATA = {
         }
       ],
       "answer": {
-        "kind": "prison",
-        "months": 180,
+        "kind": "life",
+        "months": null,
         "probationYears": null,
-        "display": "懲役15年"
+        "display": "無期懲役（一審は懲役15年。リンク先は一審の判決文）"
       },
       "prosecutorRequest": "無期懲役",
-      "court": "東京地裁",
+      "court": "東京高裁",
       "year": 2003,
-      "instance": "一審",
+      "instance": "二審",
       "reasonHeavier": [
-        "自分が助かるために刺した",
-        "力いっぱい刺し、致命傷を負わせた",
-        "ナイフや服を捨てて、証拠を隠そうとした",
-        "執行猶予中だった",
-        "遺族は最も重い刑を望んでいる"
+        "一審は、自首したことを重く見すぎている",
+        "刃物を前もって用意していた",
+        "油断していた店長を、いきなり刺した",
+        "人が亡くなり、結果が重大だった"
       ],
-      "reasonLighter": [
-        "計画した殺害ではなかった",
-        "盗んだ物は550円分だった",
-        "自首で捜査が大きく進んだ",
-        "遺族に謝罪した"
-      ],
+      "reasonLighter": [],
       "source": {
         "type": "court",
         "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-5732.pdf"
@@ -1976,7 +1970,7 @@ window.CASE_DATA = {
       "id": "28",
       "fileId": "assault",
       "title": "父への暴行",
-      "headline": "被告人が、高齢の父に暴力をふるって死なせた。",
+      "headline": "被告人が、78歳の父の胸を1回蹴って死なせた。",
       "charge": "傷害致死",
       "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
       "lawRange": "3年以上20年以下の懲役",
@@ -1994,11 +1988,11 @@ window.CASE_DATA = {
           "direction": "unknown"
         },
         {
-          "text": "父が隠れて酒を飲んだり、トイレの床を汚したりするのを、被告人は暴力でやめさせようとした。",
-          "direction": "unknown"
+          "text": "父がトイレの床を汚したことに腹を立てて蹴った。父の肋骨は8か所折れていた。",
+          "direction": "heavier"
         },
         {
-          "text": "被告人は罪を認め、父を弔い続けたいと話している。前科はない。",
+          "text": "被告人は119番に電話して、父を助けようとした。罪を認め、父を弔い続けたいと話している。",
           "direction": "lighter"
         }
       ],
@@ -2012,9 +2006,15 @@ window.CASE_DATA = {
       "court": "千葉地裁",
       "year": 2025,
       "instance": "一審",
-      "reasonHeavier": [],
+      "reasonHeavier": [
+        "高齢の父の粗相を理由に暴行した",
+        "肋骨が8か所折れるほど強く蹴った",
+        "父が亡くなり、結果が重大だった"
+      ],
       "reasonLighter": [
-        "素直に罪を認め、反省している",
+        "蹴ったのは1回で、頭などを狙っていない",
+        "119番に電話するなど、助けようとした",
+        "罪を認め、反省している",
         "前科がない"
       ],
       "source": {
@@ -2022,7 +2022,7 @@ window.CASE_DATA = {
         "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94472.pdf"
       },
       "checks": {
-        "facts": "none",
+        "facts": "ai",
         "human": null,
         "finality": null
       }
@@ -2349,7 +2349,7 @@ window.CASE_DATA = {
         "kind": "acquittal",
         "months": null,
         "probationYears": null,
-        "display": "無罪（一審は有罪）"
+        "display": "無罪（一審は懲役9年）"
       },
       "prosecutorRequest": "不明",
       "court": "大阪高裁",
