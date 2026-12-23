@@ -8,7 +8,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
- "version": "2026-12-23-12",
+ "version": "2026-12-23-13",
  "files": [
   {
    "id": "conflict",
@@ -161,6 +161,35 @@ window.CASE_DATA = {
    ]
   },
   {
+   "id": "famous3",
+   "title": "広く知られた事件（その3）",
+   "death": true,
+   "famous": true,
+   "caseIds": [
+    "45",
+    "46",
+    "47"
+   ],
+   "compare": [
+    {
+     "label": "争われたこと",
+     "values": [
+      "証拠は本物か",
+      "親を殺害した時だけ刑を重くしてよいか",
+      "暴行の内容と、反省しているか"
+     ]
+    },
+    {
+     "label": "裁判所の見方",
+     "values": [
+      "捜査機関が証拠を作った",
+      "法律が憲法に違反している",
+      "1人が亡くなった傷害致死の中で最も重い部類"
+     ]
+    }
+   ]
+  },
+  {
    "id": "assault",
    "title": "傷害と傷害致死の事件",
    "death": true,
@@ -184,6 +213,34 @@ window.CASE_DATA = {
       "死亡",
       "死亡",
       "頭痛、不眠、耳鳴り"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "title": "家族や近所の人が殺害された事件",
+   "death": true,
+   "caseIds": [
+    "48",
+    "49",
+    "50"
+   ],
+   "compare": [
+    {
+     "label": "一審の判決",
+     "values": [
+      "無罪",
+      "死刑",
+      "無罪"
+     ]
+    },
+    {
+     "label": "判断する力や、行動を抑える力についての裁判所の見方",
+     "values": [
+      "全くなかった疑いが残る",
+      "かなり弱っていたが、少しは残っていた",
+      "全くなかった"
      ]
     }
    ]
@@ -240,6 +297,118 @@ window.CASE_DATA = {
       "直後に自首した",
       "公判で反省の態度を示した",
       "深く反省し、供養を続けている"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "children",
+   "title": "幼い子どもが亡くなった事件",
+   "death": true,
+   "caseIds": [
+    "51",
+    "52",
+    "53"
+   ],
+   "compare": [
+    {
+     "label": "亡くなった原因についての裁判所の見方",
+     "values": [
+      "頭を強くたたくなどの暴行",
+      "病気だった可能性が残る",
+      "激しい揺さぶり"
+     ]
+    },
+    {
+     "label": "一審の判決",
+     "values": [
+      "懲役15年",
+      "懲役5年6か月",
+      "懲役5年"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sexual",
+   "title": "性犯罪の事件",
+   "death": false,
+   "caseIds": [
+    "54",
+    "55",
+    "56"
+   ],
+   "compare": [
+    {
+     "label": "争われたこと",
+     "values": [
+      "抵抗できない状態だと分かっていたか",
+      "男性がやったのか",
+      "代表が中心になっていたか"
+     ]
+    },
+    {
+     "label": "裁判所の見方",
+     "values": [
+      "分かっていたことは明らか",
+      "やったと言い切るには疑いが残る",
+      "代表が中心だった"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attempt",
+   "title": "殺人未遂と放火の事件",
+   "death": false,
+   "caseIds": [
+    "21",
+    "22",
+    "23"
+   ],
+   "compare": [
+    {
+     "label": "裁判所が認めた罪",
+     "values": [
+      "傷害（殺人未遂は認めなかった）",
+      "殺人未遂",
+      "放火"
+     ]
+    },
+    {
+     "label": "払ったお金",
+     "values": [
+      "20万円",
+      "130万円",
+      "1607万円"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cornered",
+   "title": "詐欺と殺人の事件",
+   "death": true,
+   "caseIds": [
+    "13",
+    "14",
+    "15"
+   ],
+   "compare": [
+    {
+     "label": "追い込まれた事情",
+     "values": [
+      "実家の写真を見せられたと主張した",
+      "患者の家族から強く求められた",
+      "1345万円の返済を迫られていた"
+     ]
+    },
+    {
+     "label": "裁判所の見方",
+     "values": [
+      "詐欺から離れる機会はあった",
+      "患者本人の意思表示がなかった",
+      "追い込まれた事情は認めたが、刑は減らさなかった"
      ]
     }
    ]
@@ -360,62 +529,6 @@ window.CASE_DATA = {
       "窒息の危険性は低かった",
       "危険性が高く悪質",
       "殺害されたことを示す証拠がない"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "attempt",
-   "title": "殺人未遂と放火の事件",
-   "death": false,
-   "caseIds": [
-    "21",
-    "22",
-    "23"
-   ],
-   "compare": [
-    {
-     "label": "裁判所が認めた罪",
-     "values": [
-      "傷害（殺人未遂は認めなかった）",
-      "殺人未遂",
-      "放火"
-     ]
-    },
-    {
-     "label": "払ったお金",
-     "values": [
-      "20万円",
-      "130万円",
-      "1607万円"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cornered",
-   "title": "詐欺と殺人の事件",
-   "death": true,
-   "caseIds": [
-    "13",
-    "14",
-    "15"
-   ],
-   "compare": [
-    {
-     "label": "追い込まれた事情",
-     "values": [
-      "実家の写真を見せられたと主張した",
-      "患者の家族から強く求められた",
-      "1345万円の返済を迫られていた"
-     ]
-    },
-    {
-     "label": "裁判所の見方",
-     "values": [
-      "詐欺から離れる機会はあった",
-      "患者本人の意思表示がなかった",
-      "追い込まれた事情は認めたが、刑は減らさなかった"
      ]
     }
    ]
@@ -2229,7 +2342,8 @@ window.CASE_DATA = {
     "court": "札幌地方裁判所",
     "date": "2018-06-19",
     "number": "平成29年（わ）第656号"
-   }
+   },
+   "after": "病気などのために、善悪を判断する力や、行動を抑える力が全くない状態を「心神喪失」といい、刑法は罰しないと決めています。人を死亡させた人が心神喪失で無罪になった時は、裁判所が、入院や通院の治療を命じるかどうかを決める仕組みがあります（医療観察法）。"
   },
   {
    "id": "31",
@@ -3124,6 +3238,783 @@ window.CASE_DATA = {
     "date": "2022-01-20",
     "number": "令和2年（あ）第457号"
    }
+  },
+  {
+   "id": "45",
+   "fileId": "famous3",
+   "title": "一家4人の殺害",
+   "headline": "会社役員の一家4人が殺害され、家に火がつけられた。従業員の男が、強盗殺人などの罪に問われた。",
+   "charge": "強盗殺人、放火など",
+   "chargeNote": "お金や物を奪う目的で、または捕まらないために人を死亡させる罪",
+   "lawRange": "強盗殺人は、死刑か無期懲役だけ。事情によっては、年数を定めた懲役まで減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": false,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は、取り調べで犯行を認めた。取り調べは、19日間、1日平均で約12時間続いていた。",
+     "direction": "notCounted",
+     "courtNote": "黙秘する権利を実質的に侵した取り調べだとして、証拠から外した"
+    },
+    {
+     "text": "事件から1年以上あと、職場のみそタンクから、血の付いた服が5点見つかった。",
+     "direction": "notCounted",
+     "courtNote": "捜査機関が作った証拠だとした"
+    },
+    {
+     "text": "服の血には、赤みが残っていた。1年以上みそに漬かった血は、赤みを失うという実験の結果があった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（やり直しの裁判。前の裁判では死刑が確定していた）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "静岡地裁",
+   "year": 2024,
+   "instance": "やり直しの裁判（再審）",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "自白の調書、5点の服、布の切れ端は、捜査機関が作ったもの",
+    "服は、犯人が事件の時に着ていた物ではない",
+    "男は当時つかまっていて、服をタンクに入れることは事実上できなかった"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93622.pdf",
+    "known": "袴田事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "静岡地方裁判所",
+    "date": "2024-09-26",
+    "number": "平成20年（た）第1号"
+   }
+  },
+  {
+   "id": "46",
+   "fileId": "famous3",
+   "title": "父の殺害",
+   "headline": "娘が、父を殺害した。",
+   "charge": "尊属殺人",
+   "chargeNote": "自分の父母や祖父母などを殺害する罪。いまの法律にはない",
+   "lawRange": "当時の尊属殺人は、死刑か無期懲役だけ。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "娘は少女のころから、父に性的虐待を受けていた。10年以上、夫婦のような生活を強いられていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "娘に結婚の話が出ると、父は反対し、10日あまりにわたって脅しや虐待を続けた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "当時の法律では、親を殺害した人の刑は、死刑か無期懲役しかなかった。",
+     "direction": "notCounted",
+     "courtNote": "親を殺害した時だけ刑を極端に重くする法律は、憲法に違反し、無効だとした"
+    }
+   ],
+   "answer": {
+    "kind": "suspended",
+    "months": 30,
+    "probationYears": 3,
+    "display": "懲役2年6か月、執行猶予3年（親を殺害した人の刑を死刑か無期懲役に限る法律は、この判決で無効とされた）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 1973,
+   "instance": "最高裁（大法廷）",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "長い間、悲惨な境遇に置かれていた",
+    "その境遇から逃れようとして起こした事件だった",
+    "事件の時、判断する力や行動を抑える力がかなり弱っていた",
+    "すぐに自首し、同じことを繰り返すおそれもない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-51807.pdf",
+    "known": "尊属殺重罰規定違憲判決",
+    "listName": "1973年に最高裁の大法廷で判決が出た事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "1973-04-04",
+    "number": "昭和45年（あ）第1310号"
+   },
+   "care": "hard"
+  },
+  {
+   "id": "47",
+   "fileId": "famous3",
+   "title": "10歳の娘の死亡",
+   "headline": "父が、10歳の娘に食事を与えず、冷水を浴びせるなどして、死なせた。",
+   "charge": "傷害致死など",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "虐待は、約1年2か月にわたって続いた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "父は娘に、「暴力はうそだった」という書面を書かせた。児童相談所の職員には、威圧的な態度を取った。",
+     "direction": "heavier"
+    },
+    {
+     "text": "父は裁判で、反省の言葉を述べた。ただし、暴行の多くを否定した。",
+     "direction": "notCounted",
+     "courtNote": "本当に反省しているとは認めなかった"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 192,
+    "probationYears": null,
+    "display": "懲役16年"
+   },
+   "prosecutorRequest": "不明",
+   "court": "千葉地裁",
+   "year": 2020,
+   "instance": "一審",
+   "reasonHeavier": [
+    "食事や眠りを奪う、むごい虐待を長く続けた",
+    "児童相談所などの助けを遠ざけた",
+    "妻にも暴力を振るい、虐待に従わせた",
+    "責任を娘や妻に押し付けた",
+    "1人が亡くなった傷害致死の中で、最も重い部類に入る"
+   ],
+   "reasonLighter": [
+    "前科がない（大きくは考慮できないとした）"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89455.pdf",
+    "known": "野田小4女児虐待事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "千葉地方裁判所",
+    "date": "2020-03-19",
+    "number": "平成31年（わ）第243号"
+   },
+   "care": "child"
+  },
+  {
+   "id": "48",
+   "fileId": "people",
+   "title": "祖父母と近所の人の殺害",
+   "headline": "男が、祖父母と近所の女性の3人を殺害し、母と別の女性にけがをさせた。",
+   "charge": "殺人、殺人未遂など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は、相手を「人の姿をしているが、心のない存在」だと信じていた。倒せば、ある女性と結婚できると信じていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男は、母を襲う時にためらう様子を見せた。逮捕されたあとは、反省の言葉も話した。",
+     "direction": "notCounted",
+     "courtNote": "自分の思い込みを疑っていた証拠とまでは言えないとした"
+    },
+    {
+     "text": "2人の医師が鑑定した。1人は病気に支配されていたとし、もう1人は思いとどまる力も少しは残っていたとした。",
+     "direction": "unknown"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審も無罪）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "大阪高裁",
+   "year": 2023,
+   "instance": "二審",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "相手が人だと分かっていなかった疑いがある",
+    "善悪を判断する力が全くなかった疑いが残る",
+    "疑いが残る時は、被告人に有利に判断しなければならない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92456.pdf",
+    "known": "神戸市北区5人殺傷事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "大阪高等裁判所",
+    "date": "2023-09-25",
+    "number": "令和3年（う）第1284号"
+   },
+   "after": "病気などのために、善悪を判断する力や、行動を抑える力が全くない状態を「心神喪失」といい、刑法は罰しないと決めています。人を死亡させた人が心神喪失で無罪になった時は、裁判所が、入院や通院の治療を命じるかどうかを決める仕組みがあります（医療観察法）。"
+  },
+  {
+   "id": "49",
+   "fileId": "people",
+   "title": "近所の5人の殺害",
+   "headline": "男が、近所の2つの家の、合わせて5人を刃物で殺害した。",
+   "charge": "殺人など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は、近所の人たちが「工作員」で、電磁波で自分を攻撃していると信じていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男は、自分の行いが法律に反すると分かっていた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "一審と二審で、別の医師が鑑定した。二審の鑑定は、事件の時に病状が悪くなっていたとした。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "life",
+    "months": null,
+    "probationYears": null,
+    "display": "無期懲役（一審は死刑）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "大阪高裁",
+   "year": 2020,
+   "instance": "二審",
+   "reasonHeavier": [
+    "5人の命を奪い、きわめて重大で悪質だった",
+    "法律に反すると分かっていて、行動を抑える力も少しは残っていた"
+   ],
+   "reasonLighter": [
+    "病気による妄想のため、行動を抑える力がかなり弱っていた"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89228.pdf",
+    "known": "淡路島5人殺害事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "大阪高等裁判所",
+    "date": "2020-01-27",
+    "number": "平成29年（う）第501号"
+   }
+  },
+  {
+   "id": "50",
+   "fileId": "people",
+   "title": "家庭裁判所での殺害",
+   "headline": "夫が、家庭裁判所の玄関で、離婚の話し合いをしていた31歳の妻を、ナイフで切りつけて殺害した。",
+   "charge": "殺人など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "夫は、ナイフや火炎瓶を前もって用意し、待ち伏せしていた。",
+     "direction": "notCounted",
+     "courtNote": "筋の通った行動に見えても、妄想の影響がなかったとは言えないとした"
+    },
+    {
+     "text": "夫は、妻を殺さなければ、妻と子が拷問されて殺されると信じていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "1回目の鑑定は、病気の影響はほとんどないとした。2回目の鑑定は、病気に支配されていたとした。",
+     "direction": "unknown"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審も無罪）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "東京高裁",
+   "year": 2024,
+   "instance": "二審",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "妄想と幻聴に支配されて起こした事件だった",
+    "2回目の鑑定は、十分に信用できる",
+    "殺したいと思うほどの怒りや恨みは見当たらない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93573.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "2024-10-22",
+    "number": "令和5年（う）第1481号"
+   },
+   "after": "病気などのために、善悪を判断する力や、行動を抑える力が全くない状態を「心神喪失」といい、刑法は罰しないと決めています。人を死亡させた人が心神喪失で無罪になった時は、裁判所が、入院や通院の治療を命じるかどうかを決める仕組みがあります（医療観察法）。"
+  },
+  {
+   "id": "51",
+   "fileId": "children",
+   "title": "1歳8か月の娘の死亡",
+   "headline": "親が、1歳8か月の娘の頭を強くたたくなどして、死なせた。もう1人の親は、暴行を止めなかった。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "2人は以前から、娘に暴行を繰り返していた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "2人は、娘の姉に責任を押し付けるようなことを言った。",
+     "direction": "heavier"
+    },
+    {
+     "text": "検察官は、2人にそれぞれ懲役10年を求めていた。",
+     "direction": "unknown"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null,
+    "display": "懲役10年（一審と二審は懲役15年。止めなかった親は懲役8年）"
+   },
+   "prosecutorRequest": "懲役10年",
+   "court": "最高裁",
+   "year": 2014,
+   "instance": "最高裁",
+   "reasonHeavier": [
+    "1歳8か月の子の命が失われた",
+    "以前から暴行を繰り返していた"
+   ],
+   "reasonLighter": [
+    "同じような事件の刑より大幅に重くするには、具体的な理由が必要だが、一審はそれを十分に示していない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84339.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2014-07-24",
+    "number": "平成25年（あ）第689号"
+   },
+   "care": "child"
+  },
+  {
+   "id": "52",
+   "fileId": "children",
+   "title": "生後2か月の孫の死亡",
+   "headline": "66歳の祖母が、生後2か月の孫の頭に強い衝撃を与え、死なせたとして、傷害致死の罪に問われた。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "孫には、強く揺さぶられた時に出るとされる、3つの症状があった。",
+     "direction": "notCounted",
+     "courtNote": "症状だけで機械的に決めると、事実を誤るおそれがあるとした"
+    },
+    {
+     "text": "その時間に孫のそばにいたのは、祖母と、2歳の姉だけだった。",
+     "direction": "notCounted",
+     "courtNote": "残った人を犯人とする決め方には、危うさがあるとした"
+    },
+    {
+     "text": "祖母は身長146センチで、体重は約40キロだった。育児に疲れていた様子もなかった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審は懲役5年6か月）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "大阪高裁",
+   "year": 2019,
+   "instance": "二審",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "脳の静脈に血のかたまりができる病気が、原因だった可能性が残る",
+    "祖母の体格で、それほど強く揺さぶることは考えにくい",
+    "動機が見当たらない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89029.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "大阪高等裁判所",
+    "date": "2019-10-25",
+    "number": "平成29年（う）第1278号"
+   },
+   "care": "child"
+  },
+  {
+   "id": "53",
+   "fileId": "children",
+   "title": "生後2か月の子の死亡",
+   "headline": "父が、生後2か月の子を激しく揺さぶって、死なせた。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "夜泣きが続き、子の母は体調を崩していた。父は、育児と仕事のストレスを抱えていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "父は、親族に助けを頼むなど、ほかの方法を真剣に考えなかった。",
+     "direction": "heavier"
+    },
+    {
+     "text": "父は、すぐに救命の手当てをした。罪を認め、後悔していると話した。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 60,
+    "probationYears": null,
+    "display": "懲役5年"
+   },
+   "prosecutorRequest": "懲役10年",
+   "court": "福岡地裁",
+   "year": 2019,
+   "instance": "一審",
+   "reasonHeavier": [
+    "首もすわらない子を、激しく揺さぶった",
+    "以前にも赤ちゃんを育てた経験があった",
+    "ほかの方法を真剣に考えなかった"
+   ],
+   "reasonLighter": [
+    "愛情をもって育児に関わっていた",
+    "繰り返し虐待していた事件とは違う",
+    "すぐに救命の手当てをした",
+    "罪を認め、反省している"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88773.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2019-05-15",
+    "number": "平成30年（わ）第833号"
+   },
+   "care": "child"
+  },
+  {
+   "id": "54",
+   "fileId": "sexual",
+   "title": "酔った女性への性的暴行",
+   "headline": "男が、飲食店で酒に酔い、眠り込んだ女性に、性的暴行をした。",
+   "charge": "準強姦（当時の罪名）",
+   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
+   "lawRange": "当時の準強姦は、3年以上20年以下の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "男は「女性が抵抗できない状態だとは、思わなかった」と話した。",
+     "direction": "notCounted",
+     "courtNote": "眠り込んでいるのを直接見ていたので、分かっていたことは明らかだとした"
+    },
+    {
+     "text": "女性が酒に酔って抵抗できない状態だったことは、一審も認めた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "二審で裁判官たちが改めて質問した時、男は答えなかった。",
+     "direction": "unknown"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null,
+    "display": "懲役4年（一審は無罪。二審で懲役4年になり、最高裁も認めた）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2021,
+   "instance": "最高裁",
+   "reasonHeavier": [
+    "女性が眠り込んでいるのを直接見て、性的暴行をした",
+    "抵抗できない状態だと知らなかった、という話は信用できない"
+   ],
+   "reasonLighter": [],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90293.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2021-05-12",
+    "number": "令和2年（あ）第343号"
+   },
+   "care": "sexual"
+  },
+  {
+   "id": "55",
+   "fileId": "sexual",
+   "title": "電車の中の痴漢",
+   "headline": "60歳の男性が、電車の中で女性に痴漢をしたとして、罪に問われた。",
+   "charge": "強制わいせつ（当時の罪名）",
+   "chargeNote": "暴行や脅しを使って、わいせつなことをする罪。いまは「不同意わいせつ」という罪になっている",
+   "lawRange": "当時の強制わいせつは、6か月以上10年以下の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 120,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "女性は電車の中で、男性のネクタイをつかみ、痴漢をされたと訴えた。",
+     "direction": "notCounted",
+     "courtNote": "それまで避けようとしなかったことなどから、話が信用できるかに疑いが残るとした"
+    },
+    {
+     "text": "男性は、最初からずっと「やっていない」と話していた。前科もなかった。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男性がやったことを示す、物の証拠はなかった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審と二審は懲役1年10か月。最高裁でも、裁判官の2人は有罪だと反対した）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2009,
+   "instance": "最高裁",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "物の証拠がない事件では、特に慎重に判断する必要がある",
+    "女性は一度電車を降りたあと、また男性のそばに乗っていて、不自然だった",
+    "男性がやったと言い切るには、疑いが残る"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-37531.pdf",
+    "known": "防衛医大教授痴漢冤罪事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2009-04-14",
+    "number": "平成19年（あ）第1785号"
+   },
+   "care": "sexual"
+  },
+  {
+   "id": "56",
+   "fileId": "sexual",
+   "title": "学生団体の性的暴行",
+   "headline": "学生たちの団体の代表が、酒に酔わせた女性3人に、仲間と一緒に性的暴行をした。",
+   "charge": "準強姦（当時の罪名）",
+   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
+   "lawRange": "当時の準強姦は、2年以上15年以下の懲役。複数の罪をまとめて裁くと、上限は20年になる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "この団体では、強い酒を飲ませる役や、見張りの役などを、仲間で分担していた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "代表は「指示も計画もしていない」と主張した。",
+     "direction": "notCounted",
+     "courtNote": "代表が中心になっていたと認めた"
+    },
+    {
+     "text": "代表に前科はなかった。父親は、被害者への償いに力を尽くすと話した。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 168,
+    "probationYears": null,
+    "display": "懲役14年"
+   },
+   "prosecutorRequest": "不明",
+   "court": "東京地裁",
+   "year": 2004,
+   "instance": "一審",
+   "reasonHeavier": [
+    "組織的で計画的な犯行を繰り返していた",
+    "代表として、中心になっていた",
+    "被害が重大で、被害者と家族の処罰感情がきわめて厳しい",
+    "本当に反省しているかに、重大な疑いがある"
+   ],
+   "reasonLighter": [
+    "事件を起こしたことは認め、謝罪の言葉を述べた",
+    "前科がない",
+    "父親が、被害者への償いに力を尽くすと話した"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-5530.pdf",
+    "known": "スーパーフリー事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "東京地方裁判所",
+    "date": "2004-11-02",
+    "number": "平成15年合（わ）第275号など"
+   },
+   "care": "sexual"
   }
  ]
 };
