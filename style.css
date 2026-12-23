@@ -1,0 +1,137 @@
+@font-face{font-family:"Zen Old Mincho";font-weight:600;font-display:swap;src:url(fonts/zen-old-mincho-600.woff2) format("woff2")}
+@font-face{font-family:"Zen Old Mincho";font-weight:900;font-display:swap;src:url(fonts/zen-old-mincho-900.woff2) format("woff2")}
+@font-face{font-family:"BIZ UDPGothic";font-weight:400;font-display:swap;src:url(fonts/biz-udpgothic-400.woff2) format("woff2")}
+@font-face{font-family:"BIZ UDPGothic";font-weight:700;font-display:swap;src:url(fonts/biz-udpgothic-700.woff2) format("woff2")}
+
+/* 色の役割：墨=自分の刑と操作、朱=実際の判決だけ、木=絵の塗り。法廷の壁は明暗どちらでも同じ */
+:root{color-scheme:light;
+  --bg:#F7F7F5;--face:#FFFFFF;--ink:#1B1715;--sub:#5A524D;--line:#857C76;--wood:#E2D6C8;--seal:#B5301C;
+  --wall:#171412;--on-wall:#F4F2EE;
+  --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"BIZ UDPGothic","BIZ UDGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --bg:#171412;--face:#241F1B;--ink:#F4F2EE;--sub:#B8AEA6;--line:#82776F;--wood:#54412F;--seal:#F07A5F}}
+:root[data-theme=dark]{color-scheme:dark;
+  --bg:#171412;--face:#241F1B;--ink:#F4F2EE;--sub:#B8AEA6;--line:#82776F;--wood:#54412F;--seal:#F07A5F}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding:16px 0 100px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 var(--gothic);letter-spacing:.02em;overflow-wrap:anywhere;line-break:strict;overflow-x:clip}
+main{max-width:640px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3{font-family:var(--mincho);font-weight:900;line-height:1.45;letter-spacing:.04em;text-wrap:balance}
+h1{font-size:1.625rem}h2{font-size:1.375rem}h3{font-size:1.125rem}
+h1:focus,section:focus{outline:none}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sub{color:var(--sub);font-size:.9375rem;line-height:1.6}
+.read{font:600 1.1875rem/1.75 var(--mincho);letter-spacing:.03em;text-wrap:pretty}
+.min{font-family:var(--mincho);font-weight:900;letter-spacing:.04em}
+.gap8{margin-top:8px}.gap16{margin-top:16px}.gap24{margin-top:24px}.gap32{margin-top:32px}.gap48{margin-top:48px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.big{font-size:1.5rem;line-height:1.7}
+h1.small{font-size:1.125rem}
+.grow{flex:1 0 auto;padding-bottom:24px}
+section+section{margin-top:48px}
+.ph{display:inline-block;max-width:100%}
+
+/* 絵 */
+.pic{display:block;flex:none;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic .t{fill:var(--wood);stroke:none}.pic .b{fill:var(--bg)}.pic .i{fill:currentColor}.pic .s{fill:var(--seal);stroke:var(--seal)}
+
+/* 表紙 */
+.hero{margin:0 calc(50% - 50vw);background:var(--wall);color:var(--on-wall);text-align:center;overflow:hidden}
+.logo{display:block;width:min(74vw,320px);height:auto;margin:0 auto;padding-top:32px;box-sizing:content-box}
+.notch{fill:var(--wall)}.seal{fill:#E0533A}
+.court{display:block;width:100%;height:clamp(180px,32vw,280px);margin-top:16px}
+.cta{padding:16px;background:#241C17}
+.cta .btn{max-width:608px;width:100%;background:var(--on-wall);border-color:var(--on-wall);color:var(--wall)}
+.cta :focus-visible{outline-color:var(--on-wall)}
+
+/* 上の帯 */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px}
+.top a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:.9375rem}
+.prog{display:flex;align-items:center;gap:4px;font-size:.875rem;color:var(--sub)}
+.prog i{width:12px;height:12px;border:1px solid var(--line)}.prog i.on{background:var(--ink);border-color:var(--ink)}.prog i.at{border:2px solid var(--ink)}
+
+/* ボタン */
+button,.btn{font:400 1rem/1.4 var(--gothic);letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:4px;border:1px solid var(--line);background:var(--face);color:var(--ink);
+  cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.main{width:100%;min-height:52px;background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700;letter-spacing:.06em}
+.main[aria-disabled=true]{background:transparent;border:1px dashed var(--line);color:var(--sub)}
+.wide{width:100%}
+.two button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.text{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.25em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8em,100%),1fr));gap:8px}
+.bar{position:sticky;bottom:0;margin:0 -16px;padding:8px 16px 12px;background:var(--bg);z-index:2}
+
+/* 読んだ順に下へ増える文 */
+.grow>.pic{margin-top:8px}
+.told{margin-top:8px;color:var(--sub);font:600 1rem/1.7 var(--mincho);letter-spacing:.03em}
+.told p+p{margin-top:8px}
+
+/* 量刑のマス：1マスが1年 */
+.dock{position:sticky;bottom:0;margin:0 -16px;padding:8px 16px 12px;background:var(--bg);border-top:1px solid var(--line);z-index:1}
+.dock.tall{position:static}.dock.tall .act{position:sticky;bottom:0}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;min-height:2.6rem}
+.now b{font:900 1.625rem/1.5 var(--mincho);letter-spacing:.04em}
+.now span{font-size:.875rem;color:var(--sub)}
+.now b.none{font:400 1rem/1.7 var(--gothic);color:var(--ink)}
+.cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{min-height:44px;padding:0;border-radius:2px;font:600 1.0625rem/1 var(--mincho);letter-spacing:0;color:var(--sub);transition:background-color .08s}
+.cell.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cell.half{background:linear-gradient(90deg,var(--ink) 50%,var(--face) 50%);border-color:var(--ink);color:transparent}
+.cell.yu{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,var(--face) 2px 7px);border-color:var(--ink);color:transparent}
+.cell.yu.half{background:linear-gradient(90deg,transparent 50%,var(--face) 50%),repeating-linear-gradient(135deg,var(--ink) 0 2px,var(--face) 2px 7px)}
+.cell[disabled]{border-style:dashed;background:transparent;cursor:default}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kinds button{flex:1 1 auto;min-height:44px;min-width:44px;padding:4px 8px;font-size:.9375rem}
+.kinds button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.act{margin-top:8px;background:var(--bg)}
+@media (min-width:560px){.cells{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* 結果：あなたの刑と実際の判決を左右に並べる。マスの大きさは同じ */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5em,100%),1fr));gap:24px 24px;align-items:start}
+.pair h2{font:400 .9375rem/1.6 var(--gothic);letter-spacing:.02em;color:var(--sub)}
+.pen{font:900 clamp(1.5rem,7.4vw,2.25rem)/1.35 var(--mincho);letter-spacing:.02em;text-wrap:balance}
+.long .pen{font-size:clamp(1.0625rem,5vw,1.75rem);line-height:1.5}
+.real .pen{color:var(--seal)}
+.sq{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}
+.sq i{aspect-ratio:1;border:1px solid var(--ink);background:var(--ink)}
+.sq i.yu{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px)}
+.sq i.half{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.sq i.yu.half{background:linear-gradient(90deg,transparent 50%,var(--bg) 50%),repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px)}
+.sq.real{--ink:var(--seal)}
+.wait .real .pen{visibility:hidden}
+.who{font-size:.9375rem;color:var(--sub);line-height:1.5}
+.who b{display:block;font:900 1.25rem/1.5 var(--mincho);letter-spacing:.04em;color:var(--seal)}
+.who+.sq{grid-template-columns:repeat(10,minmax(0,1fr))}
+.turn .min{font-size:1.125rem;line-height:1.6;margin-top:4px}
+.list{padding-left:1.3em}.list li+li{margin-top:4px}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 8px}
+.kv dt{color:var(--sub);font-size:.9375rem}
+.folds details{border-bottom:1px solid var(--line)}
+summary{min-height:48px;padding:8px 0;cursor:pointer;line-height:1.6;align-content:center}
+details>div{padding:0 0 16px}
+details.plain summary{min-height:44px;padding:4px 0;font-size:.9375rem}details.plain>div{padding-bottom:8px}
+textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:var(--ink);resize:vertical}
+.check{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--ink);margin:0}
+.nextcase{display:flex;gap:16px;align-items:center}
+
+/* 一覧と記録 */
+.rows{list-style:none;margin:0;padding:0}
+.rows>li+li{border-top:1px solid var(--line)}
+.row{display:flex;gap:16px;align-items:center;padding:12px 0;text-decoration:none;min-height:56px}
+.row .body{flex:1}.row .body>*{display:block}
+.row b{font:900 1.1875rem/1.5 var(--mincho);letter-spacing:.04em}
+.row .dn{font-size:.9375rem;line-height:1.6;text-wrap:pretty}.dn>span{display:block;padding-left:18px;position:relative}.dn .dot{position:absolute;left:0;top:.5em}
+.chev{width:16px;height:16px;flex:none;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.row:hover .body>b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}}
+.dot{width:10px;height:10px;background:var(--ink);flex:none}.dot.real{background:var(--seal)}
+.tri{margin-top:4px;font-size:.9375rem;color:var(--sub);line-height:1.6}
+.tri>span{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
+.tri b{font:900 1rem/1.5 var(--mincho)!important;color:var(--ink)}.tri .real b{color:var(--seal)}
+.cmp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 16px}
+.cmp dt{color:var(--sub);font-size:.9375rem}.cmp dd,.kv dd{text-wrap:pretty}.cmp dd{font-family:var(--mincho);font-weight:600;line-height:1.6}
+@media (min-width:600px){main{padding:0 24px}.bar,.dock{margin:0 -24px;padding-left:24px;padding-right:24px}h1{font-size:1.875rem}}

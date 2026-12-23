@@ -1,0 +1,257 @@
+/* あなたの判決：画面と動き。データは cases.js、絵は art.js、設定は config.js */
+{
+const D = window.CASE_DATA, C = window.CONFIG, A = window.ART, app = document.getElementById('app');
+const KEY = 'anata-no-hanketsu:v1';
+const KIND = { acquittal:'無罪', fine:'罰金', suspended:'執行猶予付き', prison:'実刑', life:'無期懲役', death:'死刑' };
+
+const esc = s => String(s ?? '不明').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cases = D.cases.filter(c => C.SHOW_UNCHECKED || (c.checks.human && c.checks.finality));
+const byId = Object.fromEntries(cases.map(c => [c.id, c]));
+const files = D.files.map(f => ({ ...f, open: f.caseIds.filter(id => byId[id]) })).filter(f => f.open.length);
+const fileOf = c => files.find(f => f.id === c.fileId);
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 記録 ---------- */
+let canSave = true, S = { v: 1, cases: {}, notice: {} };
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) { const d = JSON.parse(raw); if (d && d.v === 1 && d.cases) S = { notice: {}, ...d }; }
+  localStorage.setItem(KEY, JSON.stringify(S));
+} catch (e) { canSave = false; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canSave = false; } };
+const rec = id => S.cases[id] || { a: [] };
+const progress = id => rec(id).a.length;
+const done = id => progress(id) >= 4;
+
+/* ---------- 刑 ---------- */
+const split = k => { const [kind, m] = k.split('-'); return { kind, m: m ? +m : null }; };
+const actualKey = c => c.answer.kind + (c.answer.months ? '-' + c.answer.months : '');
+const term = m => (m >= 12 ? Math.floor(m / 12) + '年' : '') + (m % 12 ? m % 12 + 'か月' : '');
+const label = k => { const { kind, m } = split(k);
+  return kind === 'prison' ? '懲役' + term(m) : kind === 'suspended' ? `懲役${term(m)}、執行猶予付き` : KIND[kind]; };
+/* 「懲役3年、」と「執行猶予付き」の間でだけ折り返す */
+const pen = t => t.split('、').map((x, i, l) => `<span class="ph">${esc(x)}${i < l.length - 1 ? '、' : ''}</span>`).join('');
+const path = a => { const m = a.filter((k, i) => !i || k !== a[i - 1]);
+  return m.every(k => split(k).kind === 'prison') ? '懲役' + m.map(k => term(split(k).m)).join('→') : m.map(label).join('→'); };
+/* ---------- 部品 ---------- */
+const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+const steps = ['事件', '事情1', '事情2', '事情3', '判決'];
+const top = (n, back) => `<nav class="top" aria-label="移動"><a href="#home">一覧へ</a>${n === undefined ? '' : `<span class="prog">${steps.map((_, i) => `<i class="${i < n ? 'on' : i === n ? 'at' : ''}"></i>`).join('')}<span>&nbsp;${steps[n]}</span></span>`}${back ? `<a href="#${back}">前の画面</a>` : ''}</nav>`;
+const saveNote = () => canSave ? '' : '<p class="sub gap16">この端末には記録を残せません。遊ぶことはできます。</p>';
+let focusNext = false;
+const show = (html, title) => {
+  app.innerHTML = html;
+  document.title = title ? `${title}｜あなたの判決` : 'あなたの判決';
+  window.scrollTo(0, 0);
+  const h = app.querySelector('h1');
+  if (h) { h.tabIndex = -1; if (focusNext) h.focus({ preventScroll: true }); }
+  focusNext = true;
+};
+const law = c => `<details class="plain gap8"><summary>罪名：${esc(c.charge)}</summary><div class="sub"><p>${esc(c.chargeNote)}。</p><p class="gap8">法律で決められた刑：${esc(c.lawRange)}。</p></div></details>`;
+
+/* 量刑のマス。1マスが1年。押した所までが刑になる */
+const board = (c, start) => {
+  const r = c.ruler, max = Math.round(r.prisonMax / 12), min = Math.ceil(r.prisonMin / 12);
+  let cur = start ? split(start) : null;
+  const cells = Array.from({ length: max }, (_, i) => i + 1);
+  return {
+    get value() { return cur ? cur.kind + (cur.m ? '-' + cur.m : '') : null; },
+    html: `<div class="now"><b id="now" aria-live="polite"></b><span id="tip"></span></div>
+      <div class="cells" role="group" aria-label="懲役の年数。1マスが1年">${cells.map(n => `<button type="button" class="cell" data-n="${n}" aria-label="${n}年"${n < min ? ' disabled' : ''}>${n}</button>`).join('')}</div>
+      <div class="kinds" role="group" aria-label="ほかの刑">${[['acquittal', '無罪', 1], ['fine', '罰金', r.fine], ['suspended', '執行猶予', r.suspended], ['life', '無期', r.life], ['death', '死刑', r.death]].filter(x => x[2]).map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>`,
+    bind(root, onChange) {
+      const now = root.querySelector('#now'), tip = root.querySelector('#tip');
+      const paint = () => {
+        const m = cur && cur.m, yu = cur && cur.kind === 'suspended';
+        now.className = cur ? '' : 'none';
+        now.textContent = cur ? label(this.value) : '刑を決めてください';
+        tip.textContent = !cur ? '1マス＝1年' : yu ? '期間を無事に過ごせば刑務所に入らない。3年まで' : m && m <= 36 && m > 12 ? 'もう一度押すと半年単位' : '';
+        root.querySelectorAll('.cell').forEach(b => { const n = +b.dataset.n, on = m && n * 12 <= m, h = m && !on && (n - 1) * 12 < m;
+          b.className = 'cell' + (on || h ? (yu ? ' yu' : '') + (h ? ' half' : on && !yu ? ' on' : '') : '');
+          b.setAttribute('aria-pressed', m && Math.ceil(m / 12) === n ? 'true' : 'false'); });
+        root.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', cur && cur.kind === b.dataset.k ? 'true' : 'false'));
+        onChange(this.value);
+      };
+      root.addEventListener('click', e => {
+        const b = e.target.closest('[data-n],[data-k]'); if (!b || b.disabled) return;
+        if (b.dataset.n) { const n = +b.dataset.n, full = n * 12, yu = cur && cur.kind === 'suspended' && n <= 3;
+          const again = cur && cur.m === full && n > 1 && n <= 3 && n > min;
+          cur = { kind: yu ? 'suspended' : 'prison', m: again ? full - 6 : full }; }
+        else { const k = b.dataset.k;
+          if (k !== 'suspended') cur = { kind: k, m: null };
+          else if (cur && cur.kind === 'suspended') cur = { kind: 'prison', m: Math.max(cur.m, r.prisonMin) };
+          else cur = { kind: 'suspended', m: cur && cur.m && cur.m <= 36 ? cur.m : 36 }; }
+        paint();
+      });
+      paint();
+    }
+  };
+};
+/* マスの欄が画面の半分を超える時は、決めるボタンだけを下に付ける */
+const fitDock = () => { const d = app.querySelector('.dock'); if (!d) return; d.classList.remove('tall'); if (d.offsetHeight > innerHeight * .56) d.classList.add('tall'); };
+
+const started = {};
+const answer = (c, k) => {
+  const r = S.cases[c.id] || (S.cases[c.id] = { a: [], h: 1, t0: started[c.id] || Date.now() });
+  r.a.push(k); if (r.a.length === 4) { r.t1 = Date.now(); fresh = c.id; } save(); go(`case-${c.id}-${r.a.length}`);
+};
+let fresh = null;
+
+/* ---------- 画面 ---------- */
+let allFiles = false;
+const home = () => {
+  const mid = cases.find(c => progress(c.id) > 0 && !done(c.id)), first = files.flatMap(f => f.open).find(id => !done(id));
+  const to = mid || byId[first], upto = Math.max(2, files.findIndex(f => f.open.some(id => !done(id))) + 1), list = allFiles ? files : files.slice(0, upto);
+  show(`<div class="grow"><header class="hero"><h1 aria-label="あなたの判決">${A.logo}</h1>${A.court}
+      <div class="cta">${to ? `<a class="btn main" href="#case-${to.id}">${mid ? '続きから読む' : done(files[0].open[0]) ? '次の事件を読む' : '最初の事件を読む'}</a>` : '<a class="btn main" href="#records">わたしの記録を見る</a>'}</div></header>
+    <p class="how gap32">まず、事件の見出しだけを読んで、刑を決めます。次に、くわしい事情を3つ読みます。考えが変わったら、刑を変えます。最後に、実際の判決と見比べます。</p>
+    ${saveNote()}
+    <div class="gap48">${list.map(f => `<section aria-labelledby="f-${f.id}"><h2 id="f-${f.id}">${esc(f.title)}</h2>
+      <ul class="rows gap8">${f.open.map(id => { const c = byId[id], r = rec(id);
+        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body"><b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
+      ${f.open.length === 3 && f.open.every(done) ? `<li><a class="row" href="#file-${f.id}"><span class="body"><b>3件の判決を並べて読む</b></span>${A.next}</a></li>` : ''}</ul></section>`).join('')}</div>
+    ${list.length < files.length ? '<button type="button" class="wide gap24" id="more">もっと見る</button>' : ''}
+    <div class="two gap48"><a class="btn" href="#records">わたしの記録</a><a class="btn" href="#about">このサイトについて</a></div></div>`);
+  const more = document.getElementById('more');
+  if (more) more.addEventListener('click', () => { const y = scrollY; allFiles = true; home(); scrollTo(0, y); app.querySelectorAll('.rows')[upto].querySelector('a').focus({ preventScroll: true }); });
+};
+
+const notice = next => {
+  show(`${top()}<div class="grow"><h1 class="gap16">読む前に</h1><p class="read gap16">ここから先は、人が亡くなった実際の事件を扱います。</p></div>
+    <div class="bar"><button type="button" class="main" id="ok">読む</button></div>`, '読む前に');
+  document.getElementById('ok').addEventListener('click', () => { S.notice.death = true; save(); next(); });
+};
+
+const past = (c, n, body) => show(`${top(n, n ? `case-${c.id}-${n - 1}` : '')}<div class="grow">${body}
+  <p class="gap24">この時に決めた刑：<b class="min">${esc(label(rec(c.id).a[n]))}</b></p></div>
+  <div class="bar"><a class="btn main" href="#case-${c.id}">いまの画面へ進む</a></div>`, c.title);
+
+/* 見出し→事情1→事情2→事情3 と、読んだ順に下へ増えていく。新しい文だけを大きくする */
+const play = (c, n) => {
+  const told = [c.headline, ...c.facts.map(f => f.text)].slice(0, n + 1), now = told.pop();
+  const body = `${told.length ? `<div class="told">${told.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : A.ex[c.id] || ''}
+    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : law(c)}`;
+  if (progress(c.id) > n) return past(c, n, body);
+  if (!n) started[c.id] = started[c.id] || Date.now();
+  const before = n ? rec(c.id).a[n - 1] : null, b = board(c, before);
+  show(`${top(n, n ? `case-${c.id}-${n - 1}` : '')}<div class="grow">${body}</div>
+    <div class="dock">${b.html}<div class="act"><button type="button" class="main" id="go"></button></div></div>`, c.title);
+  const dock = app.querySelector('.dock'), btn = document.getElementById('go');
+  b.bind(dock, v => { btn.setAttribute('aria-disabled', v ? 'false' : 'true');
+    btn.textContent = !n ? 'この刑に決める' : (v === before ? '刑を変えずに' : '刑を変えて') + (n === 3 ? '判決を見る' : '次の事情を読む'); });
+  btn.addEventListener('click', () => b.value ? answer(c, b.value) : dock.querySelector('.cell:not(:disabled)').focus());
+  fitDock();
+};
+
+/* マスの列。1マスが1年 */
+const squares = (k, cls) => { const { kind, m } = split(k); if (!m) return '';
+  return `<div class="sq ${cls}" aria-hidden="true">${Array.from({ length: Math.ceil(m / 12) }, (_, i) => `<i class="${(kind === 'suspended' ? 'yu ' : '') + ((i + 1) * 12 > m ? 'half' : '')}"></i>`).join('')}</div>`; };
+
+/* 実際の判決のマスを1年ずつ埋めてから、刑の名前を出す */
+const reveal = () => {
+  const box = document.getElementById('open'), sq = [...box.querySelectorAll('.sq.real i')];
+  if (calm() || !sq.length || !sq[0].animate) return;
+  box.classList.add('wait');
+  const gap = Math.min(160, 1500 / sq.length);
+  sq.forEach((e, i) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 80, delay: 300 + i * gap, fill: 'backwards' }));
+  setTimeout(() => box.classList.remove('wait'), 300 + sq.length * gap + 200);
+};
+
+const nextOf = c => { const o = fileOf(c).open, i = o.indexOf(c.id); const id = [...o.slice(i + 1), ...o.slice(0, i)].find(x => !done(x)); return id ? byId[id] : null; };
+const shareText = (c, mine) => [c.headline, ...(mine ? [`私の刑は、${path(rec(c.id).a)}。`] : []), 'あなたなら、どんな刑にしますか。',
+  ...(C.SITE_URL ? [C.SITE_URL.replace(/#.*$/, '') + '#case-' + c.id] : [])].join('\n');
+const copy = async (area, msg) => {
+  try { await navigator.clipboard.writeText(area.value); msg.textContent = 'コピーしました。'; }
+  catch (e) { area.focus(); area.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    msg.textContent = ok ? 'コピーしました。' : 'コピーできませんでした。文を長押しして選んでください。'; }
+};
+
+const result = c => {
+  const r = rec(c.id), a = r.a, mine = a[3], f = fileOf(c), nx = nextOf(c), all = f.open.length === 3 && f.open.every(done);
+  const src = c.source, free = c.answer.kind === 'acquittal', [real, first] = c.answer.display.replace('）', '').split('（');
+  const changed = r.h ? c.facts.map((x, i) => [x.text, a[i], a[i + 1]]).filter(x => x[1] !== x[2]) : [];
+  const list = (t, xs) => xs.length ? `<h3 class="gap24">${t}</h3><ul class="list gap8">${xs.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  show(`${top(4)}<div class="grow"><h1 class="read gap8">${esc(c.headline)}</h1>
+  <section id="open" class="pair gap24${/、/.test(label(mine) + real) ? ' long' : ''}" aria-label="あなたの刑と実際の判決">
+    <div><h2>あなたの刑</h2><p class="pen">${pen(label(mine))}</p>${squares(mine, '')}</div>
+    <div class="real"><h2>実際の判決</h2><p class="pen">${pen(real)}</p>${squares(actualKey(c), 'real')}</div></section>
+  ${changed.length ? `<section><h2>あなたが刑を変えたところ</h2>${changed.map(([t, x, y]) => `<div class="turn gap16"><p>${esc(t)}</p><p class="min">${pen(label(x))} <span aria-label="から">→</span> ${pen(label(y))}</p></div>`).join('')}</section>` : ''}
+  <section><h2>裁判所がこの刑にした理由</h2>
+    ${list('刑を重くした理由', c.reasonHeavier.map(esc))}${list(free ? '無罪にした理由' : '刑を軽くした理由', c.reasonLighter.map(esc))}
+    ${list(free ? '有罪の理由にしなかったこと' : '刑に反映しなかったこと', c.facts.filter(x => x.direction === 'notCounted').map(x => `${esc(x.text)}<br><span class="sub">裁判所は、${esc(x.courtNote)}。</span>`))}</section>
+  <section class="folds"><details><summary>事件の情報と出典</summary><div><dl class="kv">
+    <dt>罪名</dt><dd>${esc(c.charge)}</dd><dt>求刑</dt><dd>${esc(c.prosecutorRequest)}（検察官が求めた刑）</dd>
+    <dt>裁判所</dt><dd>${c.court === '不明' ? '不明' : `${esc(c.court)}、${c.year ? c.year + '年' : '年は不明'}、${esc(c.instance)}`}${first ? `。${esc(first)}` : ''}</dd>
+    <dt>出典</dt><dd>${src.hideLink ? '報道。実名が載っているため、リンクは出していません。' : `<a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">${src.type === 'court' ? '判決文' : '報道'}を開く（外部サイト）</a>`}</dd>
+    <dt>照合</dt><dd>${c.checks.human && c.checks.finality ? `${esc(c.checks.human)}に照合しました` : '照合前。誤りがある可能性があります。'}</dd></dl></div></details>
+    <details><summary>この事件をシェア</summary><div><label for="share-text">シェアする文</label><textarea id="share-text" class="gap8" readonly></textarea>
+    <label class="check"><input type="checkbox" id="share-mine" checked>自分の刑も入れる</label><button type="button" id="share-go">${navigator.share ? 'シェアする' : '文をコピー'}</button><p id="share-msg" class="sub gap8" aria-live="polite"></p></div></details>
+    ${c.fileId === 'care' ? '<p class="gap24">介護の相談先：お住まいの地域の地域包括支援センター</p>' : ''}</section>
+  ${nx ? `<section aria-label="次の事件"><div class="nextcase">${A.ex[nx.id] || ''}<p class="read">${esc(nx.headline)}</p></div></section>` : ''}</div>
+  <div class="bar"><a class="btn main" href="#${nx ? 'case-' + nx.id : all ? 'file-' + f.id : 'home'}">${nx ? '次の事件を読む' : all ? '3件の判決を並べて読む' : '一覧へ戻る'}</a></div>`, c.title);
+  if (fresh === c.id) { fresh = null; reveal(); }
+  const area = document.getElementById('share-text'), box = document.getElementById('share-mine'), msg = document.getElementById('share-msg');
+  const fill = () => { area.value = shareText(c, box.checked); }; fill(); box.addEventListener('change', fill);
+  document.getElementById('share-go').addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ text: area.value }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    copy(area, msg);
+  });
+};
+
+const compare = f => {
+  if (!(f.open.length === 3 && f.open.every(done))) return go('home');
+  const cs = f.open.map(id => byId[id]), next = files.find(g => g.id !== f.id && g.open.some(id => !done(id)));
+  const block = (t, v) => `<section><h2>${esc(t)}</h2><dl class="cmp gap8">${cs.map((c, i) => `<dt>${esc(c.title)}</dt><dd>${esc(v[i])}</dd>`).join('')}</dl></section>`;
+  show(`${top()}<div class="grow"><h1 class="gap8">${esc(f.title)}</h1>
+    <section class="gap24"><h2>実際の判決</h2>${cs.map(c => `<p class="who gap16">${esc(c.title)}<b>${esc(c.answer.display)}</b></p>${squares(actualKey(c), 'real')}`).join('')}</section>
+    ${block('あなたの刑', cs.map(c => label(rec(c.id).a[3])))}${block('求刑（検察官が求めた刑）', cs.map(c => c.prosecutorRequest))}${f.compare.map(r => block(r.label, r.values)).join('')}
+    <p class="gap48">裁判所が、この3件を比べて判断したわけではありません。</p><p class="gap8">ここで一区切りです。</p>
+    ${next ? `<div class="nextcase gap48">${A.ex[next.open[0]] || ''}<h2>${esc(next.title)}</h2></div>` : ''}</div>
+    <div class="bar"><a class="btn main" href="#${next ? 'case-' + next.open.find(id => !done(id)) : 'records'}">${next ? '次の3件を読む' : 'わたしの記録を見る'}</a></div>`, f.title);
+};
+
+const records = () => {
+  const cs = files.flatMap(f => f.open).filter(done).map(id => byId[id]);
+  show(`${top()}<div class="grow"><h1>わたしの記録</h1>${saveNote()}
+    ${cs.length ? `<ul class="rows gap16">${cs.map(c => { const a = rec(c.id).a; return `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${esc(c.title)}</b><span class="tri"><span>最初の刑<b>${esc(label(a[0]))}</b></span><span>最後の刑<b>${esc(label(a[3]))}</b></span><span class="real">実際の判決<b>${esc(c.answer.display)}</b></span></span></span>${A.next}</a></li>`; }).join('')}</ul>` : '<p class="gap16">事件を1件読むと、ここに並びます。</p>'}
+    ${C.TEST_MODE ? `<section class="gap48"><h2>テストの記録</h2><textarea id="log" class="gap8" readonly aria-label="テストの記録"></textarea><button type="button" id="log-copy" class="gap8">テストの記録をコピー</button><p id="log-msg" class="sub" aria-live="polite"></p></section>` : ''}
+    <section id="erase"></section></div>`, 'わたしの記録');
+  if (C.TEST_MODE) { const area = document.getElementById('log'), t = v => v ? new Date(v).toLocaleString('ja-JP') : '-';
+    area.value = Object.entries(S.cases).sort((x, y) => (x[1].t0 || 0) - (y[1].t0 || 0)).map(([id, r]) => [id, byId[id] ? byId[id].title : '', '開始 ' + t(r.t0), '終了 ' + t(r.t1), r.a.map(label).join(' → ')].join('｜')).join('\n') || '記録はありません。';
+    document.getElementById('log-copy').addEventListener('click', () => copy(area, document.getElementById('log-msg'))); }
+  const box = document.getElementById('erase');
+  const ask = focus => { if (!Object.keys(S.cases).length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<button type="button" class="text" id="del">記録を全部消す</button>'; const b = document.getElementById('del'); if (focus) b.focus();
+    b.addEventListener('click', () => { box.innerHTML = '<p>記録を全部消しますか。消した記録は戻せません。</p><div class="two gap8"><button type="button" id="no">残しておく</button><button type="button" id="yes">全部消す</button></div>';
+      document.getElementById('no').focus(); document.getElementById('no').addEventListener('click', () => ask(true));
+      document.getElementById('yes').addEventListener('click', () => { S = { v: 1, cases: {}, notice: {} }; save(); records(); }); }); };
+  ask(false);
+};
+
+const about = () => show(`${top()}<div class="grow"><h1>このサイトについて</h1>${C.SHOW_UNCHECKED ? '<p class="gap16"><b>これは試作です。</b>事件の内容は照合前で、誤りがある可能性があります。</p>' : ''}
+  ${[['事件の選び方', '実際の刑事事件の判決をもとにしています。名前や場所は伏せています。判決文が公開されている事件から選んだため、結果の割合は裁判全体の割合とは違います。'],
+     ['読む時の注意', '見出しと事情は、判決の一部を短く言い換えたものです。裁判所は、ここに書かれていない証拠や事情も見て判断しています。法律の助言ではありません。'],
+     ['記録の扱い', '記録は、この端末の中だけに残ります。運営者には送られません。「わたしの記録」から消せます。'],
+     ['運営者', '公開前に記入'], ['誤りの報告と、削除の依頼', '公開前に記入'], ['訂正の履歴', '公開前に記入'],
+     ['書体', 'Zen Old Mincho、BIZ UDPGothic（どちらも SIL Open Font License 1.1）']].map(([h, t]) => `<h2 class="gap32">${h}</h2><p class="gap8">${t}</p>`).join('')}</div>`, 'このサイトについて');
+
+/* ---------- 画面の切り替え ---------- */
+const route = () => {
+  const h = location.hash.slice(1), m = h.match(/^case-(\d+)(?:-(\d))?$/), fm = h.match(/^file-(\w+)$/);
+  if (h === 'records') return records();
+  if (h === 'about') return about();
+  if (fm) { const f = files.find(x => x.id === fm[1]); return f ? compare(f) : home(); }
+  if (!m) return home();
+  const c = byId[m[1]];
+  if (!c) return show(`${top()}<div class="grow"><h1 class="gap16">この事件は、いま公開していません</h1></div><div class="bar"><a class="btn main" href="#home">一覧へ戻る</a></div>`);
+  if (fileOf(c).death && !Object.keys(S.notice).length) return notice(route);
+  const p = Math.min(4, progress(c.id)), n = m[2] === undefined ? p : +m[2];
+  if (m[2] === undefined || n > p) return location.replace(`#case-${c.id}-${p}`);
+  if (n < 4) play(c, n); else result(c);
+};
+window.addEventListener('hashchange', route);
+let timer; const refit = () => { clearTimeout(timer); timer = setTimeout(fitDock, 100); };
+window.addEventListener('resize', refit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+route();
+}
