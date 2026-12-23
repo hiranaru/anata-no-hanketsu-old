@@ -47,13 +47,23 @@ const show = (html, title) => {
   if (h) { h.tabIndex = -1; if (focusNext) h.focus({ preventScroll: true }); }
   focusNext = true;
 };
-/* 判決画面で、刑の名前だけでは分からないものに付ける説明 */
+/* 刑の言葉の説明。刑を選ぶ画面と、判決画面で使う */
+const MEAN = {
+  prison: ['懲役', '刑務所に入る刑です。2025年6月から、名前が「拘禁刑」に変わりました。'],
+  suspended: ['執行猶予', '有罪ですが、すぐには刑務所に入りません。決められた期間、新しい罪を犯さずに過ごせば、入らずに済みます。3年までの懲役に付けられます。'],
+  life: ['無期懲役', '期間を決めずに、刑務所に入る刑です。10年たつと、仮に出ることを審査できるようになります。'],
+  death: ['死刑', '命を奪う刑です。'],
+  fine: ['罰金', '国にお金を払う刑です。'],
+  acquittal: ['無罪', '罪になりません。証拠が足りず、罪を犯したと言い切れない時も、無罪になります。']
+};
+const TIP = { suspended: 'すぐには刑務所に入らない（3年まで）', life: '期間を決めずに刑務所に入る', fine: 'お金を払う', acquittal: '罪にならない', prison: '刑務所に入る' };
 const WORD = {
-  suspended: c => `執行猶予${c.answer.probationYears}年は、${c.answer.probationYears}年間を無事に過ごせば、刑務所に入らずに済むことです。`,
-  life: () => '無期懲役は、期間を決めずに刑務所に入る刑です。10年たつと、仮に出ることを審査できるようになります。'
+  suspended: c => `すぐには刑務所に入りません。${c.answer.probationYears}年間、新しい罪を犯さずに過ごせば、入らずに済みます。`,
+  life: () => MEAN.life[1]
 };
 const day = d => { const [y, m, n] = d.split('-').map(Number); return `${y}年${m}月${n}日の判決`; };
-const law = c => `<details class="plain gap8"><summary>罪名：${esc(c.charge)}</summary><div class="sub"><p>${esc(c.chargeNote)}。</p><p class="gap8">法律で決められた刑：${esc(c.lawRange)}。</p></div></details>`;
+const law = c => `<details class="plain gap8"><summary>罪名：${esc(c.charge)}</summary><div class="sub"><p>${esc(c.chargeNote)}。</p><p class="gap8">法律で決められた刑：${esc(c.lawRange)}。</p></div></details>
+  <details class="plain"><summary>刑の言葉の意味</summary><dl class="mean">${Object.entries(MEAN).filter(([k]) => k === 'prison' || k === 'acquittal' || c.ruler[k]).map(([, [t, d]]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></details>`;
 
 /* 量刑のマス。1マスが1年。押した所までが刑になる */
 const board = (c, start) => {
@@ -71,7 +81,7 @@ const board = (c, start) => {
         const m = cur && cur.m, yu = cur && cur.kind === 'suspended';
         now.className = cur ? '' : 'none';
         now.textContent = cur ? label(this.value) : '刑を決めてください';
-        tip.textContent = !cur ? '1マス＝1年' : yu ? '期間を無事に過ごせば刑務所に入らない。3年まで' : m && m <= 36 && m > 12 ? 'もう一度押すと半年単位' : '';
+        tip.textContent = !cur ? '1マス＝1年' : m && !yu && m <= 36 && m > 12 ? 'もう一度押すと半年単位' : TIP[cur.kind] || '';
         root.querySelectorAll('.cell').forEach(b => { const n = +b.dataset.n, on = m && n * 12 <= m, h = m && !on && (n - 1) * 12 < m;
           b.className = 'cell' + (on || h ? (yu ? ' yu' : '') + (h ? ' half' : on && !yu ? ' on' : '') : '');
           b.setAttribute('aria-pressed', m && Math.ceil(m / 12) === n ? 'true' : 'false'); });
@@ -115,7 +125,7 @@ const home = () => {
     ${saveNote()}
     <div class="gap48">${list.map(f => `<section aria-labelledby="f-${f.id}"><h2 id="f-${f.id}">${esc(f.title)}</h2>
       <ul class="rows gap8">${f.open.map(id => { const c = byId[id], r = rec(id);
-        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body"><b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
+        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body">${f.famous ? `<span class="sub">${esc(c.source.known)}</span>` : ''}<b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
       ${f.open.length === 3 && f.open.every(done) ? `<li><a class="row" href="#file-${f.id}"><span class="body"><b>3件の判決を並べて読む</b></span>${A.next}</a></li>` : ''}</ul></section>`).join('')}</div>
     ${list.length < files.length ? '<button type="button" class="wide gap24" id="more">もっと見る</button>' : ''}
     <div class="two gap48"><a class="btn" href="#records">わたしの記録</a><a class="btn" href="#about">このサイトについて</a></div></div>`);
@@ -137,7 +147,7 @@ const past = (c, n, body) => show(`${top(n, n ? `case-${c.id}-${n - 1}` : '')}<d
 const play = (c, n) => {
   const told = [c.headline, ...c.facts.map(f => f.text)].slice(0, n + 1), now = told.pop();
   const body = `${told.length ? `<div class="told">${told.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : A.ex[c.id] || ''}
-    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。</p>` + law(c)}`;
+    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。${fileOf(c).famous ? `「${esc(c.source.known)}」と呼ばれています。` : ''}</p>` + law(c)}`;
   if (progress(c.id) > n) return past(c, n, body);
   if (!n) started[c.id] = started[c.id] || Date.now();
   const before = n ? rec(c.id).a[n - 1] : null, b = board(c, before);
@@ -241,7 +251,7 @@ const about = () => show(`${top()}<div class="grow"><h1>このサイトについ
   ${[['事件の選び方', 'すべて、日本の裁判所で判決が出た実際の刑事事件です。判決文がインターネットで公開されていて、だれでも読める事件だけを選びました。人の名前は伏せています。このため、結果の割合は裁判全体の割合とは違います。'],
      ['読む時の注意', '見出しと事情は、判決の一部を短く言い換えたものです。裁判所は、ここに書かれていない証拠や事情も見て判断しています。法律の助言ではありません。'],
      ['記録の扱い', '記録は、この端末の中だけに残ります。運営者には送られません。「わたしの記録」から消せます。'],
-     ['運営者', '準備中'], ['誤りの報告と、削除の依頼', '準備中'],
+     ['運営者', esc(C.OPERATOR || '準備中')], ['誤りの報告と、削除の依頼', C.CONTACT ? `<a class="doc" href="mailto:${esc(C.CONTACT)}">${esc(C.CONTACT)}</a>` : '準備中'],
      ['訂正の履歴', '2026年12月23日：二審の判決が見つかったため、「78歳の知人の死亡」の判決を懲役4年から無罪に直しました。判決文を読めない2件（自転車の死亡事故、コンビニ店長の殺害）を外し、別の2件に入れ替えました。'],
      ['書体', 'Zen Old Mincho、BIZ UDPGothic（どちらも SIL Open Font License 1.1）']].map(([h, t]) => `<h2 class="gap32">${h}</h2><p class="gap8">${t}</p>`).join('')}</div>`, 'このサイトについて');
 

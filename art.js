@@ -60,7 +60,13 @@ window.ART = {
     '35': two,
     '36': two,
     '37': S('<path class="t" d="M8 34H56V44H8Z"/><path d="M8 18V54M56 34V54M8 44H56M8 34H56"/><rect class="b" x="13" y="26" width="13" height="8" rx="3"/><path d="M44 26V10M38 10H50M44 14H49V22H39V14H44"/>'),
-    '38': S('<path class="t" d="M12 30H52V54H12Z"/><path d="M6 32L32 12L58 32M12 28V54H52V28M8 54H56"/><path class="b" d="M27 38H37V54H27Z"/><path d="M17 38H22M42 38H47"/>')
+    '38': S('<path class="t" d="M12 30H52V54H12Z"/><path d="M6 32L32 12L58 32M12 28V54H52V28M8 54H56"/><path class="b" d="M27 38H37V54H27Z"/><path d="M17 38H22M42 38H47"/>'),
+    '39': S('<path class="t" d="M4 16H38V44H4ZM38 26H50L58 36V44H38Z"/><path d="M4 16H38V44H4ZM38 26H50L58 36V44H38ZM44 31V36H56"/><circle class="b" cx="15" cy="46" r="5"/><circle class="b" cx="48" cy="46" r="5"/><path d="M4 54H60"/>'),
+    '40': S('<path class="t" d="M8 12H56V44H8Z"/><path d="M8 12H56V44H8ZM24 54H40M32 44V54"/><path d="M20 24H36L31 19M44 33H28L33 38"/>'),
+    '41': two,
+    '42': S('<path class="t" d="M10 14H54V50H10Z"/><path d="M10 14H54V50H10ZM10 42H54"/><path class="b" d="M10 42L24 26L34 38L42 30L54 42Z"/><circle cx="44" cy="22" r="3"/>'),
+    '43': S('<path class="t" d="M12 14H52V54H12Z"/><path d="M12 14H52V54H12ZM27 54V44H37V54M6 54H58"/><path class="b" d="M19 21H27V27H19ZM37 21H45V27H37ZM19 33H27V39H19ZM37 33H45V39H37Z"/>'),
+    '44': S('<path class="t" d="M8 12H56V44H8Z"/><path d="M8 12H56V44H8ZM8 20H56M24 54H40M32 44V54M13 16H13.1M18 16H18.1"/><path class="b" d="M27 26L20 32L27 38M37 26L44 32L37 38"/>')
   },
   next: '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg>'
 };

@@ -139,3 +139,8 @@ textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;b
 /* 判決のすぐ下 */
 .first{font-family:var(--mincho);font-weight:600;font-size:1.125rem;line-height:1.7}
 .doc{display:inline-flex;align-items:center;min-height:44px}
+
+/* 刑の言葉の意味 */
+.mean{margin:0;font-size:.9375rem;line-height:1.7}
+.mean dt{font-weight:700;margin-top:8px}
+.mean dd{margin:0;color:var(--sub)}

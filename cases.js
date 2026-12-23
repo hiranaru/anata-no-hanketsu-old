@@ -8,7 +8,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
- "version": "2026-12-23-11",
+ "version": "2026-12-23-12",
  "files": [
   {
    "id": "conflict",
@@ -47,6 +47,35 @@ window.CASE_DATA = {
    ]
   },
   {
+   "id": "famous1",
+   "title": "広く知られた事件（その1）",
+   "death": true,
+   "famous": true,
+   "caseIds": [
+    "39",
+    "40",
+    "41"
+   ],
+   "compare": [
+    {
+     "label": "一審の判決",
+     "values": [
+      "死刑",
+      "罰金150万円",
+      "無罪"
+     ]
+    },
+    {
+     "label": "裁判所の見方",
+     "values": [
+      "動機に同情できる点はない",
+      "違法に使わせるつもりがあったとは言えない",
+      "善意だったが、蹴ったのは行き過ぎだった"
+     ]
+    }
+   ]
+  },
+  {
    "id": "small",
    "title": "盗みとごみの事件",
    "death": false,
@@ -70,6 +99,35 @@ window.CASE_DATA = {
       "病気で責任を負えるか",
       "罰金か、懲役も付けるか",
       "条例が正しいか"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famous2",
+   "title": "広く知られた事件（その2）",
+   "death": true,
+   "famous": true,
+   "caseIds": [
+    "42",
+    "43",
+    "44"
+   ],
+   "compare": [
+    {
+     "label": "争われたこと",
+     "values": [
+      "夫が人に頼んで撃たせたのか",
+      "善悪を判断する力があったか",
+      "不正なプログラムと言えるか"
+     ]
+    },
+    {
+     "label": "裁判所の見方",
+     "values": [
+      "確かに証明されたとは言えない",
+      "判断する力はあった",
+      "社会で許されないものとは言えない"
      ]
     }
    ]
@@ -2675,6 +2733,396 @@ window.CASE_DATA = {
     "court": "水戸地方裁判所土浦支部",
     "date": "2011-05-24",
     "number": "平成13年（た）第1号"
+   }
+  },
+  {
+   "id": "39",
+   "fileId": "famous1",
+   "title": "歩行者天国での無差別殺人",
+   "headline": "男が、歩行者天国にトラックで突っ込み、さらに通行人をナイフで次々に刺した。7人が死亡し、10人がけがをした。",
+   "charge": "殺人、殺人未遂など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "死刑、無期懲役、5年以上の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は派遣の仕事を転々とし、孤独を深めていた。ネットの掲示板などで、嫌がらせを受けたと思い込んでいた。",
+     "direction": "notCounted",
+     "courtNote": "動機やいきさつに、同情できる点は見いだせないとした"
+    },
+    {
+     "text": "男は、事件の前から念入りに準備していた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "男に前科はなかった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "death",
+    "months": null,
+    "probationYears": null,
+    "display": "死刑"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2015,
+   "instance": "最高裁",
+   "reasonHeavier": [
+    "見知らぬ7人の命を奪い、社会に大きな衝撃を与えた",
+    "念入りに準備し、強い殺意があった",
+    "遺族の処罰感情がきわめて厳しい"
+   ],
+   "reasonLighter": [
+    "前科がない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85010.pdf",
+    "known": "秋葉原通り魔事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2015-02-02",
+    "number": "平成24年（あ）第1647号"
+   }
+  },
+  {
+   "id": "40",
+   "fileId": "famous1",
+   "title": "ファイル交換ソフトの公開",
+   "headline": "被告人が、ファイルを交換するソフトを作り、ネットで公開した。別の2人が、そのソフトでゲームなどを無断で配った。",
+   "charge": "著作権法違反の手助け（ほう助）",
+   "chargeNote": "ほかの人が著作権を侵害するのを、手助けする罪",
+   "lawRange": "当時の著作権法違反は、3年以下の懲役か300万円以下の罰金。手助けした人の刑は、それより軽くなる",
+   "ruler": {
+    "fine": true,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 36,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "このソフトで流れていたファイルの約4割は、無断で配られた著作物だと見られていた。",
+     "direction": "notCounted",
+     "courtNote": "当時の使われ方を正確に示す証拠はないとした"
+    },
+    {
+     "text": "被告人は、著作権を侵害する人がいることも、その人数が増えていることも知っていた。",
+     "direction": "notCounted",
+     "courtNote": "例外とは言えないほど多くの人が違法に使うと分かっていた、とまでは言えないとした"
+    },
+    {
+     "text": "被告人は、違法なファイルをやり取りしないよう、ソフトを公開したページで注意していた。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審は罰金150万円。最高裁でも、裁判官の1人は有罪だと反対した）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2011,
+   "instance": "最高裁",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "特定の人が違法に使うと知りながら渡したわけではない",
+    "違法に使わないよう、いつも注意していた",
+    "関心の中心は、技術にあった"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-81846.pdf",
+    "known": "Winny事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2011-12-19",
+    "number": "平成21年（あ）第1900号"
+   }
+  },
+  {
+   "id": "41",
+   "fileId": "famous1",
+   "title": "空手の蹴りによる死亡",
+   "headline": "空手三段の被告人が、夜の路上で、31歳の男性の顔を蹴った。男性は転倒し、8日後に死亡した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "当時の傷害致死は、2年以上15年以下の懲役。事情によって減らせる",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "被告人は、男性が女性に暴力をふるっていると思い、助けに入った。実際は、男性は酔った女性をなだめていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男性が両手を胸の前に上げたので、被告人は殴られると思って蹴った。男性は、身を守ろうとしていただけだった。",
+     "direction": "lighter"
+    },
+    {
+     "text": "被告人は身長約180センチ、体重80キロを超えていた。男性は約160センチ、約60キロで、何も持っていなかった。",
+     "direction": "heavier"
+    }
+   ],
+   "answer": {
+    "kind": "suspended",
+    "months": 18,
+    "probationYears": 3,
+    "display": "懲役1年6か月、執行猶予3年（一審は無罪。最高裁も、この二審の結論を認めた）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "東京高裁",
+   "year": 1984,
+   "instance": "二審",
+   "reasonHeavier": [
+    "31歳の男性の命が奪われた",
+    "男性に落ち度はなかった",
+    "声をかける、腕を払うなど、ほかの方法があった",
+    "遺族への償いがされていない"
+   ],
+   "reasonLighter": [
+    "善意から、女性を助けようとした",
+    "外国から来て、日本の生活習慣をよく知らなかったことも、思い違いの一因だった",
+    "前科がなく、まじめに暮らしていた"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-20342.pdf",
+    "known": "勘違い騎士道事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "1984-11-22",
+    "number": "昭和59年（う）第445号"
+   }
+  },
+  {
+   "id": "42",
+   "fileId": "famous2",
+   "title": "旅先での妻の銃撃",
+   "headline": "夫が、保険金を得るため、アメリカの路上で、人に妻を銃で撃たせて殺害したとして、殺人の罪に問われた。",
+   "charge": "殺人など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "夫は、事件の約3か月前にも、人に頼んで妻を殴らせていた。その時は、殺すつもりがあった。",
+     "direction": "notCounted",
+     "courtNote": "以前の事件をもとに、この事件も夫がさせたと決めるのは、大雑把すぎるとした"
+    },
+    {
+     "text": "現場には白い車がいた。夫は「見ていない」と話したが、夫が撮った写真に、その車の一部が写っていた。",
+     "direction": "notCounted",
+     "courtNote": "うその疑いがあるとしたが、夫が撃たせたことの証明にはならないとした"
+    },
+    {
+     "text": "だれが撃ったのかは、分からなかった。撃った人として一緒に裁判になった人は、無罪になった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審は無期懲役。別の保険金詐欺の罪は、懲役1年、執行猶予3年）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "東京高裁",
+   "year": 1998,
+   "instance": "二審",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "夫がだれに頼んだのか、分からない",
+    "頼んだことを示す電話や、会った証拠がほとんどない",
+    "疑いを残さないほど、確かに証明されたとは言えない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-20153.pdf",
+    "known": "ロス疑惑"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "1998-07-01",
+    "number": "平成6年（う）第1200号"
+   }
+  },
+  {
+   "id": "43",
+   "fileId": "famous2",
+   "title": "アニメ制作会社への放火",
+   "headline": "41歳の男が、アニメ制作会社の建物にガソリンをまいて、火をつけた。36人が死亡し、32人がけがをした。",
+   "charge": "殺人、殺人未遂、現住建造物等放火など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "死刑、無期懲役、5年以上の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は、自分の小説をこの会社に盗まれたと信じ込んでいた。病気による妄想だった。",
+     "direction": "notCounted",
+     "courtNote": "妄想は動機に影響したが、放火という方法を選んだことには、ほとんど影響しなかったとした"
+    },
+    {
+     "text": "男は約8か月間、実行を思いとどまっていた。事件の直前にも、十数分迷っていた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "男は子どものころ、父から虐待を受けていた。裁判では、遺族に謝った。",
+     "direction": "notCounted",
+     "courtNote": "虐待の影響は限られ、心から反省しているとも言えないとした"
+    }
+   ],
+   "answer": {
+    "kind": "death",
+    "months": null,
+    "probationYears": null,
+    "display": "死刑（二審の前に、本人が控訴を取り下げた。弁護人は、取り下げは無効だと申し立てた）"
+   },
+   "prosecutorRequest": "死刑",
+   "court": "京都地裁",
+   "year": 2024,
+   "instance": "一審",
+   "reasonHeavier": [
+    "36人の命を奪った",
+    "計画的で、確実に大勢を殺害しようとした",
+    "ガソリンを使った危険で残酷な方法だった",
+    "遺族の処罰感情が厳しい",
+    "善悪を判断し、思いとどまる力はあった"
+   ],
+   "reasonLighter": [
+    "妄想が動機に影響した（影響は大きくないとした）"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93013.pdf",
+    "known": "京都アニメーション放火殺人事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "京都地方裁判所",
+    "date": "2024-01-25",
+    "number": "令和2年（わ）第1282号"
+   }
+  },
+  {
+   "id": "44",
+   "fileId": "famous2",
+   "title": "サイトに置いたプログラム",
+   "headline": "被告人が、自分のサイトを見た人のパソコンを、知らせずに仮想通貨をかせぐ作業に使うプログラムを置いた。",
+   "charge": "不正指令電磁的記録保管",
+   "chargeNote": "人のパソコンに意図しない動きをさせる、不正なプログラムを保管する罪",
+   "lawRange": "2年以下の懲役か、30万円以下の罰金",
+   "ruler": {
+    "fine": true,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 24,
+    "life": false,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "サイトを見た人に、同意を求める画面も、説明もなかった。",
+     "direction": "notCounted",
+     "courtNote": "見た人の意図に反する動きだと認めたが、それだけで不正なプログラムとは言えないとした"
+    },
+    {
+     "text": "パソコンの動きは少し遅くなり、電気も少し多く使った。見た人が気づくほどではなかった。",
+     "direction": "lighter"
+    },
+    {
+     "text": "パソコンへの影響は、サイトに出る広告と、大きくは変わらなかった。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null,
+    "display": "無罪（一審は無罪、二審は罰金10万円）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2022,
+   "instance": "最高裁",
+   "reasonHeavier": [],
+   "reasonLighter": [
+    "広告を出すプログラムと比べて、影響に大きな差がない",
+    "仮想通貨の信用を保つための仕組みで、社会で許されないものとは言えない"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90869.pdf",
+    "known": "Coinhive（コインハイブ）事件"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2022-01-20",
+    "number": "令和2年（あ）第457号"
    }
   }
  ]
