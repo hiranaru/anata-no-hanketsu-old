@@ -35,6 +35,27 @@ h1.small{font-size:1.125rem}
 section+section{margin-top:48px}
 .ph{display:inline-block;max-width:100%}
 
+/* 言語の切り替え */
+.lang{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:.9375rem}
+.hero{position:relative}.hero .lang{position:absolute;top:0;right:max(16px,calc(50% - 304px))}
+@media(max-width:599px){.hero .logo{padding-top:44px}}
+.gate .lang{display:flex;width:max-content;margin:-24px 0 0 auto}
+/* 英語の画面 */
+:root:lang(en){--sp:0}
+/* BIZ UDPGothicの ’ は幅が広く、単語の途中が空いて見えるので、引用符だけ明朝を使う */
+@font-face{font-family:"EnQuote";font-weight:400 700;font-display:swap;src:url(fonts/zen-old-mincho-600.woff2) format("woff2");unicode-range:U+2018-201D}
+:root:lang(en){--gothic:"EnQuote","BIZ UDPGothic","Segoe UI",Arial,sans-serif}
+:lang(en) body{letter-spacing:0;line-break:auto;overflow-wrap:break-word}
+:lang(en) :is(h1,h2,h3,.read,.told,.min,.pen,.row b,.now b,.record .b dd,.pick button,.yr,.first,.tri b){letter-spacing:0}
+:lang(en) .big{font-size:1.375rem;line-height:1.55}
+:lang(en) .pick{grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,4fr)}
+:lang(en) .pick button,:lang(en) .yr{font-size:1rem;line-height:1.25}
+:lang(en) .tri>span{grid-template-columns:7.8em minmax(0,1fr)}
+:lang(en) .record>div{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}
+:lang(en) .record .b dd{font-size:clamp(1.125rem,5vw,1.375rem)}
+.logo.en{width:min(74vw,340px)}
+.gate .logo.en{width:min(52vw,220px)}
+
 /* 始める前の注意 */
 .gate{flex:1;display:flex;align-items:center;justify-content:center;margin:0 calc(50% - 50vw);padding:32px 16px;background:var(--wall);color:var(--on-wall)}
 .gate>div{width:100%;max-width:480px}

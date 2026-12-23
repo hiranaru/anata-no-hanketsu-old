@@ -56,8 +56,24 @@
 ## ファビコンとシェア用の画像
 
 - favicon.svg、favicon.ico、apple-touch-icon.png：表紙の壁の色に「判」の1文字。
-- ogp.png（1200×630px）：題字、「実際の事件を読んで、刑を決める」、法廷の絵。中央の630px四方だけを切り取られても、題字と文が切れない。
-- 画像を替えた時は、index.html の `ogp.png?v=1` の数字を増やす。
+- ogp.png（1200×630px）：題字、「あなたなら、懲役何年にしますか」、法廷の絵。中央の630px四方だけを切り取られても、題字と文が切れない。
+- 画像を替えた時は、index.html の `ogp.png?v=2` の数字を増やす。
+
+## 英語の画面
+
+| 日本語 | 英語 |
+| --- | --- |
+| あなたの判決（題名） | Your Verdict |
+| あなたなら、懲役何年にしますか | How many years would you give? |
+| 無罪／年／死刑 | Not guilty／years／Death |
+| あなたの判決／実際の判決 | Your verdict／Real sentence |
+| 求刑 | Request（下に What prosecutors asked for と書く） |
+| 私なら、懲役10年 | I’d give 10 years in prison |
+
+- 「my sentence」「your sentence」は使わない。日本語の「私の刑」と同じで、自分が受ける刑に読める。
+- 題字は「d」の縦画を伸ばして、物差しの目盛りを刻んだもの。
+- 押す場所の順番と、出す順番は、日本語と同じにする。
+- 日本の決まり（懲役は最長30年、死刑がある、市民が裁判に加わる）は、「About this site」と「What these penalties mean」で説明する。
 
 ## 事件の並べ方
 
