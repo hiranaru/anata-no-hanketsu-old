@@ -13,7 +13,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
- "version": "2026-12-23-20",
+ "version": "2026-12-23-21",
  "cases": [
   {
    "id": "81",
