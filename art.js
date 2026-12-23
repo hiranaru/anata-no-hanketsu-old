@@ -78,7 +78,10 @@ window.ART = {
     '53': S('<circle class="t" cx="32" cy="34" r="18"/><circle cx="18" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="32" cy="34" r="18"/><ellipse class="b" cx="32" cy="41" rx="7" ry="5"/><path d="M25 31H25.1M39 31H39.1M32 39V42"/>'),
     '54': S('<path class="t" d="M18 12H42L39 52H21Z"/><path d="M18 12H42L39 52H21ZM42 20H50V36H40.5M19 24H41"/>'),
     '55': S('<path class="t" d="M14 10H50V46H14Z"/><path d="M14 10H50V46H14ZM14 32H50M32 16V32M18 54L23 46M46 54L41 46"/><circle class="b" cx="22" cy="39" r="2.5"/><circle class="b" cx="42" cy="39" r="2.5"/>'),
-    '56': S('<path class="t" d="M18 12H42L39 52H21Z"/><path d="M18 12H42L39 52H21ZM42 20H50V36H40.5M19 24H41"/>')
+    '56': S('<path class="t" d="M18 12H42L39 52H21Z"/><path d="M18 12H42L39 52H21ZM42 20H50V36H40.5M19 24H41"/>'),
+    '57': two,
+    '58': two,
+    '59': S('<path class="t" d="M8 22H56V48H8Z"/><path d="M8 22H56V48H8ZM22 22L26 14H38L42 22"/><circle class="b" cx="32" cy="35" r="9"/><circle cx="32" cy="35" r="4"/><path d="M47 28H50"/>')
   },
   next: '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg>'
 };

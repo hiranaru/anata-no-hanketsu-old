@@ -8,7 +8,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
- "version": "2026-12-23-13",
+ "version": "2026-12-23-14",
  "files": [
   {
    "id": "conflict",
@@ -241,6 +241,34 @@ window.CASE_DATA = {
       "全くなかった疑いが残る",
       "かなり弱っていたが、少しは残っていた",
       "全くなかった"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "youth",
+   "title": "10代の少年が起こした事件",
+   "death": true,
+   "caseIds": [
+    "57",
+    "58",
+    "59"
+   ],
+   "compare": [
+    {
+     "label": "事件の時の年齢",
+     "values": [
+      "18歳",
+      "18歳",
+      "16歳"
+     ]
+    },
+    {
+     "label": "少年だったことについての裁判所の見方",
+     "values": [
+      "考えに入れても、死刑を避ける理由にはならない",
+      "それだけを理由に、刑を軽くすることはできない",
+      "刑務所の中で、立ち直りを目指せる"
      ]
     }
    ]
@@ -3487,7 +3515,8 @@ window.CASE_DATA = {
    "source": {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92456.pdf",
-    "known": "神戸市北区5人殺傷事件"
+    "known": "神戸市北区5人殺傷事件",
+    "show": true
    },
    "checks": {
     "facts": "ai",
@@ -3551,7 +3580,8 @@ window.CASE_DATA = {
    "source": {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89228.pdf",
-    "known": "淡路島5人殺害事件"
+    "known": "淡路島5人殺害事件",
+    "show": true
    },
    "checks": {
     "facts": "ai",
@@ -4002,7 +4032,8 @@ window.CASE_DATA = {
    "source": {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-5530.pdf",
-    "known": "スーパーフリー事件"
+    "known": "スーパーフリー事件",
+    "show": true
    },
    "checks": {
     "facts": "ai",
@@ -4015,6 +4046,216 @@ window.CASE_DATA = {
     "number": "平成15年合（わ）第275号など"
    },
    "care": "sexual"
+  },
+  {
+   "id": "57",
+   "fileId": "youth",
+   "title": "女性と生後11か月の娘の殺害",
+   "headline": "男が、18歳の時に、23歳の女性と、生後11か月の娘を殺害した。",
+   "charge": "殺人、強姦致死など（当時の罪名）",
+   "chargeNote": "殺意をもって人を死亡させる罪や、性的暴行をして人を死亡させる罪",
+   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "男は事件の時、18歳になって30日だった。18歳未満なら、死刑にはできなかった。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男は子どものころ、父の暴力を受けていた。中学生の時に、母を亡くした。",
+     "direction": "lighter"
+    },
+    {
+     "text": "男は、裁判が最高裁に進んだあと、「殺すつもりはなかった」と、それまでの話を変えた。",
+     "direction": "heavier"
+    }
+   ],
+   "answer": {
+    "kind": "death",
+    "months": null,
+    "probationYears": null,
+    "display": "死刑（一審と最初の二審は無期懲役。最後の最高裁でも、裁判官の1人は審理をやり直すべきだと反対した）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "最高裁",
+   "year": 2012,
+   "instance": "最高裁（2回目）",
+   "reasonHeavier": [
+    "何の落ち度もない2人の命を奪った",
+    "筋の通らない説明をしていて、本当に反省しているとは言えない",
+    "遺族の処罰感情がきわめて厳しい",
+    "社会に大きな衝撃を与えた"
+   ],
+   "reasonLighter": [
+    "事件の時、少年だった",
+    "初めから殺害を計画していたわけではない",
+    "前科がなく、立ち直る可能性もないとは言えない",
+    "遺族に、謝罪の手紙などを送った"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-82012.pdf",
+    "known": "光市母子殺害事件",
+    "show": true
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "最高裁判所",
+    "date": "2012-02-20",
+    "number": "平成20年（あ）第1136号"
+   },
+   "care": "youth",
+   "after": "罪を犯した時に18歳未満だった人に、死刑を科すことは、法律で禁じられています。少年法は、罪を犯した時に少年だった人の名前や顔写真を伝えることを、原則として禁じています。",
+   "afterTitle": "少年に対する刑"
+  },
+  {
+   "id": "58",
+   "fileId": "youth",
+   "title": "17歳の高校生の殺害",
+   "headline": "18歳の少年が、仲間と一緒に、17歳の女子高校生を約40日間閉じ込め、暴行を続けて殺害した。",
+   "charge": "殺人、監禁など",
+   "chargeNote": "殺意をもって人を死亡させる罪や、人を閉じ込める罪",
+   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役。複数の罪をまとめて裁くと、年数の上限は20年",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 240,
+    "life": true,
+    "death": true
+   },
+   "facts": [
+    {
+     "text": "少年は、仲間の中心になって事件を進めた。",
+     "direction": "heavier"
+    },
+    {
+     "text": "少年は中学で柔道に打ち込み、就職してから約1年は、まじめに働いていた。",
+     "direction": "lighter"
+    },
+    {
+     "text": "少年の両親は、遺族に5000万円を差し出した。",
+     "direction": "lighter"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 240,
+    "probationYears": null,
+    "display": "懲役20年（一審は懲役17年。一緒に裁かれた3人は、最も重い人で懲役5年以上10年以下）"
+   },
+   "prosecutorRequest": "不明",
+   "court": "東京高裁",
+   "year": 1991,
+   "instance": "二審",
+   "reasonHeavier": [
+    "中心になって、むごい暴行と殺害を進めた",
+    "遺族の処罰感情が厳しく、社会への影響も大きい",
+    "少年だということだけを理由に、刑を軽くすることはできない"
+   ],
+   "reasonLighter": [
+    "仕事にまじめに取り組んでいた時期があった",
+    "両親が、遺族に5000万円を差し出した",
+    "一審のあとも反省を深めている"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-20261.pdf",
+    "known": "女子高生コンクリート詰め殺人事件",
+    "show": true
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "1991-07-12",
+    "number": "平成2年（う）第1058号"
+   },
+   "care": "youth",
+   "after": "罪を犯した時に18歳未満だった人に、死刑を科すことは、法律で禁じられています。この少年は18歳だったので、死刑や無期懲役を選ぶこともできました。少年法は、罪を犯した時に少年だった人の名前や顔写真を伝えることを、原則として禁じています。",
+   "afterTitle": "少年に対する刑"
+  },
+  {
+   "id": "59",
+   "fileId": "youth",
+   "title": "写真館の店主の殺害",
+   "headline": "16歳の少年が、写真館の71歳の店主を襲い、殺害した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "lawRange": "16歳には死刑を科せない。当時選べたのは、無期懲役、10年以上15年以下の懲役、「5年以上10年以下」のように幅のある懲役など",
+   "ruler": {
+    "fine": false,
+    "suspended": true,
+    "prisonMin": 12,
+    "prisonMax": 180,
+    "life": true,
+    "death": false
+   },
+   "facts": [
+    {
+     "text": "少年は、いら立ちをぶつけるために襲った。店主とは、数回会っただけだった。",
+     "direction": "heavier"
+    },
+    {
+     "text": "少年に、非行の記録はなかった。人との付き合い方が、十分に身についていなかった。",
+     "direction": "lighter"
+    },
+    {
+     "text": "検察官は、懲役15年を求めた。",
+     "direction": "unknown"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null,
+    "display": "懲役5年以上10年以下"
+   },
+   "prosecutorRequest": "懲役15年",
+   "court": "和歌山地裁",
+   "year": 2007,
+   "instance": "一審",
+   "reasonHeavier": [
+    "身を守ろうとする相手を、一方的に攻撃し続けた",
+    "遺族の処罰感情が厳しい",
+    "反省が足りず、母親のせいにする態度が目立った"
+   ],
+   "reasonLighter": [
+    "事件には、心の不調の影響もあった",
+    "それまで非行がなく、立ち直る可能性は十分ある",
+    "母親が、遺族に1000万円を払うと申し出ている"
+   ],
+   "source": {
+    "type": "court",
+    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36271.pdf"
+   },
+   "checks": {
+    "facts": "ai",
+    "human": null,
+    "finality": null
+   },
+   "record": {
+    "court": "和歌山地方裁判所",
+    "date": "2007-07-31",
+    "number": "平成18年（わ）第506号"
+   },
+   "care": "youth",
+   "after": "「5年以上10年以下」のように幅のある刑は、立ち直りの様子を見て、出る時期を決められるようにしたものです。当時は、これが幅のある刑の上限でした。2014年に「10年以上15年以下」まで重くできるように変わりました。",
+   "afterTitle": "少年に対する刑"
   }
  ]
 };

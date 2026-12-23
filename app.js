@@ -30,7 +30,7 @@ const term = m => (m >= 12 ? Math.floor(m / 12) + '年' : '') + (m % 12 ? m % 12
 const label = k => { const { kind, m } = split(k);
   return kind === 'prison' ? '懲役' + term(m) : kind === 'suspended' ? `懲役${term(m)}、執行猶予付き` : KIND[kind]; };
 /* 「懲役3年、」と「執行猶予付き」の間でだけ折り返す */
-const pen = t => t.split('、').map((x, i, l) => `<span class="ph">${esc(x)}${i < l.length - 1 ? '、' : ''}</span>`).join('');
+const pen = t => (t.match(/.+?(?:、|以上|$)/g) || [t]).map(x => `<span class="ph">${esc(x)}</span>`).join('');
 const path = a => { const m = a.filter((k, i) => !i || k !== a[i - 1]);
   return m.every(k => split(k).kind === 'prison') ? '懲役' + m.map(k => term(split(k).m)).join('→') : m.map(label).join('→'); };
 /* ---------- 部品 ---------- */
@@ -132,7 +132,7 @@ const home = () => {
     ${saveNote()}
     <div class="gap48">${list.map(f => `<section aria-labelledby="f-${f.id}"><h2 id="f-${f.id}">${esc(f.title)}</h2>
       <ul class="rows gap8">${f.open.map(id => { const c = byId[id], r = rec(id);
-        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body">${f.famous ? `<span class="sub">${esc(c.source.listName || c.source.known)}</span>` : ''}<b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
+        return `<li><a class="row" href="#case-${id}">${A.ex[id] || ''}<span class="body">${f.famous || c.source.show ? `<span class="sub">${esc(c.source.listName || c.source.known)}</span>` : ''}<b>${esc(c.headline)}</b>${done(id) ? `<span class="dn"><span><i class="dot"></i>あなた ${esc(label(r.a[3]))}</span><span><i class="dot real"></i>実際の判決 ${esc(c.answer.display)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}
       ${f.open.length === 3 && f.open.every(done) ? `<li><a class="row" href="#file-${f.id}"><span class="body"><b>3件の判決を並べて読む</b></span>${A.next}</a></li>` : ''}</ul></section>`).join('')}</div>
     ${list.length < files.length ? '<button type="button" class="wide gap24" id="more">もっと見る</button>' : ''}
     <div class="two gap48"><a class="btn" href="#records">わたしの記録</a><a class="btn" href="#about">このサイトについて</a></div></div>`);
@@ -145,6 +145,7 @@ const WARN = {
   death: '人が亡くなった実際の事件',
   child: '幼い子どもや小学生が亡くなった実際の事件',
   sexual: '性暴力の実際の事件',
+  youth: '10代の少年が起こした、つらい内容を含む実際の事件',
   hard: '家庭の中の、つらい内容を含む実際の事件'
 };
 const kindOf = c => c.care || (fileOf(c).death ? 'death' : '');
@@ -162,7 +163,7 @@ const past = (c, n, body) => show(`${top(n, n ? `case-${c.id}-${n - 1}` : '')}<d
 const play = (c, n) => {
   const told = [c.headline, ...c.facts.map(f => f.text)].slice(0, n + 1), now = told.pop();
   const body = `${told.length ? `<div class="told">${told.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : A.ex[c.id] || ''}
-    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。${fileOf(c).famous ? (c.source.listName ? '' : `「${esc(c.source.known)}」と呼ばれています。`) : ''}</p>` + law(c)}`;
+    <h1 class="read big gap16">${n ? `<span class="sr">事情${n}。</span>` : ''}${esc(now)}</h1>${n ? '' : `<p class="sub gap8">${c.year}年に判決が出た、実際の事件です。${fileOf(c).famous || c.source.show ? (c.source.listName ? '' : `「${esc(c.source.known)}」と呼ばれています。`) : ''}</p>` + law(c)}`;
   if (progress(c.id) > n) return past(c, n, body);
   if (!n) started[c.id] = started[c.id] || Date.now();
   const before = n ? rec(c.id).a[n - 1] : null, b = board(c, before);
@@ -213,7 +214,7 @@ const result = c => {
   <p class="gap16">${esc(c.record.court)}、${day(c.record.date)}${src.known ? `。「${esc(src.known)}」と呼ばれている` : ''}。<br><a class="doc" href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">判決文を読む（${src.host === 'umin' ? '大学病院のネットワークUMIN' : '裁判所のサイト'}、PDF）</a></p>
   <section class="gap48"><h2>裁判所の理由</h2>
     ${list('刑を重くした理由', c.reasonHeavier.map(esc))}${list(free ? '無罪にした理由' : '刑を軽くした理由', c.reasonLighter.map(esc))}
-    ${c.after ? `<h3 class="gap24">心神喪失とは</h3><p class="gap8">${esc(c.after)}</p>` : ''}
+    ${c.after ? `<h3 class="gap24">${esc(c.afterTitle || '心神喪失とは')}</h3><p class="gap8">${esc(c.after)}</p>` : ''}
     ${list(free ? '有罪の理由にしなかったこと' : '刑に反映しなかったこと', c.facts.filter(x => x.direction === 'notCounted').map(x => `${esc(x.text)}<br><span class="sub">裁判所は、${esc(x.courtNote)}。</span>`))}</section>
   ${changed.length ? `<section><h2>あなたが刑を変えたところ</h2>${changed.map(([t, x, y]) => `<div class="turn gap16"><p>${esc(t)}</p><p class="min">${pen(label(x))} <span aria-label="から">→</span> ${pen(label(y))}</p></div>`).join('')}</section>` : ''}
   <section class="folds"><details><summary>罪名、求刑、事件番号</summary><div><dl class="kv">
