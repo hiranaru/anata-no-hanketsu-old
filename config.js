@@ -4,6 +4,6 @@ window.CONFIG = {
   SHOW_UNCHECKED: true,
   // true: 「わたしの記録」に「テストの記録をコピー」を出す
   TEST_MODE: true,
-  // 公開するURL。例 "https://example.com/hanketsu/"。空の間は、シェア文にリンクを入れない
-  SITE_URL: ""
+  // 公開するURL。例 "https://example.com/hanketsu/"。空にすると、シェア文にリンクを入れない
+  SITE_URL: "https://hiranaru.github.io/anata-no-hanketsu/"
 };
