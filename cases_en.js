@@ -150,8 +150,7 @@ window.CASE_EN = {
   "known": "the 2023 attack on the prime minister",
   "court": "Wakayama District Court",
   "request": "15 years in prison",
-  "display": "10 years in prison",
-  "wiki": "Attempted assassination of Fumio Kishida"
+  "display": "10 years in prison"
  },
  "23": {
   "title": "Fire at a temple",
@@ -266,25 +265,6 @@ window.CASE_EN = {
   "court": "Tokyo High Court",
   "request": "8 years in prison",
   "display": "6 years in prison"
- },
- "77": {
-  "title": "Shooting in a police box",
-  "headline": "A 19-year-old police officer shot and killed a 41-year-old senior officer in their police box.",
-  "charge": "Murder and firearms offenses",
-  "chargeNote": "causing a death with intent to kill, and firing a handgun",
-  "lawRange": "Murder is death, life imprisonment, or 5 years or more. Together with firing the gun, the maximum fixed term is 30 years",
-  "facts": [
-   "The victim was the senior in charge of training him. The young officer was troubled by the way he was taught.",
-   "He fired twice from close range, then fled in a patrol car.",
-   "It was sudden, not planned. He had been a police officer for about a year."
-  ],
-  "why": "Two shots at close range showed a strong intent to kill, and an officer trusted with a gun had betrayed that trust. He could have talked to someone. But it was not planned, and the training of new officers also had problems, so the sentence was lighter than prosecutors asked for.",
-  "note": "",
-  "final": "No appeal was made. Final in February 2019",
-  "known": "Shiga police box shooting",
-  "court": "Otsu District Court",
-  "request": "25 years in prison",
-  "display": "22 years in prison"
  },
  "70": {
   "title": "Taking customer data",
@@ -550,8 +530,7 @@ window.CASE_EN = {
   "known": "Meat Hope scandal",
   "court": "Sapporo District Court",
   "request": "6 years in prison",
-  "display": "4 years in prison",
-  "wiki": "Meat Hope"
+  "display": "4 years in prison"
  },
  "13": {
   "title": "Scam calls from abroad",
@@ -589,8 +568,7 @@ window.CASE_EN = {
   "known": "Osaka child abandonment case",
   "court": "Osaka District Court",
   "request": "Life in prison",
-  "display": "30 years in prison",
-  "wiki": "Osaka child abandonment case"
+  "display": "30 years in prison"
  },
  "36": {
   "title": "The death of a paint shop owner",
@@ -648,27 +626,6 @@ window.CASE_EN = {
   "court": "Sapporo District Court",
   "request": "18 years in prison",
   "display": "18 years in prison"
- },
- "73": {
-  "title": "The killing of both parents",
-  "headline": "A 19-year-old son stabbed his father and mother to death.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "lawRange": "Death, life imprisonment, or 5 years or more. For killing two people, the maximum fixed term is 30 years",
-  "facts": [
-   "He had bought a knife beforehand. He also stabbed his mother when she tried to stop him.",
-   "From early childhood his father had hit and insulted him. Over his university grades he was made to kneel for one to two hours and harshly scolded.",
-   "Many relatives, including his sister, asked for leniency."
-  ],
-  "why": "He had prepared a knife, and taking two lives was extremely grave. But the court said the crime would not have happened without the father’s abuse, and found reason for sympathy. With relatives hoping for a light sentence, the term was shorter than prosecutors asked for.",
-  "note": "",
-  "final": "The high court and Supreme Court upheld it. Final in August 2024",
-  "known": "Kyushu University student parricide",
-  "after": "Since April 2022, people who were 18 or 19 at the time of a crime are called “specified juveniles” and can receive almost the same sentences as people aged 20 and over.",
-  "afterTitle": "Sentences for 18- and 19-year-olds",
-  "court": "Saga District Court",
-  "request": "28 years in prison",
-  "display": "24 years in prison"
  },
  "02": {
   "title": "The nursery director’s embezzlement",
@@ -1124,8 +1081,7 @@ window.CASE_EN = {
   "known": "Mangamura",
   "court": "Fukuoka District Court",
   "request": "4 years 6 months in prison and a fine of ¥10 million",
-  "display": "3 years in prison",
-  "wiki": "Mangamura"
+  "display": "3 years in prison"
  },
  "96": {
   "title": "The watch shop robbery",
@@ -1448,8 +1404,7 @@ window.CASE_EN = {
   "known": "Super Free case",
   "court": "Tokyo District Court",
   "request": "15 years in prison",
-  "display": "14 years in prison",
-  "wiki": "Super Free"
+  "display": "14 years in prison"
  },
  "122": {
   "title": "Cash for 100 people",
@@ -1545,27 +1500,6 @@ window.CASE_EN = {
   "court": "Fukuoka District Court",
   "request": "6 years in prison",
   "display": "1 year 6 months in prison"
- },
- "58": {
-  "title": "The killing of a 17-year-old student",
-  "headline": "An 18-year-old boy and his friends held a 17-year-old high school girl captive for about 40 days, kept beating her, and killed her.",
-  "charge": "Murder, confinement and other charges",
-  "chargeNote": "causing a death with intent to kill, and confining someone",
-  "lawRange": "At the time, murder was death, life imprisonment, or 3 years or more. When several crimes are tried together, the maximum fixed term was 20 years",
-  "facts": [
-   "He was the leader who drove the crime.",
-   "In junior high he had devoted himself to judo, and for about a year after starting work he worked hard.",
-   "His parents offered the family ¥50 million."
-  ],
-  "why": "He led the brutal violence and the killing. The court said being a minor was not in itself a reason to reduce the sentence. After considering the time he had worked hard and his parents’ offer of ¥50 million, it gave a heavier sentence than the first court.",
-  "note": "The first court gave 17 years. The heaviest sentence for the other three was 5 to 10 years",
-  "final": "No further appeal. Final in July 1991",
-  "known": "Concrete-encased high school girl murder case",
-  "after": "Japanese law forbids the death penalty for anyone under 18 at the time of the crime. He was 18, so death or life imprisonment was possible. The Juvenile Act also bars, in principle, reporting the name or photo of someone who was a minor when the crime was committed.",
-  "afterTitle": "Sentences for juveniles",
-  "court": "Tokyo High Court",
-  "request": "Life in prison",
-  "display": "20 years in prison"
  },
  "135": {
   "title": "Fleeing a patrol car",
@@ -1738,27 +1672,6 @@ window.CASE_EN = {
   "request": "30 years in prison",
   "display": "20 years in prison"
  },
- "59": {
-  "title": "The killing of a photo studio owner",
-  "headline": "A 16-year-old boy attacked and killed the 71-year-old owner of a photo studio.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "lawRange": "A 16-year-old cannot be sentenced to death. The options at the time included life imprisonment, 10 to 15 years, or a range such as “5 to 10 years”",
-  "facts": [
-   "He attacked to vent his irritation. He had met the owner only a few times.",
-   "He had no record of delinquency. He had not really learned how to get along with people.",
-   "His mother offered to pay the family ¥10 million."
-  ],
-  "why": "He kept attacking a man who was trying to protect himself. He showed too little remorse and often blamed his mother. But psychological problems had played a part, he had never been in trouble before, and the court saw a good chance that he could recover.",
-  "note": "",
-  "final": "",
-  "known": "",
-  "after": "A sentence with a range, such as “5 to 10 years”, lets the release date depend on how a young person recovers. At the time this was the heaviest such sentence. In 2014 the limit was raised to “10 to 15 years”.",
-  "afterTitle": "Sentences for juveniles",
-  "court": "Wakayama District Court",
-  "request": "15 years in prison",
-  "display": "5 to 10 years in prison"
- },
  "127": {
   "title": "The gas canister explosions",
   "headline": "The defendant set off gas canister explosions five times in about two months, in a parking lot, a large store and other places.",
@@ -1894,7 +1807,7 @@ window.CASE_EN = {
  },
  "137": {
   "title": "The school operator’s subsidies",
-  "headline": "The head of a school corporation falsified construction costs for a new school and the number of kindergarten teachers, among other things, and obtained about ¥170 million in public subsidies by fraud.",
+  "headline": "The head of a school corporation falsified construction costs, teacher numbers and other figures, and obtained about ¥170 million in public subsidies by fraud.",
   "charge": "Fraud",
   "chargeNote": "obtaining money by deception",
   "lawRange": "Fraud is up to 10 years in prison. When several crimes are tried together, the maximum is 15 years",
@@ -1909,7 +1822,6 @@ window.CASE_EN = {
   "known": "Moritomo Gakuen scandal",
   "court": "Osaka High Court",
   "request": "7 years in prison",
-  "display": "5 years in prison",
-  "wiki": "Moritomo Gakuen scandal"
+  "display": "5 years in prison"
  }
 };

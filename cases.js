@@ -13,7 +13,7 @@
    checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
    source.hideLink: true=実名が載っているため、画面にリンクを出さない */
 window.CASE_DATA = {
- "version": "2026-12-24-01",
+ "version": "2026-12-24-02",
  "cases": [
   {
    "id": "81",
@@ -704,57 +704,6 @@ window.CASE_DATA = {
    "requestSource": "Wikipedia"
   },
   {
-   "id": "77",
-   "title": "交番での射殺",
-   "headline": "19歳の警察官が、交番で、41歳の先輩の警察官を拳銃で撃って殺害した。",
-   "charge": "殺人、銃刀法違反",
-   "chargeNote": "殺意をもって人を死亡させる罪と、拳銃を撃った罪など",
-   "lawRange": "殺人は、死刑、無期懲役、5年以上の懲役。拳銃を撃った罪と合わせて、年数の上限は30年",
-   "facts": [
-    {
-     "text": "亡くなったのは、仕事を教える担当の先輩だった。警察官は、指導のされ方に悩んでいた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "警察官は、近くから2発撃った。そのあと、パトカーで逃げた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "前から計画したものではなく、突然の犯行だった。警察官になって、1年ほどだった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 264,
-    "probationYears": null,
-    "display": "懲役22年"
-   },
-   "prosecutorRequest": "懲役25年",
-   "court": "大津地方裁判所",
-   "year": 2019,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88517.pdf",
-    "known": "河瀬駅前交番警察官射殺事件",
-    "wiki": "河瀬駅前交番警察官射殺事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大津地方裁判所",
-    "date": "2019-02-08",
-    "number": "平成30年（わ）第235号"
-   },
-   "why": "近くから2発撃った強い殺意と、拳銃を持つことを許された警察官が信頼を裏切ったことを重く見ました。相談するなど、ほかの方法もあったとしました。一方で、計画した犯行ではなく、新人を育てる体制にも問題があったことなどを考えに入れ、求刑より軽い刑にしました。",
-   "final": "控訴がなく、2019年2月に確定"
-  },
-  {
    "id": "70",
    "title": "顧客情報の持ち出し",
    "headline": "システムエンジニアが、会社の顧客の情報を約2989万件持ち出し、一部を名簿業者に渡した。",
@@ -1426,7 +1375,6 @@ window.CASE_DATA = {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36276.pdf",
     "known": "ミートホープ事件",
-    "wiki": "ミートホープ",
     "show": true
    },
    "checks": {
@@ -1683,59 +1631,6 @@ window.CASE_DATA = {
     "number": "平成18年（わ）第1664号"
    },
    "why": "知らない人を襲って寂しさを晴らそうとした動機は、あまりにも身勝手だとしました。襲うために自転車を盗むなど計画的で、頭や背中を何度も刺した強い殺意があったとしました。2人が助かったのは運がよかっただけだとして、求刑どおりの刑にしました。"
-  },
-  {
-   "id": "73",
-   "title": "父と母の殺害",
-   "headline": "19歳の長男が、父と母を刺して殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。2人を殺害した時は、年数の上限は30年",
-   "facts": [
-    {
-     "text": "長男は、前もってナイフを買っていた。止めに入った母も刺した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "長男は幼いころから、父に暴力や暴言を受けていた。大学の成績のことで、1時間から2時間、正座をさせられ、強く叱られた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "妹など多くの遺族が、刑を軽くするよう求めた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 288,
-    "probationYears": null,
-    "display": "懲役24年"
-   },
-   "prosecutorRequest": "懲役28年",
-   "court": "佐賀地方裁判所",
-   "year": 2023,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92865.pdf",
-    "known": "九州大学生両親殺害事件",
-    "wiki": "九州大学生両親殺害事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "佐賀地方裁判所",
-    "date": "2023-09-15",
-    "number": "令和5年（わ）第44号"
-   },
-   "why": "前もってナイフを用意していて、2人の命を奪った結果はきわめて重いとしました。一方で、父の虐待がなければ事件は起きなかったとして、同情すべき点を認めました。遺族が軽い刑を望んでいることなども考えに入れ、求刑より軽い刑にしました。",
-   "final": "二審と最高裁も認め、2024年8月に確定",
-   "after": "2022年4月から、事件の時に18歳か19歳だった人は「特定少年」と呼ばれ、20歳以上の人とほとんど同じ刑を科せるようになりました。",
-   "afterTitle": "18歳と19歳に対する刑"
   },
   {
    "id": "02",
@@ -2883,7 +2778,6 @@ window.CASE_DATA = {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90489.pdf",
     "known": "漫画村",
-    "wiki": "漫画村",
     "show": true
    },
    "checks": {
@@ -3760,7 +3654,6 @@ window.CASE_DATA = {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90558.pdf",
     "known": "2019年の参議院選挙の買収事件",
-    "wiki": "河井夫妻選挙違反事件",
     "show": true
    },
    "checks": {
@@ -3810,8 +3703,7 @@ window.CASE_DATA = {
    "source": {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92835.pdf",
-    "known": "ALS患者嘱託殺人事件",
-    "wiki": "ALS患者嘱託殺人事件"
+    "known": "ALS患者嘱託殺人事件"
    },
    "checks": {
     "facts": "ai",
@@ -3968,60 +3860,6 @@ window.CASE_DATA = {
     "number": "平成16年（わ）第257号"
    },
    "why": "殺意があったとは言い切れないとして、殺人未遂ではなく、傷害の罪にしました。抵抗しない高齢の人を何度も蹴ったことは命に関わる危険があり、暴行などの前科も多いとしました。20万円を払って謝罪したことも、考えに入れました。"
-  },
-  {
-   "id": "58",
-   "title": "17歳の高校生の殺害",
-   "headline": "18歳の少年が、仲間と一緒に、17歳の女子高校生を約40日間閉じ込め、暴行を続けて殺害した。",
-   "charge": "殺人、監禁など",
-   "chargeNote": "殺意をもって人を死亡させる罪や、人を閉じ込める罪",
-   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役。複数の罪をまとめて裁くと、年数の上限は20年",
-   "facts": [
-    {
-     "text": "少年は、仲間の中心になって事件を進めた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "少年は中学で柔道に打ち込み、就職してから約1年は、まじめに働いていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "少年の両親は、遺族に5000万円を差し出した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 240,
-    "probationYears": null,
-    "display": "懲役20年（一審は懲役17年。一緒に裁かれた3人は、最も重い人で懲役5年以上10年以下）"
-   },
-   "prosecutorRequest": "無期懲役",
-   "court": "東京高裁",
-   "year": 1991,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-20261.pdf",
-    "known": "女子高生コンクリート詰め殺人事件",
-    "wiki": "女子高生コンクリート詰め殺人事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京高等裁判所",
-    "date": "1991-07-12",
-    "number": "平成2年（う）第1058号"
-   },
-   "after": "罪を犯した時に18歳未満だった人に、死刑を科すことは、法律で禁じられています。この少年は18歳だったので、死刑や無期懲役を選ぶこともできました。少年法は、罪を犯した時に少年だった人の名前や顔写真を伝えることを、原則として禁じています。",
-   "afterTitle": "少年に対する刑",
-   "requestSource": "https://ja.wikipedia.org/wiki/女子高生コンクリート詰め殺人事件",
-   "why": "中心になって、むごい暴行と殺害を進めたことを重く見ました。少年だということだけを理由に、刑を軽くすることはできないとしました。まじめに働いた時期があったこと、両親が遺族に5000万円を差し出したことなども考えに入れたうえで、一審より重い刑にしました。",
-   "final": "上告せず、1991年7月に確定"
   },
   {
    "id": "135",
@@ -4462,55 +4300,6 @@ window.CASE_DATA = {
    "final": "控訴がなく、2024年7月に確定"
   },
   {
-   "id": "59",
-   "title": "写真館の店主の殺害",
-   "headline": "16歳の少年が、写真館の71歳の店主を襲い、殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "16歳には死刑を科せない。当時選べたのは、無期懲役、10年以上15年以下の懲役、「5年以上10年以下」のように幅のある懲役など",
-   "facts": [
-    {
-     "text": "少年は、いら立ちをぶつけるために襲った。店主とは、数回会っただけだった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "少年に、非行の記録はなかった。人との付き合い方が、十分に身についていなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "少年の母親は、遺族に1000万円を払うと申し出た。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役5年以上10年以下"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "和歌山地裁",
-   "year": 2007,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36271.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "和歌山地方裁判所",
-    "date": "2007-07-31",
-    "number": "平成18年（わ）第506号"
-   },
-   "after": "「5年以上10年以下」のように幅のある刑は、立ち直りの様子を見て、出る時期を決められるようにしたものです。当時は、これが幅のある刑の上限でした。2014年に「10年以上15年以下」まで重くできるように変わりました。",
-   "afterTitle": "少年に対する刑",
-   "why": "身を守ろうとする相手を、一方的に攻撃し続けたことを重く見ました。反省が足りず、母親のせいにする態度も目立ったとしました。一方で、心の不調の影響もあり、それまで非行がなく、立ち直る可能性は十分あるとしました。"
-  },
-  {
    "id": "127",
    "title": "連続ガスボンベ爆発",
    "headline": "被告人が、約2か月の間に、駐車場や大型店などで、ガスボンベを5回爆発させた。",
@@ -4885,7 +4674,6 @@ window.CASE_DATA = {
     "type": "court",
     "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91249.pdf",
     "known": "森友学園問題",
-    "wiki": "森友学園問題",
     "show": true
    },
    "checks": {
