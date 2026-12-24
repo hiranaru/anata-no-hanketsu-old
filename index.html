@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>あなたの判決</title>
-<meta name="claude:search" content="実際の刑事事件の見出しだけを読んで、自分なら懲役何年にするかを直感で決め、くわしい事情を3つ知るたびに考え直すゲーム。最後に、自分の判決と実際の判決を左右に並べて見る。法廷の絵と明朝体の厳かな画面。量刑を考える、裁判員体験に近い読み物。">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="日本で実際に起きた事件を読んで、自分なら懲役何年にするかを決めるゲーム。見出しだけで決めたあと、くわしい事情を3つ読み、最後に実際の判決と見比べます。">
 <link rel="alternate" hreflang="ja" href="https://hiranaru.github.io/anata-no-hanketsu/">
@@ -25,14 +24,15 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
-<main id="app"><h1>あなたの判決</h1><p>読み込んでいます。</p></main>
-<noscript><p>このページを使うには、JavaScriptを有効にしてください。</p></noscript>
-<script src="config.js?v=15"></script>
-<script src="cases.js?v=15"></script>
-<script src="art.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<main id="app"><p class="load">読み込んでいます。</p></main>
+<noscript><style>#app{display:none}</style><p class="load">このページを使うには、JavaScriptを有効にしてください。</p></noscript>
+<script>function ng(){document.getElementById('app').innerHTML='<div class="load-ng"><p class=\'load\'>読み込めませんでした。電波のある所で、もう一度開いてください。</p><button type=\'button\' class=\'main\' onclick=\'location.reload()\'>もう一度開く</button></div>'}</script>
+<script src="config.js?v=16" onerror="ng()"></script>
+<script src="cases.js?v=16" onerror="ng()"></script>
+<script src="art.js?v=16" onerror="ng()"></script>
+<script src="app.js?v=16" onerror="ng()"></script>
 </body>
 </html>
