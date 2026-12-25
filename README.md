@@ -1,4 +1,4 @@
-# あなたの判決（公開版 2.1）
+# あなたの判決（公開版 2.2）
 
 > 事件の文は、判決文をAIが要約したものです。人による見直しは済んでいません。
 
@@ -10,10 +10,10 @@
 | art.js | 題字、法廷の絵 |
 | style.css | 見た目。色は先頭の表だけで変えられる |
 | app.js | 画面と動き |
-| cases.js | 105件の出題データ（実刑96件、執行猶予3件、無罪6件） |
-| cases_en.js | 105件の英語の文。番号は cases.js と同じ |
+| cases.js | ゲームに出る84件の出題データ（実刑76件、執行猶予2件、無罪6件） |
+| cases_en.js | 84件の英語の文。番号は cases.js と同じ |
 | library.js | 「判決を検索して読む」の画面と動き |
-| library-data.js、library-ja.js、library-en.js | 検索する文と出典、通読の文 |
+| library-data.js、library-ja.js、library-en.js | 検索する文と出典、通読の文（ゲームに出る事件と、通読だけの事件を合わせて102件） |
 | en/index.html | 英語の入口。ほかのファイルは日本語と共通 |
 | config.js | 運営、連絡先、選べる年数 |
 | favicon.svg、favicon.ico、apple-touch-icon.png | ブラウザのタブと、スマホのホーム画面に出る印 |

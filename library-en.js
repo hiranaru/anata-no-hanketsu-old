@@ -1,10 +1,10 @@
 /* 通読の英語の文。build.py が作る。手で直さない */
 window.LIBRARY_TEXT = {
  "81": {
-  "t": "Safe deposit boxes and spare keys",
+  "t": "Safe deposit boxes and their keys",
   "p": [
-   "A bank manager stole cash, gold and other property from customers’ safe deposit boxes. The manager used spare keys kept by the bank, among other means.",
-   "The court counted nine thefts and found losses of more than ¥390 million in total. The bank began compensating the customers, and some of the gold was recovered. The court had to weigh the abuse of a trusted position against the manager’s cooperation afterward."
+   "A bank employee stole cash, gold and other property from customers’ safe deposit boxes. The defendant used keys kept by the bank, among other means.",
+   "The thefts were repeated, and the losses exceeded ¥390 million in total. The bank began compensating the customers, and some of the gold was recovered. The court had to weigh the abuse of a trusted position against the defendant’s cooperation afterward."
   ],
   "v": [
    [
@@ -13,17 +13,17 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court said the customers, who trusted the bank to keep their valuables safe, were not at fault. It found the manager’s responsibility grave because the manager abused a position of control over the boxes. It also considered the manager’s help in recovering the losses.",
+  "w": "The court said the customers, who trusted the bank to keep their valuables safe, were not at fault. It found the defendant’s responsibility grave because the defendant abused a position of control over the boxes. It also considered the defendant’s help in recovering the losses.",
   "q": [
    "How should being trusted with wide authority at work affect a person’s responsibility?",
-   "When a bank uses a spare key, who should check, and how, to prevent the same harm?"
+   "When a bank uses a key it keeps, who should check, and how, to prevent the same harm?"
   ],
   "n": ""
  },
  "70": {
   "t": "Customer data taken from work",
   "p": [
-   "The defendant, whose job involved a company’s customer data, copied about 29.89 million records to a personal device without permission and gave some of them to a data broker.",
+   "The defendant, whose job involved a company’s customer data, copied about 30 million records to a personal device without permission and gave some of them to a data broker.",
    "The defendant had access to the data for work. There was a system to alert managers when large amounts of data were taken out, but it was not actually working. On appeal the question was whether flaws in the company’s controls should count when sentencing the defendant."
   ],
   "v": [
@@ -140,34 +140,6 @@ window.LIBRARY_TEXT = {
   ],
   "n": "Death / Violence or confinement"
  },
- "138": {
-  "t": "A late role in an attempted fraud",
-  "p": [
-   "Someone made a false phone call to cheat a person out of cash. The person who took the call saw through the lie, went to the police, pretended to be fooled and sent a box with no cash in it.",
-   "It was after the call that the defendant agreed to collect the package. Not knowing that the lie had been discovered, the defendant accepted the box while thinking it might contain money from fraud. The question was how far the defendant was responsible after joining a fraud that had already been discovered."
-  ],
-  "v": [
-   [
-    "Trial court",
-    "Not guilty"
-   ],
-   [
-    "Appellate court",
-    "3 years in prison, suspended for 5 years"
-   ],
-   [
-    "Supreme Court",
-    "Appeal dismissed"
-   ]
-  ],
-  "s": "",
-  "w": "The trial court acquitted, and the appellate court convicted. The Supreme Court said that deceiving someone by phone and collecting the package were one plan from the start. Although the defendant joined partway, it held the defendant jointly responsible for attempted fraud and upheld the conviction.",
-  "q": [
-   "Should someone who joins partway be responsible for what was done before?",
-   "What would help someone asked “just to pick up a package” realize it may be fraud before taking part?"
-  ],
-  "n": ""
- },
  "139": {
   "t": "A disputed sign",
   "p": [
@@ -199,8 +171,8 @@ window.LIBRARY_TEXT = {
  "140": {
   "t": "A golf course and what was not disclosed",
   "p": [
-   "The defendant, a member of an organized crime group, used a golf course without telling the reception desk about this. The defendant was charged with fraud, accused of deceiving the golf course.",
-   "The golf course had a rule against use by people connected with organized crime, and a sign at the entrance said so. On the reception form, the defendant wrote a true name and address, and the fee was paid. The form did not ask whether the person was connected with organized crime, and the desk did not check. The dispute was whether failing to mention it amounted to deceiving someone."
+   "The golf course’s rules barred the defendant from playing there. The defendant checked in without disclosing this and was charged with fraud, accused of deceiving the golf course.",
+   "The rules did not allow people connected with organized crime to use the golf course, and a sign at the entrance said so. At the time, the defendant was a member of an organized crime group. On the reception form, the defendant wrote a true name and address, and the fee was paid. The form did not ask whether the person was connected with organized crime, and the desk did not check. The dispute was whether failing to mention it amounted to deceiving someone."
   ],
   "v": [
    [
@@ -500,17 +472,21 @@ window.LIBRARY_TEXT = {
  "102": {
   "t": "Money entrusted to a lawyer",
   "p": [
-   "The defendant, then a lawyer, used about ¥11.95 million entrusted by three clients for personal purposes.",
-   "Part of the money had been handed over by a client in custody in order to be released on bail. The defendant admitted the facts and was expelled from the bar association. The court considered whether the sentence could be suspended."
+   "A former lawyer misappropriated about ¥11.95 million held for clients in three matters. The clients were two companies and one individual.",
+   "Part of the money had been handed over by a client in custody in order to be released on bail. The defendant admitted the facts and was expelled from the bar association. The trial court considered whether the sentence could be suspended."
   ],
   "v": [
    [
     "Trial court",
     "2 years and 6 months in prison"
+   ],
+   [
+    "Afterward",
+    "According to a news report, the appeal court overturned the ruling and imposed a three-year prison sentence, suspended for five years. We have not verified whether the ruling is final."
    ]
   ],
   "s": "",
-  "w": "The court stressed the abuse of the trust placed in lawyers. It gave particular weight to the use of money that a client in custody had put aside for bail, and did not suspend the sentence.",
+  "w": "The trial court stressed the abuse of the trust placed in lawyers. It gave particular weight to the use of money that a client in custody had put aside for bail, and did not suspend the sentence.",
   "q": [
    "How should a sentence reflect a lawyer’s betrayal of clients’ trust?",
    "While a client is in custody, who can check how money entrusted for bail is being used?"
@@ -670,9 +646,9 @@ window.LIBRARY_TEXT = {
   "n": ""
  },
  "19": {
-  "t": "A struggle between service members and excessive self-defense",
+  "t": "A struggle at work and excessive self-defense",
   "p": [
-   "The defendant, a member of the Self-Defense Forces, used violence against a subordinate during a scuffle, and the subordinate died. The court found that, after being hit by the subordinate, the defendant hit back and struck the subordinate with a knee, among other acts.",
+   "The defendant used violence against a subordinate at work during a scuffle, and the subordinate died. The court found that, after being hit by the subordinate, the defendant hit back and struck the subordinate with a knee, among other acts.",
    "The trial court did not accept that the defendant was acting in self-protection. The appellate court did not look only at the last part of the response. It examined the whole sequence from the first blow. Where the court began looking changed its view of whether this was self-protection."
   ],
   "v": [
@@ -777,7 +753,7 @@ window.LIBRARY_TEXT = {
   "t": "The intermediary in a cash robbery",
   "p": [
    "The defendant passed information to accomplices and asked them to commit a robbery. They attacked a person and took ¥384 million in cash.",
-   "At the scene, the accomplices sprayed the victim with an irritant. The defendant was not there but was involved in hiding the stolen cash and received about ¥40 million. The court examined what role the defendant had played in the crime as a whole."
+   "At the scene, the accomplices sprayed the victim with an irritant. The defendant was not there but was involved in hiding the stolen cash and received about ¥40 million. Besides robbery causing injury, the charges included preparation for robbery over two earlier occasions of lying in wait. The court examined what role the defendant had played in the crime as a whole."
   ],
   "v": [
    [
@@ -786,7 +762,7 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court found that, although the defendant did not attack the victim in person, the defendant played a major part by asking others to commit the robbery and hiding the stolen cash. It also stressed the fear the victim suffered.",
+  "w": "The court found that, although the defendant did not attack the victim in person, the defendant played a major part by asking others to commit the robbery and hiding the stolen cash. It also stressed the fear the victim suffered. The court treated lying in wait beforehand as part of the robbery and did not punish it separately.",
   "q": [
    "Besides the amount stolen, what dangers and harm should count when deciding the sentence?",
    "What would help someone who is drawn into a robbery, or learns of the plan, stop before it happens?"
@@ -817,7 +793,7 @@ window.LIBRARY_TEXT = {
   "t": "The role of a caller in a fraud ring",
   "p": [
    "As a member of a fraud group, the defendant made calls to Japan from abroad and deceived people by pretending to be, among others, an official of an organization connected with banks.",
-   "Accomplices in Japan collected items such as bank cards from the people who believed the calls. Someone else had planned the fraud and recruited the members. The court examined how important the defendant’s role was, although the defendant did not collect any money or cards in person."
+   "Accomplices in Japan collected items such as bank cards from the people who believed the calls. Someone else had planned the fraud and recruited the members. The court examined how important the defendant’s role was, although the defendant did not collect any money or cards in person. The defense disputed whether the defendant could be said to have committed the fraud together with the others."
   ],
   "v": [
    [
@@ -836,7 +812,7 @@ window.LIBRARY_TEXT = {
  "62": {
   "t": "Children left without care",
   "p": [
-   "A mother left her two young children in a room and did not come home, and both children died. About 50 days passed between the last time she left home and her return.",
+   "A mother left her two young children in a room and did not come home, and both children died. More than a month passed between the last time she left home and her return.",
    "The periods she spent away had gradually become longer. The children could not get food for themselves. Whether the mother intended to kill was disputed. At the end of the judgment, the court also said that harm to children must be found earlier and that parents struggling to raise children need help."
   ],
   "v": [
@@ -1088,8 +1064,8 @@ window.LIBRARY_TEXT = {
  "113": {
   "t": "A child’s death at bath time",
   "p": [
-   "A young child drowned in the bath. The defendant, who was there, was charged with causing death by gross negligence for not watching the child.",
-   "The child had had a fever since morning and could barely walk unaided during the day. The defendant knew this but looked away, and for at least about four minutes did not notice that the child’s mouth and nose were under water. The same trial covered hitting the child on the head the day before, and extorting and attempting to extort money from other people."
+   "A young child drowned in the bath. The defendant, who was there, was charged with causing death by gross negligence for not watching the child. The same trial covered hitting the child on the head the day before, and extorting and attempting to extort money from other people.",
+   "The child had had a fever since morning and could barely walk unaided during the day. The court found that the defendant knew this but looked away, and for at least about four minutes did not notice that the child’s mouth and nose were under water. The defense disputed these charges, saying among other things that the death could not have been foreseen."
   ],
   "v": [
    [
@@ -1166,9 +1142,9 @@ window.LIBRARY_TEXT = {
   "n": "Harm to children / Death"
  },
  "97": {
-  "t": "Escaping from a moving vehicle",
+  "t": "The death of a child who was shut in",
   "p": [
-   "The defendant tried to take a minor away for a sexual purpose, shut the child in a car and drove off. Fearing harm, the child got out of the car on an expressway to escape, was left unable to move on the road, was hit by a car coming from behind and died.",
+   "The defendant tried to take a minor away for a sexual purpose and shut the child in a car. Fearing harm, the child got out of the car to escape and died.",
    "The question was how to connect the child’s own act of getting out of the car with the defendant’s act of shutting the child in. The same trial also covered a robbery in which the defendant took cash from a different person."
   ],
   "v": [
@@ -1293,26 +1269,6 @@ window.LIBRARY_TEXT = {
   ],
   "n": ""
  },
- "118": {
-  "t": "Racing on a public road",
-  "p": [
-   "The defendant suggested a race to another driver on a public road. To startle that driver, the defendant recklessly cut in front of the other car at high speed, and the two cars collided.",
-   "A passenger in the other car died. The passenger did not know that a race was going on. The defendant was also charged with driving with alcohol above the legal limit. The court examined the danger of cutting in and the death of a person who had nothing to do with the race."
-  ],
-  "v": [
-   [
-    "Trial court",
-    "3 years and 6 months in prison"
-   ]
-  ],
-  "s": "",
-  "w": "The court stressed that the defendant’s driving put others in danger and that a person who had nothing to do with the race died. The sentence also covers driving with alcohol above the legal limit.",
-  "q": [
-   "What would show which dangers each of the two drivers understood?",
-   "What would help passengers say they want to get out when a driver is about to start a dangerous race?"
-  ],
-  "n": "Death"
- },
  "108": {
   "t": "Explosions at multiple sites",
   "p": [
@@ -1377,7 +1333,7 @@ window.LIBRARY_TEXT = {
   "t": "A gap in essential care",
   "p": [
    "The defendant, a parent, left a child who needed regular medical care at home and stayed away overnight. The child died during that time.",
-   "To keep breathing, the child needed another person to give treatment at regular intervals, and the defendant knew this. The defendant was raising the child alone and working at the same time. The questions were how well the defendant understood the danger and how to weigh the daily burden."
+   "To stay alive, the child needed another person to keep giving treatment. The defendant was raising the child alone and working at the same time. The defense disputed, among other points, that the defendant had understood the danger. The court found that the defendant had understood it, and also considered how to weigh the daily burden."
   ],
   "v": [
    [
@@ -1416,8 +1372,8 @@ window.LIBRARY_TEXT = {
  "96": {
   "t": "Roles in a shop robbery",
   "p": [
-   "The defendant and accomplices broke into a watch shop, threatened the staff and took 41 watches with a total retail price of about ¥69 million.",
-   "The defendant went to the shop on someone’s instructions in order to be paid. An accomplice smashed a display case, and the defendant put the watches in a bag and carried them off. The question was how to weigh the fact that the defendant was only following instructions against how large a part the defendant played at the scene."
+   "At a watch shop, an accomplice threatened a staff member, and the defendant took 41 watches. Their total retail price was about ¥69 million.",
+   "The defendant went to the shop on someone’s instructions in order to be paid. The accomplice smashed a display case, and the defendant put the watches in a backpack and carried them away. The question was how to weigh the fact that the defendant was only following instructions against how large a part the defendant played at the scene."
   ],
   "v": [
    [
@@ -1426,7 +1382,7 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court accepted that the defendant was following instructions and showed remorse. But it said the defendant played an important role by bagging the watches and carrying them off, and that the loss was large, so it chose time in prison.",
+  "w": "The court accepted that the defendant was following instructions and showed remorse. But it said the defendant played an important role by putting the watches in a backpack and carrying them away, and that the loss was large, so it chose time in prison.",
   "q": [
    "When a crime is committed with others, how much weight should be given to what the defendant did in person?",
    "What kind of help would let someone being drawn into crime by the promise of money turn back?"
@@ -1711,8 +1667,8 @@ window.LIBRARY_TEXT = {
  "56": {
   "t": "Sexual violence in a group",
   "p": [
-   "Together with others, the defendant committed sexual violence against three people who were unable to resist, at gatherings where alcohol was served.",
-   "The defendant took part in planning the assaults and told others to carry them out. The court also found that the defendant kept a victim’s friend from coming to help. Since several people were involved, the trial examined the part each had played and how heavy the defendant’s responsibility was."
+   "Together with others, the defendant committed sexual violence against several people who were unable to resist.",
+   "The defendant took part in planning the assaults and told others to carry them out. Since several people were involved, the trial examined the part each had played and how heavy the defendant’s responsibility was."
   ],
   "v": [
    [
@@ -1724,7 +1680,7 @@ window.LIBRARY_TEXT = {
   "w": "The court found that the defendant led these crimes. Among the people involved, it judged the defendant’s responsibility to be especially heavy.",
   "q": [
    "When several people are involved in a crime, how should each person’s role be considered separately?",
-   "What can someone who notices that a friend is being kept away do, while protecting the victim’s wishes and safety?"
+   "What can people nearby who notice the danger do, while protecting the victim’s wishes and safety?"
   ],
   "n": "Sexual violence"
  },
@@ -1792,7 +1748,7 @@ window.LIBRARY_TEXT = {
   "t": "An assault on an elderly acquaintance",
   "p": [
    "The defendant repeatedly kicked an elderly acquaintance who was lying in the street and injured them. It began when the acquaintance criticized the way the defendant behaved when drinking.",
-   "Prosecutors said the defendant had meant to kill and charged attempted murder. The defense said the crime went no further than causing injury. Just after the incident, the defendant had used words meaning “I’ll kill you.” The question was how to understand those words."
+   "Prosecutors said the defendant had meant to kill and charged attempted murder. The defense said the crime went no further than causing injury. At the scene, and at a police station soon after, the defendant had said words to the effect that the acquaintance should be made to die. The question was how to understand those words."
   ],
   "v": [
    [
@@ -1943,8 +1899,8 @@ window.LIBRARY_TEXT = {
  "54": {
   "t": "Did the defendant know the person could not resist?",
   "p": [
-   "The defendant performed a sexual act on a person who had fallen asleep after drinking. The dispute was whether the defendant knew that the person was unable to resist.",
-   "The trial court accepted that the victim had been unable to resist but acquitted the defendant because doubt remained about whether the defendant knew this. The appellate court questioned the defendant directly about what the defendant had seen of the victim’s condition. The Supreme Court also considered the procedure for changing a trial court’s acquittal into a conviction."
+   "The defendant was charged with performing a sexual act on a person who had fallen asleep after drinking and was unable to resist. The dispute was whether the defendant knew that the person was in that condition.",
+   "The trial court accepted that the victim had been unable to resist but acquitted the defendant because doubt remained about whether the defendant knew this. The appellate court examined for itself what the defendant had seen of the victim’s condition, and convicted. The Supreme Court also considered the procedure for changing a trial court’s acquittal into a conviction."
   ],
   "v": [
    [
@@ -2071,26 +2027,6 @@ window.LIBRARY_TEXT = {
    "What can people outside do to help both a parent who is being controlled at home and a child who is growing weaker?"
   ],
   "n": "Harm to children / Death / Abuse or care"
- },
- "132": {
-  "t": "Hostages on a coach",
-  "p": [
-   "On a moving highway bus, the defendant threatened the driver with a knife and took the driver and passengers hostage. The defendant wanted to attract public attention.",
-   "The defendant told the driver to contact the police while continuing to drive. The 33 passengers were released at a rest area on the way, but the driver stayed on the bus and went on dealing with the defendant. The danger to the driver was not over when the passengers got off."
-  ],
-  "v": [
-   [
-    "Trial court",
-    "4 years in prison"
-   ]
-  ],
-  "s": "",
-  "w": "The court stressed the danger created on a moving bus and the fear the driver went on feeling even after the passengers got off. It also considered that the family would support the defendant’s rehabilitation, among other points.",
-  "q": [
-   "What would show how much danger the passengers on the moving bus were in?",
-   "When a driver has to deal with something like this alone, how can the bus company and the police help?"
-  ],
-  "n": "Violence or confinement"
  },
  "133": {
   "t": "Counterfeit banknotes",

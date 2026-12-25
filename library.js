@@ -1,6 +1,6 @@
 /* 判決の検索と通読。app.js から渡された部品だけを使い、ゲームの記録には触らない */
-window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, inst, show, langLink, cases, byId, carry, spot }) => {
-  const DATA = window.LIBRARY_DATA, TEXT = window.LIBRARY_TEXT, all = cases.filter(c => DATA[c.id] && TEXT[c.id]), by = new Map(all.map(c => [c.id, c]));
+window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, inst, show, langLink, cases, carry, spot }) => {
+  const DATA = Object.fromEntries(Object.entries(window.LIBRARY_DATA).map(([k, v]) => [k.slice(1), v])), TEXT = window.LIBRARY_TEXT, all = cases.filter(c => DATA[c.id] && TEXT[c.id]), by = new Map(all.map(c => [c.id, c]));
   const PAGE = 20, NEW = { q: '', topic: '', kind: '', sk: '', n: PAGE };
   /* 条件と位置。この画面を開いている間だけ覚える。row は選んだ行、origin は関連記事をたどる前の記事 */
   let S = { ...NEW, row: '', origin: '', seen: false, moved: false, top: '' };
@@ -42,7 +42,7 @@ window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, i
       <form class="find gap24" role="search" id="find"><label class="sel" for="lib-q">${L('検索', 'Search')}</label><input id="lib-q" type="search" value="${esc(S.q)}" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="lib-help"><p class="sub gap8" id="lib-help">${L('言葉か、作品内の番号（No.06 など）で探せます。', 'Search by word, or by this site’s own case number (such as No. 06).')}</p>
         <div class="picks gap8">${pick('lib-topic', L('分野', 'Topic'), TOPICS)}${pick('lib-kind', L('判決の種類', 'Outcome'), KINDS)}${pick('lib-sk', L('審級', 'Court stage'), STAGES)}</div>
         <button type="button" class="text gap8" id="lib-clear">${L('条件をクリア', 'Clear filters')}</button></form>
-      <section class="gap24" aria-labelledby="lib-count"><h2 id="lib-count" aria-live="polite">${count()}</h2><p class="sub">${L('日本の裁判全体の傾向を表すものではありません。', 'These cases do not represent Japanese trials as a whole.')}</p><div id="lib-out">${result()}</div></section></div>`, L('判決を検索して読む', 'Browse court rulings'));
+      <section class="gap24" aria-labelledby="lib-count"><h2 id="lib-count" aria-live="polite">${count()}</h2><p class="sub">${L('判決の種類は、取り上げた審級の結果です。日本の裁判全体の傾向を表すものではありません。', 'Outcomes are for the court stage covered here. These cases do not represent Japanese trials as a whole.')}</p><div id="lib-out">${result()}</div></section></div>`, L('判決を検索して読む', 'Browse court rulings'));
     const $ = id => document.getElementById(id), q = $('lib-q'), out = $('lib-out'), sel = { topic: $('lib-topic'), kind: $('lib-kind'), sk: $('lib-sk') };
     let typing = false, timer;
     /* 入力欄は作り直さない。変換中の文字とカーソルを守るため、件数と結果だけを書き換える */
@@ -76,7 +76,7 @@ window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, i
       ${orig(c, src.length ? `${court.length ? `<h3 class="gap16">${L('裁判所の判決・決定（PDF）', 'Court rulings (PDF, in Japanese)')}</h3><ul>${court.map(paper).join('')}</ul>` : ''}${etc.length ? `<h3 class="gap16">${L('判決とは別の資料（PDF）', 'Other material, not a ruling (PDF, in Japanese)')}</h3><ul>${etc.map(paper).join('')}</ul>` : ''}<p class="sub gap8">${L('リンクは新しいタブで開きます。', 'Links open in a new tab.')}</p>` : '')}
       <p class="sub gap8">${BASIS}</p></section>`; };
   const read = id => {
-    const c = by.get(id); if (!c) { location.replace('#library'); return; }
+    const c = by.get(id);
     const t = TEXT[id], order = S.seen ? hits() : all, i = order.findIndex(x => x.id === id), prev = order[i - 1], next = i < 0 ? null : order[i + 1];
     if (S.origin === id || !by.has(S.origin)) S.origin = '';
     const rel = DATA[id].rel.filter(k => by.has(k) && k !== id);
@@ -100,5 +100,5 @@ window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, i
   /* 言語を切り替える時に渡すもの。次の画面が受け取ったら、すぐ消える */
   const pass = () => { const at = [...document.querySelectorAll('#hits .row')].find(e => e.getBoundingClientRect().top >= 0);
     return { q: S.q, topic: S.topic, kind: S.kind, sk: S.sk, n: S.n, row: S.row, origin: S.origin, seen: S.seen, top: at && scrollY > 200 ? at.dataset.id : '' }; };
-  return { list, read, carry: pass };
+  return { list, read, has: id => by.has(id), carry: pass };
 };

@@ -1,31 +1,32 @@
 /* ゲームの英語の文。build.py が作る。手で直さない */
 window.CASE_EN = {
  "81": {
-  "title": "Safe deposit boxes and spare keys",
-  "headline": "A bank manager stole cash, gold and other property from customers’ safe deposit boxes.",
+  "title": "Safe deposit boxes and their keys",
+  "headline": "A bank employee stole cash, gold and other property from customers’ safe deposit boxes.",
   "category": "Property and commerce",
   "stage": "Trial court",
   "facts": [
-   "The manager opened the boxes using spare keys kept by the bank, among other means.",
-   "The court counted nine thefts. Together the losses exceeded ¥390 million.",
+   "The defendant was in a position to control the boxes and opened them using keys kept by the bank, among other means.",
+   "The thefts were repeated. Together the losses exceeded ¥390 million.",
    "The bank began compensating the customers. Some of the stolen gold was recovered."
   ],
   "real": "9 years in prison",
   "brief": "9 years in prison",
   "first": "",
   "found": "Same as the charge",
-  "why": "The court said the customers, who trusted the bank to keep their valuables safe, were not at fault. It found the manager’s responsibility grave because the manager abused a position of control over the boxes. It also considered the manager’s help in recovering the losses.",
+  "why": "The court said the customers, who trusted the bank to keep their valuables safe, were not at fault. It found the defendant’s responsibility grave because the defendant abused a position of control over the boxes. It also considered the defendant’s help in recovering the losses.",
   "charge": "Theft",
   "chargeNote": "stealing",
   "lawRange": "Theft is up to 10 years in prison or a fine of up to ¥500,000. When several crimes are tried together, the maximum is 15 years",
-  "final": "The appellate court dismissed the appeal, making the 9-year sentence final",
+  "later": "According to news reports, the appellate court dismissed the appeal and the 9-year sentence became final",
+  "lab": "Trial court ruling",
   "request": "12 years in prison",
   "court": "Tokyo District Court",
-  "ask": "When a bank uses a spare key, who should check, and how, to prevent the same harm?"
+  "ask": "When a bank uses a key it keeps, who should check, and how, to prevent the same harm?"
  },
  "70": {
   "title": "Customer data taken from work",
-  "headline": "The defendant, whose job involved a company’s customer data, copied about 29.89 million records without permission and gave some of them to a data broker.",
+  "headline": "The defendant, whose job involved a company’s customer data, copied about 30 million records without permission and gave some of them to a data broker.",
   "category": "Information and technology",
   "stage": "Appellate court",
   "facts": [
@@ -41,6 +42,7 @@ window.CASE_EN = {
   "charge": "Unfair competition (trade secrets)",
   "chargeNote": "taking or passing on a company’s confidential information",
   "lawRange": "Up to 10 years in prison, a fine of up to ¥10 million, or both",
+  "lab": "Appeal court ruling",
   "request": "5 years in prison and a fine of ¥3 million",
   "court": "Tokyo High Court",
   "ask": "After an alert system is installed, who should check that the warnings really arrive, and how?"
@@ -63,7 +65,7 @@ window.CASE_EN = {
   "charge": "Injury resulting in death",
   "chargeNote": "injuring someone who dies as a result, without intent to kill",
   "lawRange": "Injury resulting in death is 3 to 20 years in prison. Injury is up to 15 years in prison or a fine of up to ¥500,000",
-  "final": "The Supreme Court dismissed the appeal, making the high court’s sentence final",
+  "lab": "Upheld on appeal",
   "court": "Supreme Court of Japan",
   "ask": "How can people nearby stop a fight quickly without getting hurt themselves?"
  },
@@ -85,7 +87,8 @@ window.CASE_EN = {
   "charge": "Dangerous driving causing death and injury (or, if not proven, negligent driving causing death and injury)",
   "chargeNote": "killing or injuring people through especially dangerous driving, or through careless driving",
   "lawRange": "Dangerous driving causing death is 1 to 20 years in prison. Negligent driving is up to 7 years, or a fine of up to ¥1 million",
-  "final": "The high court ruling became final",
+  "later": "According to a news report, the appellate ruling became final",
+  "lab": "Upheld on appeal",
   "request": "15 years in prison for dangerous driving, or 7 years for negligent driving",
   "court": "Nagoya High Court",
   "ask": "What could road design, enforcement and vehicle technology do to reduce extreme speeding?"
@@ -108,7 +111,8 @@ window.CASE_EN = {
   "charge": "Vote buying (election law violation)",
   "chargeNote": "giving money or other benefits to win an election",
   "lawRange": "For the person running a campaign, up to 4 years in prison or a fine of up to ¥1 million",
-  "final": "The defendant withdrew the appeal, making the trial court’s sentence final",
+  "later": "According to news reports, the defendant withdrew the appeal and the trial court’s sentence became final",
+  "lab": "Trial court ruling",
   "request": "4 years in prison and a recovery order of ¥1.5 million",
   "court": "Tokyo District Court",
   "ask": "What would allow someone offered money in an election to refuse it and report it?"
@@ -131,32 +135,9 @@ window.CASE_EN = {
   "charge": "Injury resulting in death",
   "chargeNote": "injuring someone who dies as a result, without intent to kill",
   "lawRange": "At the time, injury resulting in death was 2 to 15 years in prison. The court could reduce it depending on the facts",
-  "final": "The Supreme Court agreed and dismissed the appeal, making the sentence final",
-  "court": "Tokyo High Court",
+  "later": "The Supreme Court agreed with the appellate court and dismissed a further appeal",
+  "lab": "Appeal court ruling",
   "ask": "When someone seems to need help, how can you find out what is happening without making things more dangerous?"
- },
- "138": {
-  "title": "A late role in an attempted fraud",
-  "headline": "In a plan to cheat a person out of money with a false phone call, the defendant agreed to collect the package. The person called had already seen through the lie.",
-  "category": "Property and commerce",
-  "stage": "Supreme Court",
-  "facts": [
-   "The person who took the call went to the police, pretended to be fooled and sent a box with no cash in it.",
-   "Someone else had made the call. The defendant did not know that the lie had been discovered.",
-   "The defendant accepted the box while thinking it might contain money from fraud."
-  ],
-  "real": "3 years in prison, suspended for 5 years",
-  "brief": "3 years in prison, suspended for 5 years",
-  "first": "Trial court: not guilty. Appellate court: 3 years in prison, suspended for 5 years. Supreme Court: appeal dismissed.",
-  "found": "Same as the charge",
-  "why": "The trial court acquitted, and the appellate court convicted. The Supreme Court said that deceiving someone by phone and collecting the package were one plan from the start. Although the defendant joined partway, it held the defendant jointly responsible for attempted fraud and upheld the conviction.",
-  "charge": "Attempted fraud",
-  "chargeNote": "trying, without success, to obtain money or property by deception",
-  "lawRange": "Fraud is up to 10 years in prison. The sentence can be reduced for an attempt",
-  "final": "The Supreme Court dismissed the appeal, making the high court’s sentence final",
-  "request": "3 years in prison",
-  "court": "Supreme Court of Japan",
-  "ask": "What would help someone asked “just to pick up a package” realize it may be fraud before taking part?"
  },
  "139": {
   "title": "A disputed sign",
@@ -176,17 +157,18 @@ window.CASE_EN = {
   "charge": "Injury",
   "chargeNote": "causing someone an injury",
   "lawRange": "Injury is up to 15 years in prison or a fine of up to ¥500,000. Assault is up to 2 years in prison, a fine of up to ¥300,000, short detention, or a petty fine of less than ¥10,000",
-  "final": "The Supreme Court’s acquittal is final",
+  "later": "The Supreme Court’s acquittal is final",
+  "lab": "Supreme Court ruling",
   "court": "Supreme Court of Japan",
   "ask": "How can disputes over a building or land be settled before anyone uses force?"
  },
  "140": {
   "title": "A golf course and what was not disclosed",
-  "headline": "The defendant, a member of an organized crime group, used a golf course without telling the reception desk about this. The defendant was charged with fraud, accused of deceiving the golf course.",
+  "headline": "The golf course’s rules barred the defendant from playing there. Was it fraud to check in without disclosing this?",
   "category": "Property and commerce",
   "stage": "Supreme Court",
   "facts": [
-   "The golf course had a rule against use by people connected with organized crime, and a sign at the entrance said so.",
+   "The rules did not allow people connected with organized crime to use the golf course, and a sign at the entrance said so. At the time, the defendant was a member of an organized crime group.",
    "On the reception form, the defendant wrote a true name and address.",
    "The form did not ask whether the person was connected with organized crime, and the desk did not check. The fee was paid."
   ],
@@ -198,13 +180,14 @@ window.CASE_EN = {
   "charge": "Fraud",
   "chargeNote": "obtaining money or benefits by deception",
   "lawRange": "Fraud is up to 10 years in prison",
-  "final": "The Supreme Court’s acquittal is final",
+  "later": "The Supreme Court’s acquittal is final",
+  "lab": "Supreme Court ruling",
   "court": "Supreme Court of Japan",
   "ask": "What should a reception desk check to make sure that people using a facility know its rules?"
  },
  "141": {
   "title": "Conflicting instructions in flight",
-  "headline": "A trainee air traffic controller said the wrong flight number when giving instructions. Two airliners came abnormally close, and 57 people were injured.",
+  "headline": "A trainee air traffic controller said the wrong flight number when giving instructions. Two airliners came abnormally close, and 57 people were injured. The sentence to consider here is that of the trainee.",
   "category": "Transport",
   "stage": "Supreme Court",
   "facts": [
@@ -220,7 +203,7 @@ window.CASE_EN = {
   "charge": "Professional negligence causing injury",
   "chargeNote": "injuring people by failing to take the care a job requires",
   "lawRange": "At the time, up to 5 years’ imprisonment, with or without labor, or a fine",
-  "final": "The Supreme Court dismissed the appeal, making the high court’s sentence final",
+  "lab": "Upheld on appeal",
   "court": "Supreme Court of Japan",
   "ask": "How should training deal with a situation where the controller and the system give opposite instructions?"
  },
@@ -241,8 +224,8 @@ window.CASE_EN = {
   "why": "The court gave weight to the fact that the victim was killed in the place where the victim lived. It also considered that the attack was impulsive, the defendant’s age and the defendant’s remorse.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "15 years in prison",
-  "court": "Kofu District Court",
   "ask": "How could a care home help both residents live safely while a conflict persists?"
  },
  "130": {
@@ -262,8 +245,8 @@ window.CASE_EN = {
   "why": "The court stressed the great distress the defendant caused the child and the family in order to get money. It also considered that the plan was not elaborate, that the child was rescued unharmed and that the defendant showed remorse.",
   "charge": "Kidnapping for ransom",
   "chargeNote": "abducting someone to demand money",
+  "lab": "Trial court ruling",
   "request": "10 years in prison",
-  "court": "Kobe District Court",
   "ask": "Beyond telling children not to go with strangers, what can adults and communities do to protect them?"
  },
  "88": {
@@ -283,6 +266,7 @@ window.CASE_EN = {
   "why": "The court said that taking the life of a child who could not resist showed a strong intent to kill and required time in prison. It reduced the term in view of his many years of care and the fact that he turned himself in.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
   "court": "Nagoya District Court",
   "ask": "If someone caring for a family member needed a break today, who could take over, and where?"
@@ -304,7 +288,8 @@ window.CASE_EN = {
   "why": "The appellate court held that the defendant’s driving, which forced a car to stop on an expressway, created a danger that came about in the crash. The truck driver’s violations did not remove the link between the defendant’s driving and the deaths and injuries. It upheld the trial court’s sentence, which also covers other offenses.",
   "charge": "Dangerous driving causing death and injury, assault, property damage and attempted coercion",
   "chargeNote": "killing or injuring someone by dangerous driving meant to block another car, among others",
-  "final": "The Supreme Court dismissed the appeal, making the 18-year sentence final",
+  "later": "According to news reports, the Supreme Court dismissed a further appeal. We have not verified the date it became final",
+  "lab": "Upheld on appeal",
   "request": "18 years in prison",
   "court": "Tokyo High Court",
   "ask": "What would let a driver who is being obstructed on the road call for help while staying safe?"
@@ -326,6 +311,7 @@ window.CASE_EN = {
   "why": "The court stressed the enormous loss and the abuse of a position at work. It noted that the defendant had tried to avoid a criminal case. It also took into account that more than the amount taken was eventually returned.",
   "charge": "Fraud and concealing criminal proceeds",
   "chargeNote": "obtaining money by deception, and hiding money gained by crime",
+  "lab": "Trial court ruling",
   "request": "10 years in prison",
   "court": "Tokyo District Court",
   "ask": "What checks should a company add so that no one person can carry out a very large transfer alone?"
@@ -347,6 +333,7 @@ window.CASE_EN = {
   "why": "The appellate court said it was rash to conclude that killing her mother was the only way out. But it found that the trial court had not given enough weight to how far the relationship had driven her into a corner psychologically. It also considered that people were ready to support her rehabilitation, and reduced the sentence.",
   "charge": "Murder, and damaging and abandoning a body",
   "chargeNote": "causing a death with intent to kill, and mutilating and dumping a body",
+  "lab": "Appeal court ruling",
   "court": "Osaka High Court",
   "ask": "What is needed so that someone who feels trapped at home can turn to an adult outside the family?"
  },
@@ -367,7 +354,8 @@ window.CASE_EN = {
   "why": "The court found that the defendant threw the device knowing that someone might die, and convicted the defendant of attempted murder. It stressed the danger of doing this where people had gathered, and set one sentence for that crime together with explosives and other offenses.",
   "charge": "Attempted murder, explosives offenses, election law violation and other charges",
   "chargeNote": "trying to kill someone, using explosives, and disrupting an election, among others",
-  "final": "Upheld by the appellate court and the Supreme Court, making the 10-year sentence final",
+  "later": "According to news reports, the appellate court dismissed the appeal and the Supreme Court dismissed a further appeal. We have not verified the date it became final",
+  "lab": "Trial court ruling",
   "request": "15 years in prison",
   "court": "Wakayama District Court",
   "ask": "What would help everyone feel that they can be heard without turning to violence?"
@@ -389,8 +377,8 @@ window.CASE_EN = {
   "why": "The court stressed the danger of a planned fire in buildings that burned easily. It also considered that part of the loss was repaid, that the defendant showed remorse and that the defendant had no criminal record.",
   "charge": "Arson of an inhabited building",
   "chargeNote": "setting fire to a building where people live or are present",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
-  "court": "Fukuoka District Court",
   "ask": "What would allow someone struggling within a small, closed group to seek help outside it?"
  },
  "16": {
@@ -410,6 +398,7 @@ window.CASE_EN = {
   "why": "From the way the partner was stabbed, the court found a strong intent to kill. It also considered the strain of having been made to obey for many years and the effects of the illness when setting the sentence.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "10 years in prison",
   "court": "Gifu District Court",
   "ask": "How can people nearby notice that someone has long been made to obey a partner?"
@@ -431,8 +420,8 @@ window.CASE_EN = {
   "why": "The court stressed that the children were exposed to fear and mortal danger for hours in their own home. It gave particular credit for the defendant’s decision to release them voluntarily. The sentence also covers other offenses, including causing injury.",
   "charge": "Hostage-taking, confinement causing injury and other charges",
   "chargeNote": "taking hostages to force a demand, and confining and injuring someone",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
-  "court": "Fukuoka District Court",
   "ask": "What support do children held hostage and their families need until they can feel safe again?"
  },
  "60": {
@@ -452,27 +441,30 @@ window.CASE_EN = {
   "why": "The majority of the Supreme Court found that alcohol had made it difficult for the defendant to notice and respond to danger ahead, and that the defendant was aware of that condition. It upheld the appellate court’s conviction for dangerous driving causing death and injury. One justice dissented, saying that neither the condition nor the defendant’s awareness of it had been proven.",
   "charge": "Dangerous driving causing death and injury, and other charges",
   "chargeNote": "killing or injuring someone by driving while alcohol makes normal driving difficult",
+  "lab": "Upheld on appeal",
   "request": "25 years in prison",
   "court": "Supreme Court of Japan",
   "ask": "What could people agree on before they start drinking, so that no one drives afterward?"
  },
  "102": {
   "title": "Money entrusted to a lawyer",
-  "headline": "The defendant, then a lawyer, used about ¥11.95 million entrusted by three clients for personal purposes.",
+  "headline": "A former lawyer misappropriated about ¥11.95 million held for clients in three matters.",
   "category": "Property and commerce",
   "stage": "Trial court",
   "facts": [
-   "The defendant had been keeping the money for the clients as part of a lawyer’s work.",
+   "The defendant had been keeping the money as part of a lawyer’s work. The clients were two companies and one individual.",
    "Part of it had been put aside by a client in custody in order to be released on bail.",
    "The defendant admitted the facts and showed remorse, and was expelled from the bar association."
   ],
   "real": "2 years and 6 months in prison",
   "brief": "2 years and 6 months in prison",
-  "first": "",
+  "first": "According to a news report, the appeal court overturned the ruling and imposed a three-year prison sentence, suspended for five years. We have not verified whether the ruling is final.",
   "found": "Same as the charge",
-  "why": "The court stressed the abuse of the trust placed in lawyers. It gave particular weight to the use of money that a client in custody had put aside for bail, and did not suspend the sentence.",
+  "why": "The trial court stressed the abuse of the trust placed in lawyers. It gave particular weight to the use of money that a client in custody had put aside for bail, and did not suspend the sentence.",
   "charge": "Embezzlement in the course of duty",
   "chargeNote": "taking for oneself property entrusted through one’s work",
+  "later": "According to a news report, the appeal court overturned the ruling and imposed a three-year prison sentence, suspended for five years. We have not verified whether the ruling is final.",
+  "lab": "Trial court ruling",
   "request": "4 years in prison",
   "court": "Fukuoka District Court",
   "ask": "While a client is in custody, who can check how money entrusted for bail is being used?"
@@ -494,6 +486,7 @@ window.CASE_EN = {
   "why": "The appellate court found that the father was not in immediate danger when he stabbed his son, and that he could not be said to have mistakenly believed he was. It accepted neither self-defense nor mistaken self-defense, and upheld the trial court’s sentence.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Upheld on appeal",
   "court": "Tokyo High Court",
   "ask": "In the six days between the son’s violence and the stabbing, who could have helped the two keep apart?"
  },
@@ -514,8 +507,8 @@ window.CASE_EN = {
   "why": "The court found intent to kill from the force and number of the stabs and from the defendant’s statements during the investigation. It stressed that an official was killed while working and the impact on society.",
   "charge": "Murder and obstructing a public official",
   "chargeNote": "causing a death with intent to kill, and obstructing a public official at work",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
-  "court": "Nagasaki District Court",
   "ask": "What would keep a staff member at a public counter from having to face danger alone?"
  },
  "84": {
@@ -535,8 +528,8 @@ window.CASE_EN = {
   "why": "The court stressed the responsibility for putting one home after another in danger. It reduced the sentence because of diminished capacity, and also considered the social consequences the defendant had already faced.",
   "charge": "Arson of inhabited buildings and other charges",
   "chargeNote": "setting fire to a building where people live or are present",
+  "lab": "Trial court ruling",
   "request": "12 years in prison",
-  "court": "Otsu District Court",
   "ask": "Besides punishment, what support could keep the same person from setting fires again?"
  },
  "66": {
@@ -556,7 +549,8 @@ window.CASE_EN = {
   "why": "The appellate court recognized that the harm was very great, but took into account that payment to a victim had progressed after the trial. It cut the trial court’s term of 9 years by six months and left the fine of ¥8 million unchanged. The sentence also covers aiding fraud and tax evasion.",
   "charge": "Fraud, aiding fraud, and tax evasion",
   "chargeNote": "obtaining money by deception, helping others commit fraud, and evading taxes",
-  "final": "The Supreme Court dismissed the appeal, making the appellate court’s sentence final",
+  "later": "According to news reports, the Supreme Court dismissed a further appeal. We have not verified the date it became final",
+  "lab": "Appeal court ruling",
   "court": "Nagoya High Court",
   "ask": "What would help people who realize they have been deceived seek help early, without feeling ashamed?"
  },
@@ -577,29 +571,9 @@ window.CASE_EN = {
   "why": "The appellate court found that the defendant knew the motorcyclist might die if the car kept going, and accepted that. It upheld the trial court’s murder conviction and sentence.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Upheld on appeal",
   "court": "Osaka High Court",
   "ask": "What can drivers decide in advance so that anger on the road does not turn into dangerous driving?"
- },
- "86": {
-  "title": "Protecting a newborn",
-  "headline": "A mother who had just given birth was charged with attempted murder, accused of trying to cause the death of her newborn child.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "She had not realized that she was pregnant until she gave birth.",
-   "The court found that at the time she knew the baby was her own child.",
-   "The mother later called an ambulance. The child survived, but with severe lasting harm."
-  ],
-  "real": "4 years in prison",
-  "brief": "4 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the mother knew her child might die and convicted her of attempted murder. Even considering that the birth was unexpected, it judged the act dangerous and the result grave.",
-  "charge": "Attempted murder",
-  "chargeNote": "trying to kill someone who did not die",
-  "request": "6 years in prison",
-  "court": "Mito District Court",
-  "ask": "How can support reach a person who finds it hard to talk about difficulties with pregnancy or childcare?"
  },
  "01": {
   "title": "Money entrusted to a postal employee",
@@ -618,13 +592,14 @@ window.CASE_EN = {
   "why": "The court stressed the total loss and the size of each customer’s loss. It recognized that the defendant had tried to repay the money but pointed out that a large amount was still unpaid.",
   "charge": "Embezzlement in the course of duty, and fraud",
   "chargeNote": "taking for oneself property entrusted through one’s work, and obtaining money by deception",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
   "court": "Fukuoka District Court",
   "ask": "How could an employee who has been barred from work be stopped sooner from visiting customers?"
  },
  "19": {
-  "title": "An altercation between service members",
-  "headline": "The defendant, a member of the Self-Defense Forces, used violence against a subordinate during a scuffle, and the subordinate died.",
+  "title": "An altercation at work",
+  "headline": "The defendant used violence against a subordinate at work during a scuffle, and the subordinate died.",
   "category": "Public life",
   "stage": "Appellate court",
   "facts": [
@@ -639,7 +614,7 @@ window.CASE_EN = {
   "why": "The appellate court accepted that the defendant meant both to attack and to act in self-protection. But it found that the response went beyond what was needed for protection, so it was excessive self-defense, not lawful self-defense. It set aside the trial judgment and imposed a new sentence.",
   "charge": "Injury resulting in death",
   "chargeNote": "injuring someone who dies as a result, without intent to kill",
-  "court": "Hiroshima High Court",
+  "lab": "Appeal court ruling",
   "ask": "What does a workplace need in order to stop a dispute between a superior and a subordinate before force is used?"
  },
  "89": {
@@ -659,8 +634,8 @@ window.CASE_EN = {
   "why": "The court took into account the family’s hardship living with the son’s violence and their attempt to stop him from driving drunk. Even so, it found the father’s responsibility heavy because he had intentionally taken his son’s life.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
-  "court": "Sendai District Court",
   "ask": "Where can a family turn when trying to stop a relative from driving drunk may lead to violence?"
  },
  "91": {
@@ -680,30 +655,9 @@ window.CASE_EN = {
   "why": "The court said the victim was in no way to blame for the motive. It stressed that the defendant had brought a knife and waited for the customers to leave. It also considered that the defendant had no criminal record, and set one sentence covering the killing and the carrying of the knife.",
   "charge": "Murder and illegal possession of a knife",
   "chargeNote": "causing a death with intent to kill, and carrying a knife without good reason",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
-  "court": "Sendai District Court",
   "ask": "How should a workplace respond when someone who has left comes to see a former coworker?"
- },
- "87": {
-  "title": "A parent exhausted by childcare",
-  "headline": "A parent killed their own young child.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "The defendant, the child’s parent, was exhausted by caring for the child day after day.",
-   "The court did not find that the killing had been planned.",
-   "In court the defendant spoke of an intention to receive treatment."
-  ],
-  "real": "4 years and 6 months in prison",
-  "brief": "4 years and 6 months in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court stressed that a young child had been killed. But it took into account how the defendant, also in poor physical and mental health, had been driven into a corner, and imposed a sentence below the usual minimum for murder.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "request": "8 years in prison",
-  "court": "Kyoto District Court",
-  "ask": "What would it take for a parent who says they are exhausted to get a break the same day?"
  },
  "74": {
   "title": "An overnight bus crash",
@@ -722,6 +676,7 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant could have stopped driving but went on, fell asleep and caused the deaths and injuries of many passengers. The sentence also covers other offenses, including running a bus service without permission.",
   "charge": "Negligent driving causing death and injury, illegal bus operation and other charges",
   "chargeNote": "killing or injuring through careless driving, and running a bus business without a license",
+  "lab": "Trial court ruling",
   "request": "10 years in prison and a fine of ¥2 million",
   "court": "Maebashi District Court",
   "ask": "How should schedules be planned so that a sleepy driver can rest without worrying about delay?"
@@ -739,10 +694,11 @@ window.CASE_EN = {
   "real": "13 years in prison",
   "brief": "13 years in prison",
   "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that, although the defendant did not attack the victim in person, the defendant played a major part by asking others to commit the robbery and hiding the stolen cash. It also stressed the fear the victim suffered.",
-  "charge": "Robbery causing injury",
-  "chargeNote": "taking property by violence or threats and injuring someone",
+  "found": "Robbery causing injury (the earlier lying in wait was treated as part of it)",
+  "why": "The court found that, although the defendant did not attack the victim in person, the defendant played a major part by asking others to commit the robbery and hiding the stolen cash. It also stressed the fear the victim suffered. The court treated lying in wait beforehand as part of the robbery and did not punish it separately.",
+  "charge": "Robbery causing injury, and preparation for robbery",
+  "chargeNote": "robbery causing injury is taking property by violence or threats and injuring someone; the second charge is for preparing to commit a robbery",
+  "lab": "Trial court ruling",
   "request": "14 years in prison",
   "court": "Fukuoka District Court",
   "ask": "What would help someone who is drawn into a robbery, or learns of the plan, stop before it happens?"
@@ -764,8 +720,8 @@ window.CASE_EN = {
   "why": "The court stressed the buyers’ financial losses. It also gave weight to the worry spread among consumers, who rely on food labels when they buy.",
   "charge": "Unfair competition (false labeling), and fraud",
   "chargeNote": "false labeling of goods, and obtaining money by deception",
+  "lab": "Trial court ruling",
   "request": "6 years in prison",
-  "court": "Sapporo District Court",
   "ask": "What would let workers who notice wrongdoing at their company report it safely?"
  },
  "13": {
@@ -785,30 +741,10 @@ window.CASE_EN = {
   "why": "The court found that the defendant’s role of deceiving people in Japanese was essential to the fraud. It also considered that the defendant was not the one who planned it and had offered to pay compensation.",
   "charge": "Fraud and concealing criminal proceeds",
   "chargeNote": "obtaining money or goods by deception, and disguising how criminal money was received",
+  "lab": "Trial court ruling",
   "request": "4 years in prison",
   "court": "Gifu District Court",
   "ask": "What can financial institutions do so that people hang up and check with someone else first?"
- },
- "62": {
-  "title": "Children left without care",
-  "headline": "A mother left her two young children in a room and did not come home. Both children died.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "The periods she spent away from home had gradually become longer.",
-   "The children were too young to get food for themselves.",
-   "About 50 days passed between the last time she left home and her return."
-  ],
-  "real": "30 years in prison",
-  "brief": "30 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the mother knew the children were in danger of dying but did not return home, and convicted her of murder. After also considering how she had become isolated while raising them alone, it imposed the heaviest prison term with a fixed number of years.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "request": "Life in prison",
-  "court": "Osaka District Court",
-  "ask": "When a child cannot tell anyone, who should check that the child is safe, and how?"
  },
  "36": {
   "title": "A new hearing on criminal capacity",
@@ -827,7 +763,7 @@ window.CASE_EN = {
   "why": "At the new hearing, the appellate court found that the defendant’s ability to judge and control actions was greatly reduced at the time but not lost. It decided the sentence in light of the owner’s death and the fact that the defendant had turned themselves in, among other things.",
   "charge": "Injury resulting in death",
   "chargeNote": "injuring someone who dies as a result, without intent to kill",
-  "court": "Tokyo High Court",
+  "lab": "Second appeal ruling",
   "ask": "When someone leaves a job with a dispute unresolved, where could it be talked through?"
  },
  "76": {
@@ -847,6 +783,7 @@ window.CASE_EN = {
   "why": "The court found that alcohol had made it difficult for the defendant to pay attention to the road and drive normally. In addition to the three deaths and the serious injury, it stressed that the defendant fled without helping.",
   "charge": "Dangerous driving causing death and injury, and hit-and-run",
   "chargeNote": "killing or injuring someone by driving while alcohol makes normal driving difficult, and leaving the scene without helping or reporting",
+  "lab": "Trial court ruling",
   "request": "22 years in prison (14 years if dangerous driving was not found)",
   "court": "Sapporo District Court",
   "ask": "What would make a driver who causes a crash call for help at once instead of leaving?"
@@ -868,8 +805,8 @@ window.CASE_EN = {
   "why": "The court found the defendant guilty of attempted murder in both cases. It stressed that the defendant had taken personal frustration out on strangers and repeated attacks that could have been fatal.",
   "charge": "Attempted murder",
   "chargeNote": "trying to kill someone who did not die",
+  "lab": "Trial court ruling",
   "request": "18 years in prison",
-  "court": "Sapporo District Court",
   "ask": "When someone notices signs that may lead to violence, whom should they tell to protect the people who may be targeted?"
  },
  "02": {
@@ -889,31 +826,10 @@ window.CASE_EN = {
   "why": "The court stressed the size of the loss and the defendant’s weak sense of the rules for someone handling an organization’s money. Even with the settlement, it decided that the sentence could not be suspended.",
   "charge": "Embezzlement in the course of duty",
   "chargeNote": "taking for oneself property entrusted through one’s work",
+  "lab": "Trial court ruling",
   "request": "7 years 6 months in prison",
   "court": "Nagoya District Court",
   "ask": "What system would let others check how the person at the top is using an organization’s money?"
- },
- "79": {
-  "title": "Violence during exam preparation",
-  "headline": "A knife held by a father struck his child, and the child died. The defense said the knife had struck by accident.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "For some time the father had been showing the child a knife while teaching the child for entrance exams.",
-   "The court examined, from the wound and the events leading up to it, whether it could have been an accident.",
-   "Immediately afterward the father took the child to hospital."
-  ],
-  "real": "13 years in prison",
-  "brief": "13 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the father had stabbed the child. It said this was a sudden act and that causing death was not his aim, but found intent to kill from the danger of the act, among other things. It also considered that he had taken the child to hospital right away and showed remorse.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "final": "The appellate court and the Supreme Court upheld it, making the 13-year sentence final",
-  "request": "16 years in prison",
-  "court": "Nagoya District Court",
-  "ask": "How can family, schools and tutors notice early when threats or violence are used in teaching a child?"
  },
  "90": {
   "title": "A death on a hospital ward",
@@ -932,6 +848,7 @@ window.CASE_EN = {
   "why": "The court said the case did not go so far as to call for life imprisonment and chose a prison term with a fixed number of years. It then reduced the term for diminished capacity and imposed the heaviest sentence possible after the reduction, because it considered the killing so grave.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
   "court": "Yokohama District Court",
   "ask": "When a patient asks to leave the ward, what should the hospital ask about, with other patients’ safety also in mind?"
@@ -953,9 +870,9 @@ window.CASE_EN = {
   "why": "The court found that damaging the neighbor’s health with noise amounted to the crime of causing injury. It also considered that the defendant kept insisting on being in the right, and imposed time in prison.",
   "charge": "Causing injury",
   "chargeNote": "injuring someone or making them ill",
-  "final": "The appellate court upheld the trial court’s decision, and the Supreme Court dismissed the further appeal",
+  "later": "The appellate court upheld the trial court’s decision, and the Supreme Court dismissed the further appeal",
+  "lab": "Trial court ruling",
   "request": "2 years in prison",
-  "court": "Nara District Court",
   "ask": "What would it take to document repeated noise without leaving all the record-keeping to the person affected?"
  },
  "11": {
@@ -975,6 +892,7 @@ window.CASE_EN = {
   "why": "The court found that, because of the alcohol and medication, the defendant had difficulty paying attention to the road and controlling the car. It convicted for dangerous driving causing death and judged the responsibility heavy. It also considered that compensation was expected to be paid.",
   "charge": "Dangerous driving causing death",
   "chargeNote": "causing a death by driving while seriously impaired by alcohol or drugs",
+  "lab": "Trial court ruling",
   "request": "8 years in prison",
   "court": "Hakodate District Court",
   "ask": "When a person who is prescribed medication may drive, who should warn them, and when?"
@@ -996,8 +914,8 @@ window.CASE_EN = {
   "why": "The court found a strong intent to kill because the defendant had used great force against someone who was not on guard. After looking at the defendant’s criminal record and sentences in similar cases, it said the 10 years requested by prosecutors was a little too heavy.",
   "charge": "Attempted murder",
   "chargeNote": "trying to kill someone who did not die",
+  "lab": "Trial court ruling",
   "request": "10 years in prison",
-  "court": "Shizuoka District Court, Numazu Branch",
   "ask": "When hatred toward a relative grows, whom could a person talk to, so as to step away before it leads to violence?"
  },
  "95": {
@@ -1017,8 +935,8 @@ window.CASE_EN = {
   "why": "Prosecutors had charged attempted murder in the course of robbery. The court found that the defendant meant to take money and goods, but said there was not enough proof of an intent to kill. It convicted the defendant of breaking into a home and robbery causing injury. It stressed the further violence against the resident who tried to escape.",
   "charge": "Breaking into a home, and attempted murder in a robbery",
   "chargeNote": "entering someone’s home without permission, and trying to kill someone while robbing them",
+  "lab": "Trial court ruling",
   "request": "15 years in prison",
-  "court": "Hiroshima District Court",
   "ask": "What would help someone who is alone turn away a visitor safely?"
  },
  "20": {
@@ -1038,29 +956,8 @@ window.CASE_EN = {
   "why": "The court stressed the danger of continuing the attack on a road with passersby and the responsibility for taking a life. It reduced the sentence because of diminished capacity.",
   "charge": "Murder and illegal possession of a knife",
   "chargeNote": "causing a death with intent to kill, and carrying a blade without good reason",
-  "court": "Saitama District Court",
+  "lab": "Trial court ruling",
   "ask": "What ways are there to settle a long-running noise problem without the neighbors having to meet?"
- },
- "113": {
-  "title": "A child’s death at bath time",
-  "headline": "A young child drowned in the bath while the defendant, who was there, was not watching. Other crimes, including violence the day before, were also tried.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "The child had had a fever since morning and could barely walk unaided during the day.",
-   "The defendant knew the child was unwell but still did not keep watch while the child was in the tub.",
-   "For at least about four minutes, the defendant did not notice that the child’s mouth and nose were under water."
-  ],
-  "real": "2 years and 6 months in prison",
-  "brief": "2 years and 6 months in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "Given the child’s condition and how long the defendant had looked away, the court found the carelessness extreme and convicted the defendant of causing death by gross negligence. It also convicted for hitting the child on the head the day before, but did not say that this caused the death. The sentence covers these two crimes together with extortion and attempted extortion of other people.",
-  "charge": "Death by gross negligence, assault, extortion and attempted extortion",
-  "chargeNote": "causing a death through extreme carelessness, using violence, and taking money by threats, among others",
-  "request": "3 years 6 months in prison",
-  "court": "Kagoshima District Court",
-  "ask": "When a child is unwell, what should the adults looking after the child tell one another?"
  },
  "98": {
   "title": "A fire in shared housing",
@@ -1079,6 +976,7 @@ window.CASE_EN = {
   "why": "The court found that the defendant knew the fire might spread to the building, and convicted for attempted arson of an inhabited building. It also examined the motive: doing something so dangerous in order to get out of the building.",
   "charge": "Attempted arson of an inhabited building",
   "chargeNote": "trying to set fire to a building where people live",
+  "lab": "Trial court ruling",
   "request": "5 years in prison",
   "court": "Sapporo District Court",
   "ask": "Whom could someone desperate to leave where they live turn to before doing something dangerous?"
@@ -1100,8 +998,8 @@ window.CASE_EN = {
   "why": "The court found fraud because what the defendant had said did not match the real state of the business, and because the defendant kept widening the search for investors while putting off the launch. It considered the size of the losses and the fact that the defendant had no criminal record, among other points.",
   "charge": "Fraud",
   "chargeNote": "obtaining money by deception",
+  "lab": "Trial court ruling",
   "request": "5 years in prison",
-  "court": "Maebashi District Court",
   "ask": "What can a person invited to invest check before handing over money, to spot a false explanation?"
  },
  "75": {
@@ -1112,7 +1010,7 @@ window.CASE_EN = {
   "facts": [
    "Both A and B had been drinking and were driving at high speed.",
    "The collision with A’s car killed three people.",
-   "B’s car did not hit the vehicle. It ran over a person thrown from it, killing them, and B left without helping."
+   "B’s car did not hit the victims’ vehicle. It ran over and killed a person who had been thrown out when A’s car hit, and B left without helping."
   ],
   "real": "23 years in prison",
   "brief": "23 years in prison (each of A and B)",
@@ -1121,30 +1019,10 @@ window.CASE_EN = {
   "why": "The court found that A and B drove dangerously together. A had hit the vehicle directly and had also committed drunk driving. B had failed to help the person run over and to report to the police. After weighing each driver’s circumstances, it imposed the same sentence on both.",
   "charge": "Dangerous driving causing death and injury, and hit-and-run",
   "chargeNote": "killing or injuring someone by dangerous driving such as deliberately running a red light, among others",
+  "lab": "Trial court ruling",
   "request": "23 years in prison each for A and B (if dangerous driving was not found, 10 years for A and 7 years for B)",
   "court": "Sapporo District Court",
   "ask": "How can people who are present stop someone from driving after drinking, or from racing?"
- },
- "97": {
-  "title": "Escaping from a moving vehicle",
-  "headline": "The defendant shut a minor in a car and drove off. The child got out of the moving car to escape, was hit by a car coming from behind and died.",
-  "category": "Liberty and safety",
-  "stage": "Trial court",
-  "facts": [
-   "The court found that the defendant had used violence in order to take the child away for a sexual purpose.",
-   "With hands restrained, the child got out of the car as it was moving on an expressway and was left unable to move on the road.",
-   "In the same trial the defendant was also tried for robbing a different person of cash."
-  ],
-  "real": "6 years in prison",
-  "brief": "6 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the child’s death while trying to escape was the result of being shut in the car by the defendant. It set one sentence that also covers the robbery, and considered that the defendant had no criminal record, among other points.",
-  "charge": "Unlawful confinement resulting in death, and robbery",
-  "chargeNote": "confining someone who dies as a result, and taking property by violence",
-  "request": "12 years in prison",
-  "court": "Kobe District Court",
-  "ask": "How can people nearby, and society, notice and stop an attempt to take a child away?"
  },
  "100": {
   "title": "Unauthorized account closures",
@@ -1163,49 +1041,10 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant had used a position at work and repeated the crimes for a long time. It also considered that part of the money had been repaid, that the defendant showed remorse and that the defendant had no criminal record.",
   "charge": "Theft and falsifying electronic records",
   "chargeNote": "stealing, and creating false electronic data",
+  "lab": "Trial court ruling",
   "request": "6 years in prison",
   "court": "Kushiro District Court, Obihiro Branch",
   "ask": "What would change if notice of a closure were sent to the customer by a department other than the one that handled it?"
- },
- "61": {
-  "title": "Confinement and combined sentencing",
-  "headline": "The defendant abducted a minor, kept the minor confined for a long time and caused injury. A separate theft was tried in the same case.",
-  "category": "Liberty and safety",
-  "stage": "Supreme Court",
-  "facts": [
-   "Under the law at the time, confinement causing injury alone carried a maximum of 10 years in prison.",
-   "When the theft was tried together with it, the maximum became 15 years.",
-   "The appellate court thought that, even when the crimes were combined, the part for confinement causing injury could not count for more than 10 years. Whether that was right was the issue before the Supreme Court."
-  ],
-  "real": "14 years in prison",
-  "brief": "14 years in prison",
-  "first": "Trial court: 14 years in prison. Appellate court: trial judgment set aside; the way the sentence was decided was held to be wrong. Supreme Court: appellate judgment overturned; the 14-year sentence from trial stands.",
-  "found": "Same as the charge",
-  "why": "The Supreme Court said that when several crimes are tried together, the court sets one sentence within the overall maximum and is not bound separately by the maximum for each crime. Since the maximum here was 15 years, it held that the trial court’s sentence was allowed and set aside the appellate judgment.",
-  "charge": "Abducting a minor, confinement causing injury, and theft",
-  "chargeNote": "taking a child away by force, confining and injuring someone, and stealing",
-  "court": "Supreme Court of Japan",
-  "ask": "What can police and communities do to find a missing person sooner?"
- },
- "47": {
-  "title": "A child’s report of violence",
-  "headline": "A father repeatedly used violence against his child and withheld food, and the child died.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "Before the death, the child had told adults about the violence, and a child guidance center had once taken the child into temporary care.",
-   "The father made the child write a statement saying that the report of violence was not true.",
-   "The abuse examined at trial alone had gone on for more than a year."
-  ],
-  "real": "16 years in prison",
-  "brief": "16 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court stressed the father’s repeated abuse. It also gave weight to the fact that, when the authorities tried to help, he had made the child take back the report. The sentence covers injury resulting in death, forcing the child to write the statement, and other crimes.",
-  "charge": "Injury resulting in death, causing injury, assault and coercion",
-  "chargeNote": "injuring someone who dies as a result, without intent to kill, and forcing someone to do something, among others",
-  "court": "Chiba District Court",
-  "ask": "If a child retracts a report in writing, how can an adult check that the child is safe to speak freely?"
  },
  "08": {
   "title": "A death amid growing care needs",
@@ -1224,6 +1063,7 @@ window.CASE_EN = {
   "why": "The court stressed that she did not stop even though her husband resisted. It also considered that the burden of care had grown and that her family would be able to support her from now on.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "6 years in prison",
   "court": "Otsu District Court",
   "ask": "When care becomes necessary at night too, what can support services do before the family applies for help?"
@@ -1245,30 +1085,9 @@ window.CASE_EN = {
   "why": "The court found that the defendant accepted the money knowing what it was for, and convicted the defendant of taking a bribe. It stressed that the defendant’s position required fair handling of taxes.",
   "charge": "Accepting a bribe",
   "chargeNote": "a public official taking money or gifts connected with official duties",
+  "lab": "Trial court ruling",
   "request": "1 year 6 months in prison and a recovery order of ¥500,000",
-  "court": "Osaka District Court",
   "ask": "What would make it easier for a public official to refuse money offered by someone they deal with at work?"
- },
- "118": {
-  "title": "Racing on a public road",
-  "headline": "The defendant raced another driver on a public road. The defendant cut in, the two cars collided, and a passenger in the other car died.",
-  "category": "Transport",
-  "stage": "Trial court",
-  "facts": [
-   "It was the defendant who suggested the race.",
-   "To startle the other driver, the defendant changed lanes recklessly at high speed.",
-   "The passenger who died did not know that a race was going on."
-  ],
-  "real": "3 years and 6 months in prison",
-  "brief": "3 years and 6 months in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court stressed that the defendant’s driving put others in danger and that a person who had nothing to do with the race died. The sentence also covers driving with alcohol above the legal limit.",
-  "charge": "Dangerous driving causing death and injury, and drunk driving",
-  "chargeNote": "killing or injuring someone by dangerous driving such as cutting in close to a moving car to obstruct it, and driving after drinking",
-  "request": "6 years in prison",
-  "court": "Kobe District Court, Himeji Branch",
-  "ask": "What would help passengers say they want to get out when a driver is about to start a dangerous race?"
  },
  "108": {
   "title": "Explosions at multiple sites",
@@ -1287,8 +1106,8 @@ window.CASE_EN = {
   "why": "The court stressed that the explosions put people nearby in danger. It also considered that the damage had not been paid for, among other points.",
   "charge": "Explosives offenses",
   "chargeNote": "making or using explosives to harm people or property",
+  "lab": "Trial court ruling",
   "request": "12 years in prison",
-  "court": "Sendai District Court",
   "ask": "When several places may be in danger, when should residents be told, and how much?"
  },
  "27": {
@@ -1308,6 +1127,7 @@ window.CASE_EN = {
   "why": "The court stressed the severity of the one-sided violence. On the delay in calling for help, it took into account that the mother had refused to have an ambulance called. It also considered the defendant’s remorse.",
   "charge": "Injury resulting in death",
   "chargeNote": "injuring someone who dies as a result, without intent to kill",
+  "lab": "Trial court ruling",
   "request": "6 years in prison",
   "court": "Sapporo District Court",
   "ask": "When someone who has refused help gets worse, how should the people around them decide what to do?"
@@ -1329,30 +1149,10 @@ window.CASE_EN = {
   "why": "The court said the defendant, whose job was to protect the resident, bore heavy responsibility for continuing the attack. It considered that the facility had done nothing, but said the defendant could have stepped back and watched over the resident from a distance.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "18 years in prison",
   "court": "Tokyo District Court",
   "ask": "After being consulted by the defendant, how could a supervisor have made sure the resident was safe before the next shift?"
- },
- "114": {
-  "title": "A gap in essential care",
-  "headline": "The defendant, a parent, left a child who needed regular medical care at home and stayed away overnight. The child died during that time.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "To keep breathing, the child needed another person to give treatment at regular intervals.",
-   "The defendant, who was raising the child alone, went out and left the child behind while knowing that treatment was needed.",
-   "The defendant normally cared for the child while also working, which was a heavy burden."
-  ],
-  "real": "2 years and 8 months in prison",
-  "brief": "2 years and 8 months in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the child died because the defendant did not provide the care needed to protect the child’s life. It reduced the sentence in view of the care the defendant normally gave and how heavy the burden was.",
-  "charge": "Fatal neglect by a guardian",
-  "chargeNote": "letting someone die by not giving the care one is responsible for",
-  "request": "4 years in prison",
-  "court": "Kobe District Court, Himeji Branch",
-  "ask": "If the person who gives a child treatment at night suddenly becomes unavailable, where can a family turn for a replacement?"
  },
  "71": {
   "title": "Manga distributed without permission",
@@ -1371,27 +1171,29 @@ window.CASE_EN = {
   "why": "The court stressed the large number of manga published without permission and the hiding of the money. The hidden money included earnings from a different site. The court ordered the defendant to pay the state the full amount covered by the trial, which is called a recovery order.",
   "charge": "Copyright violation and concealing criminal proceeds",
   "chargeNote": "using others’ works without permission, and hiding criminal money",
+  "lab": "Trial court ruling",
   "request": "4 years and 6 months in prison, a fine of ¥10,000,000 and a recovery order of ¥62,571,336",
   "court": "Fukuoka District Court",
   "ask": "What can readers check so that the works they enjoy bring money to the people who made them?"
  },
  "96": {
   "title": "Roles in a shop robbery",
-  "headline": "The defendant and accomplices broke into a watch shop, threatened the staff and took 41 watches.",
+  "headline": "At a watch shop, an accomplice threatened a staff member. The defendant took 41 watches.",
   "category": "Property and commerce",
   "stage": "Trial court",
   "facts": [
    "The defendant went to the shop on someone’s instructions in order to be paid.",
-   "An accomplice smashed a display case, and the defendant put the watches from it in a bag.",
+   "The accomplice smashed a display case. The defendant put the watches in a backpack and carried them away.",
    "The watches taken had a total retail price of about ¥69 million."
   ],
   "real": "2 years and 8 months in prison",
   "brief": "2 years and 8 months in prison",
   "first": "",
   "found": "Same as the charge",
-  "why": "The court accepted that the defendant was following instructions and showed remorse. But it said the defendant played an important role by bagging the watches and carrying them off, and that the loss was large, so it chose time in prison.",
+  "why": "The court accepted that the defendant was following instructions and showed remorse. But it said the defendant played an important role by putting the watches in a backpack and carrying them away, and that the loss was large, so it chose time in prison.",
   "charge": "Robbery",
   "chargeNote": "taking property by violence or threats",
+  "lab": "Trial court ruling",
   "request": "5 years in prison",
   "court": "Kyoto District Court",
   "ask": "What kind of help would let someone being drawn into crime by the promise of money turn back?"
@@ -1413,8 +1215,8 @@ window.CASE_EN = {
   "why": "Given the curve and the wet surface, the court found that the speed made the car difficult to control, and convicted for dangerous driving causing death and injury. It also said the defendant had relied too much on personal skill despite having little driving experience.",
   "charge": "Dangerous driving causing death and injury",
   "chargeNote": "killing or injuring someone by driving at a speed that makes the car difficult to control on that road in that condition",
+  "lab": "Trial court ruling",
   "request": "5 years 6 months in prison",
-  "court": "Nagano District Court",
   "ask": "What can those who teach driving do so that new drivers understand the danger of rain and curves?"
  },
  "103": {
@@ -1434,6 +1236,7 @@ window.CASE_EN = {
   "why": "The court stressed that money for the child’s future was lost and that the defendant betrayed a guardian’s public duty. It also considered sentences in similar cases and the fact that part of the money was repaid. The sentence covers fraud and theft as well as embezzlement.",
   "charge": "Embezzlement in the course of duty, fraud and theft",
   "chargeNote": "taking for oneself property entrusted through one’s role, among others",
+  "lab": "Trial court ruling",
   "request": "10 years in prison",
   "court": "Sendai District Court",
   "ask": "Besides the guardian, who should check what in order to protect a child’s money?"
@@ -1455,30 +1258,10 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant had used the positions of treasurer and employee and repeated the crimes many times. Because the insurance payment came from the employer’s own policy, it could not be treated like repayment by the defendant. The court did consider the defendant’s remorse and lack of a criminal record.",
   "charge": "Embezzlement in the course of duty, and theft",
   "chargeNote": "taking for oneself property entrusted through one’s role, and stealing",
+  "lab": "Trial court ruling",
   "request": "3 years in prison",
   "court": "Kofu District Court",
   "ask": "What kind of check can even a small association keep up, so that accounts are not left to one person?"
- },
- "51": {
-  "title": "Sentencing after a child’s death",
-  "headline": "A young child died from violence by both parents. The sentence to consider here is that of the parent who directly inflicted the fatal violence.",
-  "category": "Family and care",
-  "stage": "Supreme Court",
-  "facts": [
-   "Each parent had repeatedly used violence against the child. Each knew about the other’s violence and did not stop it.",
-   "The trial court found no difference between the responsibility of the parent who inflicted the fatal violence and that of the other parent.",
-   "Prosecutors asked for 10 years for each parent. The trial court gave each a heavier sentence, 15 years, and the appellate court agreed."
-  ],
-  "real": "10 years in prison",
-  "brief": "10 years in prison (the parent who directly inflicted the fatal violence; the other parent received 8 years in prison)",
-  "first": "This is the sentence for the parent who directly inflicted the fatal violence. Trial and appellate courts: 15 years in prison for each parent. Supreme Court: 10 years in prison for the parent who directly inflicted the violence and 8 years for the other.",
-  "found": "Same as the charge",
-  "why": "The Supreme Court said that courts may depart from the usual sentences in similar cases. But to keep similar cases fair, they must explain specifically why a heavier sentence is needed. It found that explanation missing here. It sentenced the parent who directly inflicted the fatal violence to 10 years and the other parent to 8 years.",
-  "charge": "Injury resulting in death",
-  "chargeNote": "injuring someone who dies as a result, without intent to kill",
-  "request": "10 years in prison for each parent",
-  "court": "Supreme Court of Japan",
-  "ask": "When adults outside the home notice danger, what is needed to protect a child without making the child explain again and again?"
  },
  "67": {
   "title": "Unwanted attention and violence",
@@ -1497,6 +1280,7 @@ window.CASE_EN = {
   "why": "The court found that the defendant intended to kill. It stressed how dangerous the attack was and its lasting effects on the victim’s life. It also considered that the defendant had offered compensation through a lawyer, among other points.",
   "charge": "Attempted murder and illegal possession of a knife",
   "chargeNote": "trying to kill someone who did not die, and carrying a knife",
+  "lab": "Trial court ruling",
   "request": "17 years in prison",
   "court": "Tokyo District Court, Tachikawa Branch",
   "ask": "What can people nearby do early on without adding to the burden on the person who said no?"
@@ -1518,8 +1302,8 @@ window.CASE_EN = {
   "why": "The court said the defendant had modeled the act on similar past incidents and that the danger could spread in society. Even considering that the defendant had apologized, among other points, it decided that time in prison was necessary.",
   "charge": "Hostage-taking and other charges",
   "chargeNote": "taking a hostage to force a demand",
+  "lab": "Trial court ruling",
   "request": "3 years in prison",
-  "court": "Nagoya District Court",
   "ask": "When a past incident was used as a model, how should what must be reported to prevent another be separated from what need not be described in detail?"
  },
  "121": {
@@ -1539,6 +1323,7 @@ window.CASE_EN = {
   "why": "The court convicted the defendant of dangerous driving causing death and injury. It stressed how dangerous the driving was, the repeated drunk driving and the gravity of the harm. It decided that points in the defendant’s favor, such as admitting guilt, could not reduce the sentence by much.",
   "charge": "Dangerous driving causing death and injury",
   "chargeNote": "killing or injuring someone by driving while alcohol makes normal driving difficult",
+  "lab": "Trial court ruling",
   "request": "15 years in prison",
   "court": "Chiba District Court",
   "ask": "Beyond warning the person, what would make a workplace able to stop someone from driving after drinking?"
@@ -1560,8 +1345,8 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant took advantage of a time when strict security was needed and seriously disrupted the airline’s work. Although the effect was greater than the defendant had expected, it did not suspend the sentence.",
   "charge": "Forcible obstruction of business",
   "chargeNote": "disrupting someone’s work by threats or pressure",
+  "lab": "Trial court ruling",
   "request": "2 years in prison",
-  "court": "Nagoya District Court",
   "ask": "What should a company decide in advance so that, after a warning call, it can check safety and resume work?"
  },
  "80": {
@@ -1581,6 +1366,7 @@ window.CASE_EN = {
   "why": "From how the wife had drowned and the circumstances at the scene, the court found that the husband killed her. From his earlier searches and the insurance contracts, it concluded that the killing was planned and was also aimed at obtaining insurance money.",
   "charge": "Murder",
   "chargeNote": "causing a death with intent to kill",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
   "court": "Wakayama District Court",
   "ask": "What would help someone who feels their life is in danger within the family seek help early?"
@@ -1602,30 +1388,9 @@ window.CASE_EN = {
   "why": "The court said that even if there had been bullying, it could not justify putting the family in danger. It considered both the danger of the explosion and the danger of keeping other explosives.",
   "charge": "Explosives offenses",
   "chargeNote": "making or using explosives to harm people or property",
+  "lab": "Trial court ruling",
   "request": "15 years in prison",
-  "court": "Fukui District Court",
   "ask": "How can we create places where people still hurting from past relationships can talk before they harm anyone?"
- },
- "68": {
-  "title": "Confinement within a family",
-  "headline": "Two parents kept their adult daughter shut in at home for about 10 years, and she died.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "She could not leave a small room of her own will.",
-   "The parents’ side said they had been giving her care suited to her condition.",
-   "She grew extremely weak. The parents did not give her the care she needed to stay alive."
-  ],
-  "real": "13 years in prison",
-  "brief": "13 years in prison (each parent)",
-  "first": "This is the sentence for each parent.",
-  "found": "Same as the charge",
-  "why": "The court stressed that the parents had taken away their daughter’s freedom for so long and harmed her dignity as a person. It gave both parents the same sentence for confining her and for letting her die without the care she needed.",
-  "charge": "Confinement, and fatal neglect by a guardian",
-  "chargeNote": "confining someone, and letting someone die by not giving the care one is responsible for",
-  "request": "13 years in prison for each parent",
-  "court": "Osaka District Court",
-  "ask": "When a family says it is for the person’s care, who can ask the person directly what they want, and how?"
  },
  "110": {
   "title": "A large woodland fire",
@@ -1644,8 +1409,8 @@ window.CASE_EN = {
   "why": "Because there were few cases of woodland fires this large, the court considered the sentence carefully. It set one sentence based on the scale of the damage together with the repeated fires, the unlawful entry and the thefts.",
   "charge": "Forest arson and other charges",
   "chargeNote": "setting fire to someone else’s forest, among others",
+  "lab": "Trial court ruling",
   "request": "25 years in prison",
-  "court": "Matsuyama District Court",
   "ask": "When fires are being set one after another, what does a community need in order to share information quickly and safely?"
  },
  "115": {
@@ -1665,72 +1430,9 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant went out while knowing both the duty to protect her and the danger of leaving her. Even considering the care given until then and the defendant’s remorse, it decided that time in prison was necessary.",
   "charge": "Fatal neglect by a guardian",
   "chargeNote": "letting someone die by not giving the care one is responsible for",
+  "lab": "Trial court ruling",
   "request": "5 years in prison",
-  "court": "Kanazawa District Court",
   "ask": "When leaving a person who cannot get up alone, who should make sure, and how, that the person is safe until someone returns?"
- },
- "56": {
-  "title": "Sexual violence in a group",
-  "headline": "Together with others, the defendant committed sexual violence against three people who were unable to resist, at gatherings where alcohol was served.",
-  "category": "Liberty and safety",
-  "stage": "Trial court",
-  "facts": [
-   "All three victims had been left unable to resist. Several people took part in the assaults.",
-   "The defendant took part in planning the assaults and told others to carry them out.",
-   "The defendant kept a victim’s friend from coming to help."
-  ],
-  "real": "14 years in prison",
-  "brief": "14 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court found that the defendant led these crimes. Among the people involved, it judged the defendant’s responsibility to be especially heavy.",
-  "charge": "Rape of a person unable to resist (name at the time)",
-  "chargeNote": "sexually assaulting someone unable to resist, for example because of alcohol. Law reforms in 2017 and 2023 changed not only the name but also what makes up the crime. Such acts are now tried under crimes including “non-consensual sexual intercourse”",
-  "court": "Tokyo District Court",
-  "ask": "What can someone who notices that a friend is being kept away do, while protecting the victim’s wishes and safety?"
- },
- "69": {
-  "title": "A killing on request and a separate murder",
-  "headline": "The defendant, a doctor, took the life of a patient at the patient’s request. Separately, the defendant was involved in the killing of another person.",
-  "category": "Health and care",
-  "stage": "Trial court",
-  "facts": [
-   "After a brief exchange with the patient, the defendant met the patient for only about 15 minutes.",
-   "The court found that the defendant did not examine the patient properly or make sure of the patient’s wishes, and acted only after waiting for payment.",
-   "In the separate murder, the court found that the defendant was at the center of the plan."
-  ],
-  "real": "18 years in prison",
-  "brief": "18 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court gave particular weight to the planning of the separate murder. This sentence is not only for killing the patient on request. It also covers the separate murder and the forgery of an official document.",
-  "charge": "Murder, killing on request, and forgery of official documents",
-  "chargeNote": "causing a death with intent to kill, killing someone at that person’s request, and forging an official document",
-  "final": "The appeals were dismissed at both levels, making the 18-year sentence final",
-  "request": "23 years in prison",
-  "court": "Kyoto District Court",
-  "ask": "What is needed so that people with serious illness have both support to live and someone to talk to about their distress?"
- },
- "53": {
-  "title": "An infant’s death",
-  "headline": "A father used violence against his baby, and the baby died.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "The defendant, the baby’s father, regularly took part in childcare.",
-   "That night the baby had kept crying. The father shook the baby violently, among other acts.",
-   "The father immediately tried to save the baby. In court he admitted the crime."
-  ],
-  "real": "5 years in prison",
-  "brief": "5 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court pointed out that the father used violence without seriously considering other ways, such as asking relatives to help with childcare. It also considered that he immediately tried to save the baby and that he showed remorse.",
-  "charge": "Injury resulting in death",
-  "chargeNote": "injuring someone who dies as a result, without intent to kill",
-  "request": "10 years in prison",
-  "court": "Fukuoka District Court",
-  "ask": "When a baby keeps crying at night, whose help would let a parent step away and rest right away?"
  },
  "101": {
   "title": "Drugged at a meal and robbed of cards",
@@ -1749,6 +1451,7 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant had prepared in advance, had put the victims in physical danger with drugs and had actually used the stolen cards. It also considered the compensation and that people were ready to support the defendant’s rehabilitation. The sentence covers four cases of robbery by drugging and one of fraud.",
   "charge": "Robbery by drugging, and fraud",
   "chargeNote": "stealing from someone after leaving them unable to resist with drugs or the like, and obtaining goods by deception",
+  "lab": "Trial court ruling",
   "request": "7 years in prison",
   "court": "Sendai District Court",
   "ask": "What can people nearby do when someone at a meal suddenly seems unwell?"
@@ -1761,7 +1464,7 @@ window.CASE_EN = {
   "facts": [
    "It began when the acquaintance criticized the way the defendant behaved when drinking.",
    "The acquaintance was lying on the ground and unable to resist. The defendant kicked them again and again.",
-   "Just after the incident, the defendant used words meaning “I’ll kill you.” The court examined whether these words showed intent to kill, together with the way the defendant usually spoke."
+   "At the scene, and at a police station soon after, the defendant said words to the effect that the acquaintance should be made to die. The court examined whether these words showed intent to kill, together with the way the defendant usually spoke."
   ],
   "real": "1 year and 6 months in prison",
   "brief": "1 year and 6 months in prison",
@@ -1770,8 +1473,8 @@ window.CASE_EN = {
   "why": "The court said the words might have come from a moment of anger. It found that intent to kill had not been sufficiently proven and did not convict of attempted murder. The crime it recognized was causing injury.",
   "charge": "Attempted murder",
   "chargeNote": "trying to kill someone who did not die",
+  "lab": "Trial court ruling",
   "request": "6 years in prison",
-  "court": "Fukuoka District Court",
   "ask": "What would connect people who become violent when drinking with treatment or support before someone is hurt?"
  },
  "135": {
@@ -1791,6 +1494,7 @@ window.CASE_EN = {
   "why": "The court stressed the danger of running a red light at such high speed, and the death and injuries that resulted. The sentence also covers crimes separate from the crash, including fraud.",
   "charge": "Dangerous driving causing death and injury, hit-and-run, and fraud",
   "chargeNote": "killing or injuring by dangerous driving, fleeing without helping, and deceiving people",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
   "court": "Tokyo District Court",
   "ask": "How should police weigh the danger of chasing a fleeing car against the need to catch the driver?"
@@ -1812,6 +1516,7 @@ window.CASE_EN = {
   "why": "The court gave weight to the defendant’s role: although not the sender, the defendant had suggested the bomb threat and helped prepare it. It also considered that the defendant had committed several crimes for reasons such as wanting to be valued by the group.",
   "charge": "Obstruction of business, copyright violation, theft and other charges",
   "chargeNote": "disrupting someone’s work, using others’ works without permission, stealing, among others",
+  "lab": "Trial court ruling",
   "request": "5 years in prison",
   "court": "Tokyo District Court",
   "ask": "What would let people inside a group that is harassing someone stop it?"
@@ -1833,51 +1538,9 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant kept up the harassment in many ways, not only where the family lived but also at the workplace. It did not suspend the sentence.",
   "charge": "Threats, obstruction of business, defamation and other charges",
   "chargeNote": "threatening, disrupting someone’s work, harming a reputation, among others",
+  "lab": "Trial court ruling",
   "request": "3 years in prison",
-  "court": "Fukuoka District Court",
   "ask": "When harassing calls reach a workplace, who should keep records and respond without spreading the family’s private affairs?"
- },
- "78": {
-  "title": "Outside influence on a child’s care",
-  "headline": "A child who was not given enough food died. The defendant, an acquaintance of the child’s mother, was charged with withholding food together with her.",
-  "category": "Family and care",
-  "stage": "Trial court",
-  "facts": [
-   "The court found that the defendant deceived the mother and took almost all of her income.",
-   "The defendant told the mother not to accept food from other people and not to seek help from public offices or hospitals.",
-   "Even after the child became extremely weak, the defendant did not change these instructions."
-  ],
-  "real": "15 years in prison",
-  "brief": "15 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court judged the defendant’s responsibility heavy, finding that the defendant had made it hard for the mother to get food and knew that the child’s life was in danger. Besides letting the child die without necessary care, the sentence covers fraud and theft.",
-  "charge": "Fatal neglect by a guardian, fraud, and theft",
-  "chargeNote": "letting someone die by not giving needed care, obtaining money by deception, and stealing",
-  "request": "15 years in prison",
-  "court": "Fukuoka District Court",
-  "ask": "When someone keeps a family away from food or medical care, what is needed for others to check on the child directly?"
- },
- "72": {
-  "title": "A death at home and a new hearing",
-  "headline": "A wife died at home. Her husband was charged with murder, accused of killing her. He said she had taken her own life.",
-  "category": "Family and care",
-  "stage": "Second appellate hearing",
-  "facts": [
-   "The trial court found that the husband had killed his wife.",
-   "The appellate court also found him guilty, but the Supreme Court said the examination had been insufficient and ordered a new appellate hearing.",
-   "At the new hearing, the court examined whether marks left in the room and traces on clothing matched the husband’s explanation."
-  ],
-  "real": "11 years in prison",
-  "brief": "11 years in prison",
-  "first": "Trial court: 11 years in prison. First appeal: conviction upheld. Supreme Court: a new appellate hearing was ordered. Second appellate hearing: appeal dismissed; the 11-year sentence from trial stands.",
-  "found": "Same as the charge",
-  "why": "At the new hearing, the appellate court also considered the possibility that the wife had taken her own life. It concluded that the trial court’s finding that the husband killed her was not unreasonable, and dismissed the husband’s appeal.",
-  "charge": "Murder",
-  "chargeNote": "causing a death with intent to kill",
-  "final": "The Supreme Court dismissed the appeal, making the 11-year sentence final",
-  "court": "Tokyo High Court",
-  "ask": "When things reach a breaking point in a family, what would help both spouses seek help early?"
  },
  "116": {
   "title": "A parcel of drugs from abroad",
@@ -1896,29 +1559,10 @@ window.CASE_EN = {
   "why": "The court said the amount was large and there was a great danger of the drugs spreading in Japan. Although the defendant was only following instructions, the role of receiving the package was essential. It also considered that the defendant had admitted the facts.",
   "charge": "Smuggling methamphetamine",
   "chargeNote": "bringing methamphetamine into Japan for profit",
+  "lab": "Trial court ruling",
   "request": "10 years in prison and a fine of ¥3 million",
   "court": "Sapporo District Court",
   "ask": "What would help someone asked to receive a package without being told what is inside refuse and seek advice?"
- },
- "54": {
-  "title": "Sexual violence and awareness of incapacity",
-  "headline": "The defendant performed a sexual act on a person who had fallen asleep after drinking. It was disputed whether the defendant knew that the person was unable to resist.",
-  "category": "Liberty and safety",
-  "stage": "Supreme Court",
-  "facts": [
-   "The trial court accepted that the victim had been unable to resist.",
-   "But it acquitted the defendant because doubt remained about whether the defendant knew this.",
-   "The appellate court questioned the defendant directly. It confirmed that the defendant had seen the victim’s condition on the spot, and examined what the defendant knew."
-  ],
-  "real": "4 years in prison",
-  "brief": "4 years in prison",
-  "first": "Trial court: not guilty. Appellate court: 4 years in prison. Supreme Court: appeal dismissed.",
-  "found": "Same as the charge",
-  "why": "The appellate court found that the defendant knew the victim was unable to resist, and convicted. The Supreme Court dismissed the appeal, saying there was no problem with the procedure because the appellate court had examined evidence on the disputed point itself before giving judgment.",
-  "charge": "Rape of a person unable to resist (name at the time)",
-  "chargeNote": "sexually assaulting someone unable to resist, for example because of alcohol. Law reforms in 2017 and 2023 changed not only the name but also what makes up the crime. Such acts are now tried under crimes including “non-consensual sexual intercourse”",
-  "court": "Supreme Court of Japan",
-  "ask": "What can people nearby do to keep safe someone who has fallen asleep after drinking?"
  },
  "117": {
   "title": "A pension collected after a mother’s death",
@@ -1937,6 +1581,7 @@ window.CASE_EN = {
   "why": "The defendant was sentenced for hiding the mother’s body and for obtaining the pension and other payments by deception. The court also considered that the defendant admitted the facts and had cared for the mother while she was alive.",
   "charge": "Abandoning a body, and fraud",
   "chargeNote": "hiding or dumping a body, and obtaining money by deception",
+  "lab": "Trial court ruling",
   "request": "2 years 6 months in prison",
   "court": "Oita District Court",
   "ask": "When someone who lived on a relative’s pension loses that relative and cannot get by, where can they turn?"
@@ -1958,7 +1603,8 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant resented the victim for going to the police, and kept attacking with a strong intent to kill. The sentence also covers stalking, injuring a different person and other offenses.",
   "charge": "Murder, stalking and other charges",
   "chargeNote": "causing a death with intent to kill, and stalking, among others",
-  "final": "Neither side appealed, making the 20-year sentence final",
+  "later": "According to news reports, neither side appealed and the 20-year sentence became final",
+  "lab": "Trial court ruling",
   "request": "30 years in prison",
   "court": "Fukuoka District Court",
   "ask": "After an order is issued, is there a way to check on safety without waiting for the victim to report again?"
@@ -1980,6 +1626,7 @@ window.CASE_EN = {
   "why": "The court said the incident after the arrest differed in some respects. Although there was no direct evidence, it found, by putting many facts together, that the defendant had caused the five incidents. It stressed the repeated dangerous acts and set one sentence that also covers theft and other crimes.",
   "charge": "Arson, causing explosions, theft and other charges",
   "chargeNote": "setting fire to buildings, damaging property by explosion, and stealing, among others",
+  "lab": "Trial court ruling",
   "request": "20 years in prison",
   "court": "Sapporo District Court",
   "ask": "When people fear another incident, how can a community stay safe without suspecting others on the basis of rumor?"
@@ -2001,51 +1648,10 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant won people’s trust by paying returns at first and spread the harm through personal connections. So that no one would profit from money raised illegally, it imposed a fine in addition to prison.",
   "charge": "Fraud and illegal fundraising",
   "chargeNote": "obtaining money by deception, and collecting money from the public without permission",
+  "lab": "Trial court ruling",
   "request": "10 years in prison and a fine of ¥2 million",
   "court": "Nagoya District Court",
   "ask": "How could someone who was invited to invest find out where the first payments came from?"
- },
- "125": {
-  "title": "A child without enough food or medical care",
-  "headline": "A young child died without enough food or medical care. The mother was charged with letting the child die by failing to give necessary care.",
-  "category": "Family and care",
-  "stage": "Appellate court",
-  "facts": [
-   "At home the child’s food was restricted, and the child had become malnourished.",
-   "The defense said that the mother, the defendant, was under her husband’s psychological control and could not act freely.",
-   "The court looked at whether the mother had ever resisted her husband and whether she had chances to act on her own judgment."
-  ],
-  "real": "8 years in prison",
-  "brief": "8 years in prison",
-  "first": "Trial court: 8 years in prison. Appellate court: appeal dismissed.",
-  "found": "Same as the charge",
-  "why": "The appellate court accepted that it was hard for the mother to go against her husband. But it found that his control was not so strong that she could not resist at all, and that she could have taken the child to a hospital. It held that the trial court’s sentence was not too heavy and dismissed her appeal.",
-  "charge": "Fatal neglect by a guardian",
-  "chargeNote": "letting someone die by not giving the care one is responsible for",
-  "request": "11 years in prison",
-  "court": "Tokyo High Court",
-  "ask": "What can people outside do to help both a parent who is being controlled at home and a child who is growing weaker?"
- },
- "132": {
-  "title": "Hostages on a coach",
-  "headline": "On a moving highway bus, the defendant threatened the driver with a knife and took the driver and passengers hostage.",
-  "category": "Liberty and safety",
-  "stage": "Trial court",
-  "facts": [
-   "The defendant wanted to attract public attention.",
-   "The defendant told the driver to contact the police while continuing to drive.",
-   "The 33 passengers were released at a rest area on the way. The driver went on dealing with the defendant after that."
-  ],
-  "real": "4 years in prison",
-  "brief": "4 years in prison",
-  "first": "",
-  "found": "Same as the charge",
-  "why": "The court stressed the danger created on a moving bus and the fear the driver went on feeling even after the passengers got off. It also considered that the family would support the defendant’s rehabilitation, among other points.",
-  "charge": "Hostage-taking and other charges",
-  "chargeNote": "taking a hostage to force a demand",
-  "request": "5 years in prison",
-  "court": "Nagano District Court",
-  "ask": "When a driver has to deal with something like this alone, how can the bus company and the police help?"
  },
  "133": {
   "title": "Counterfeit banknotes",
@@ -2064,7 +1670,7 @@ window.CASE_EN = {
   "why": "The court stressed that the defendant had prepared in advance and had tried to hide evidence. It also considered support for rehabilitation, such as the employer’s offer to let the defendant keep working.",
   "charge": "Counterfeiting money and using it",
   "chargeNote": "making or using fake money",
-  "court": "Niigata District Court",
+  "lab": "Trial court ruling",
   "ask": "What should someone do, for safety, if a bill they receive seems wrong?"
  },
  "134": {
@@ -2084,6 +1690,7 @@ window.CASE_EN = {
   "why": "The court found that, while making the fire bigger, the defendant went on even though aware that it might spread to the house, and convicted for arson. It stressed the danger of the fire spreading and the two deaths. The sentence also covers burning waste and taking bicycles that had left their owners’ possession.",
   "charge": "Arson of an inhabited building, death by gross negligence and other charges",
   "chargeNote": "setting fire to a building where people live, and causing deaths through extreme carelessness",
+  "lab": "Trial court ruling",
   "request": "16 years in prison",
   "court": "Osaka District Court",
   "ask": "What would help someone who sees a fire near homes report it without hesitation?"
@@ -2105,6 +1712,7 @@ window.CASE_EN = {
   "why": "The court found that, because of alcohol, it was difficult for the defendant to drive normally. It stressed how dangerous the driving was and the two deaths. The sentence also covers breaking equipment used for an alcohol test.",
   "charge": "Dangerous driving causing death, and property damage",
   "chargeNote": "killing someone by driving while alcohol makes normal driving difficult, and damaging property",
+  "lab": "Trial court ruling",
   "request": "18 years in prison",
   "court": "Kobe District Court",
   "ask": "If you know someone drives after drinking, whom can you turn to in order to stop the next drive?"
@@ -2126,6 +1734,7 @@ window.CASE_EN = {
   "why": "The appellate court said that even if other people had suggested it, A had approved it and taken part, so A’s responsibility was the same. A’s 5-year sentence was upheld. For B, however, the court also convicted on some applications for which the trial court had acquitted. It imposed 2 years and 6 months in prison without suspension.",
   "charge": "Fraud and attempted fraud",
   "chargeNote": "obtaining money by deception, or trying to",
+  "lab": "Upheld on appeal",
   "court": "Osaka High Court",
   "ask": "What is needed for both those who grant subsidies and those who apply for them to catch false information early?"
  },
@@ -2146,6 +1755,7 @@ window.CASE_EN = {
   "why": "The Supreme Court majority said it had not been proven that the defendant knew it was highly likely that many people would use the software to infringe copyright, and accepted this. It dismissed the prosecution’s appeal against the appellate court’s acquittal. There was also a dissent.",
   "charge": "Aiding copyright violation",
   "chargeNote": "helping others infringe copyright",
+  "lab": "Supreme Court ruling",
   "court": "Supreme Court of Japan",
   "ask": "When and how should a developer tell users what they need to know before using the software?"
  },
@@ -2166,6 +1776,7 @@ window.CASE_EN = {
   "why": "The Supreme Court accepted that the program did something visitors could not expect. But it said the load on the computers was not very different from that of ads and did not go beyond what society can accept. It held that this was not a “wrongful” program that counts as a crime and upheld the trial court’s acquittal.",
   "charge": "Storing a program that gives unauthorized instructions",
   "chargeNote": "keeping a program that gives improper instructions against a user’s intent, in order to run it on other people’s devices",
+  "lab": "Supreme Court ruling",
   "court": "Supreme Court of Japan",
   "ask": "When a website uses visitors’ computers, what should its creator tell them, and where?"
  },
@@ -2186,6 +1797,7 @@ window.CASE_EN = {
   "why": "The appellate court said it was not easy for the defendant to learn of the change, and that the chance of foreseeing the resident’s death was quite low. It held that not checking before serving was not carelessness serious enough to be a crime and overturned the trial court’s conviction. It did not decide what had caused the death.",
   "charge": "Professional negligence causing death",
   "chargeNote": "causing a death by failing to take the care a job requires",
+  "lab": "Appeal court ruling",
   "court": "Tokyo High Court",
   "ask": "What could be changed so that the person serving snacks notices a change just before handing them out?"
  },
@@ -2206,6 +1818,7 @@ window.CASE_EN = {
   "why": "The Supreme Court held that tattooing people at their request, for decoration or expression, is not medical care or health guidance. It dismissed the prosecution’s appeal and upheld the appellate court’s acquittal.",
   "charge": "Practicing medicine without a license",
   "chargeNote": "performing medical acts as a business without being a doctor",
+  "lab": "Supreme Court ruling",
   "court": "Supreme Court of Japan",
   "ask": "What rules and knowledge are needed to protect the health of both tattoo artists and their customers?"
  }

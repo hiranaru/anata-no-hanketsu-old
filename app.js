@@ -10,10 +10,12 @@ const VER = ((document.currentScript || {}).src || '').split('?')[1] || '';
 
 const esc = s => String(s ?? '不明').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 英語の画面では、同じ番号の英語の文を重ねる。足りない項目は、画面で省くか「未確認」と出す */
-const cases = D.cases.map(c => {
-  const e = (EN && window.CASE_EN[c.id]) || null, all = e ? { ...c, ...e, facts: e.facts.map(text => ({ text })) } : c;
-  return { ...all, group: c.charge || '', charge: EN && !e ? '' : all.charge || '', first: all.first || '', ...(r => ({ record: c.late ? null : r, late: c.late ? r : null }))(c.record ? { ...c.record, court: e ? e.court : c.record.court } : null) };
-}).filter(c => !EN || window.CASE_EN[c.id]);
+const ready = (c, e) => {
+  const all = e ? { ...c, ...e, ...(e.facts && { facts: e.facts.map(text => ({ text })) }) } : c;
+  return { ...all, group: c.charge || '', charge: EN && !e ? '' : all.charge || '', first: all.first || '', record: c.record ? { ...c.record, court: e ? e.court : c.record.court } : null };
+};
+/* ゲームに出す事件だけ。通読だけの事件は library-data.js にあり、検索と通読の画面でだけ使う */
+const cases = D.cases.map(c => ready(c, (EN && window.CASE_EN[c.id]) || null)).filter(c => !EN || window.CASE_EN[c.id]);
 /* 「約3億9000万円」のような数は、途中で折り返さない */
 const txt = t => EN ? esc(t) : esc(t).replace(/約?\d[\d億万.]*(?:か月|メートル|キロ|トン|[^、。）」&<])[、。）」]?/g, x => x.length < 14 ? `<span class="nb">${x}</span>` : x);
 const byId = new Map(cases.map(c => [c.id, c]));
@@ -116,14 +118,12 @@ const NOTES = L({
   life: 'The lives of people who are ill, disabled or receiving care have the same worth as anyone else’s.'
 });
 const notes = c => (c.notes || []).filter(k => NOTES[k]).map(k => `<p class="sub gap8">${NOTES[k]}</p>`).join('');
-/* そのあとの裁判。確かめていない時は、そのことを書く。最高裁の判断は、それより上が無い */
-const after = c => c.final || (c.sk === 'supreme' ? '' : L('控訴などで結論が変わったかどうかは、確認していません', 'We have not checked whether a later appeal changed the result'));
-/* 原文への入口。開くと、注意、（古い事件では）裁判所と日付と番号、リンクが出る。被害を受けた方に配慮する事件では、リンクを出さない */
-const orig = (c, links) => { const r = c.late;
-  const box = links || r ? `<details class="orig gap16"><summary class="btn wide">${links ? L('裁判所の原文を読む', 'Read the court’s original text') : L('裁判所の名前と事件番号を見る', 'See the court and case number')}</summary><div>
-    <p class="gap16">${links ? L('原文には、ここで省いた情報が書かれています。被害の様子が詳しく書かれている事件もあります。', 'The original includes information left out here, and in some cases describes the harm in detail. ') : ''}${L('関係する人を特定したり、その情報を広めたりしないでください。', 'Please do not try to identify the people involved or spread information about them.')}</p>
-    ${r ? `<dl class="record gap16"><div><dt>${L('裁判所', 'Court')}</dt><dd>${esc(r.court)}${inst(c)}</dd></div><div><dt>${L('判決か決定の日', 'Date')}</dt><dd>${day(r.date)}</dd></div><div><dt>${L('事件番号', 'Case number')}</dt><dd lang="ja">${esc(r.number)}</dd></div></dl>` : ''}${links}</div></details>` : '';
-  return box + (c.nolink ? `<p class="sub gap8">${L('被害を受けた方に配慮して、原文へのリンクは載せていません。', 'Out of respect for those harmed, we do not link to the original text.')}</p>` : ''); };
+/* そのあとの裁判。確かめていない時は、そのことを書く。結論が変わった事件（changed）では、刑の数字のすぐ下に書いてあるので、ここには出さない。最高裁の判断は、それより上が無い */
+const after = c => c.changed ? '' : c.later || (c.sk === 'supreme' ? '' : L('控訴などで結論が変わったかどうかは、確認していません', 'We have not checked whether a later appeal changed the result'));
+/* 原文への入口。開くと、注意とリンクが出る。出典を伏せる事件では、理由だけを書く */
+const orig = (c, links) => links ? `<details class="orig gap16"><summary class="btn wide">${L('裁判所の原文を読む', 'Read the court’s original text')}</summary><div>
+    <p class="gap16">${L('原文には、ここで省いた情報が書かれています。被害の様子が詳しく書かれている事件もあります。関係する人を特定したり、その情報を広めたりしないでください。', 'The original includes information left out here, and in some cases describes the harm in detail. Please do not try to identify the people involved or spread information about them.')}</p>${links}</div></details>`
+  : c.hide ? `<p class="sub gap8">${L('当事者に配慮し、出典の詳細を省略しています。', 'We have omitted source details to protect the privacy of those involved.')}</p>` : '';
 /* どの事件にも付ける説明 */
 const BASIS = L('この裁判で裁判所が認めたことをもとに、判決や決定をAIで要約しています。要約には誤りが含まれることがあります。事情は一部を選び、プライバシーに配慮して情報を省いています。', 'This AI-assisted summary and translation is based on what the court found in this ruling, and may contain errors. It covers selected facts, and some details are omitted for privacy.');
 /* 決めた文字の前でだけ折り返す */
@@ -229,7 +229,7 @@ const home = () => {
     <p class="gap16">${toRead}</p>
     <section class="gap48" aria-labelledby="list"><h2 id="list">${L('事件の一覧', 'Cases')}</h2><p class="sub">${read ? L(`${cases.length}件のうち、${read}件を読みました。日本の裁判全体の傾向を表すものではありません。`, `You have read ${read} of ${cases.length} cases. They do not represent Japanese trials as a whole.`) : L(`${cases.length}件あります。日本の裁判全体の傾向を表すものではありません。`, `${cases.length} cases. They do not represent Japanese trials as a whole.`)}</p>
       <ul class="rows gap8">${list.map(c => { const r = rec(c.id);
-        return `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${txt(c.headline)}</b>${done(c.id) ? `<span class="dn"><span><i class="dot"></i>${L('あなたの判決 ', 'Your verdict: ')}${esc(label(r.a[3]))}</span><span><i class="dot real"></i>${L('実際の判決 ', 'Court ruling: ')}${esc(c.brief)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}</ul></section>
+        return `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${txt(c.headline)}</b>${done(c.id) ? `<span class="dn"><span><i class="dot"></i>${L('あなたの判決 ', 'Your verdict: ')}${esc(label(r.a[3]))}</span><span><i class="dot real"></i>${esc(tag(c))}${L(' ', ': ')}${esc(c.brief)}</span></span>` : ''}</span>${A.next}</a></li>`; }).join('')}</ul></section>
     ${n < cases.length ? `<button type="button" class="wide gap24" id="more">${L('もっと見る', 'Show more')}</button>` : ''}
     <div class="two gap48"><a class="btn" href="#records">${L('わたしの記録', 'My record')}</a><a class="btn" href="#about">${L('このサイトについて', 'About this site')}</a></div></div>`);
   const more = document.getElementById('more');
@@ -294,6 +294,8 @@ const reveal = () => {
   Promise.all(runs.map(a => a.finished)).then(() => removeEventListener('pointerdown', skip), () => {});
 };
 
+/* 一覧と記録に出す、審級の短い見出し */
+const tag = c => String(c.lab || '').replace(/ ruling$/, '');
 /* 裁判所名のあとに添える審級。最高裁は、裁判所名だけで分かる */
 const inst = c => c.sk === 'supreme' || !c.stage ? '' : L(`（${esc(c.stage)}）`, ` (${esc(c.stage.charAt(0).toLowerCase() + c.stage.slice(1))})`);
 
@@ -319,9 +321,9 @@ const result = c => {
   const { real, first } = c;
   const row = (t, v, note, big) => `<div${big ? ' class="b"' : ''}><dt>${t}</dt><dd>${v}${note ? `<span>${note}</span>` : ''}</dd></div>`;
   show(`${top(4)}<div class="grow"><h1 class="read gap8">${txt(c.headline)}</h1>
-  <section id="open" class="pair gap24${/、|to|months|without/.test(label(mine) + real) ? ' long' : ''}" aria-label="${L('あなたの判決と実際の判決', 'Your verdict and the court ruling')}">
+  <section id="open" class="pair gap24${/、|to|months|without/.test(label(mine) + real) ? ' long' : ''}" aria-label="${`${L('あなたの判決', 'Your verdict')}${L('と、', ' and ')}${esc(c.lab)}`}">
     <div><h2>${L('あなたの判決', 'Your verdict')}</h2><p class="pen">${pen(label(mine))}</p></div>
-    <div class="real"><h2>${L('実際の判決', 'Court ruling')}</h2><p class="pen">${pen(real)}</p></div></section>
+    <div class="real"><h2>${esc(c.lab)}</h2><p class="pen">${pen(real)}</p></div></section>
   ${split(mine).kind === 'prison' && split(mine).m > 360 ? `<p class="sub gap8 later">${c.lawRange ? L('選んだ年数は、ゲーム上の判断です。この事件で、当時の法律が定めていた刑は、下の「裁判の記録」にあります。', 'The number you chose is a judgment within the game. The penalties the law set for this case at the time are shown under “Court record” below.') : L('選んだ年数は、ゲーム上の判断です。当時の法律で選べる刑とは違うことがあります。', 'The number you chose is a judgment within the game. It may be outside the range the law allowed at the time.')}</p>` : ''}
   ${first ? `<p class="first gap16 later">${txt(first)}</p>` : ''}
   <dl class="record gap32 later" id="facts" tabindex="-1">${c.charge ? row(L('<span class="ph">起訴</span><span class="ph">された罪</span>', 'Charge'), ph(c.charge, '（'), '', 1) : row(L('事件の分野', 'Case category'), esc(c.category), '', 1)}${row(L('<span class="ph">裁判所が</span><span class="ph">認めた罪</span>', 'Found by the court'), ph(c.found, '（'), '', 1)}${row(L('求刑', 'Request'), esc(req(c)), esc(reqNote(c)), 1)}${c.record ? row(L('事件番号', 'Case number'), `<span class="num" lang="ja">${c.record.number.split(/(?=第)/).map(x => `<span class="ph">${esc(x)}</span>`).join('')}</span>`, '', 1) : ''}</dl>
@@ -329,9 +331,9 @@ const result = c => {
     <p class="gap8">${txt(c.why)}</p></section>
   <section class="gap48 later"><h2>${L('この事件から考える', 'A question to consider')}</h2><p class="gap8">${txt(c.ask)}</p>${notes(c)}</section>
   <section class="gap48"><h2 id="file">${L('裁判の記録', 'Court record')}</h2><dl class="record gap16">
-    ${row(L('裁判所', 'Court'), c.record ? esc(c.record.court) + inst(c) : esc(c.stage))}${c.record && day(c.record.date) ? row(L('判決か決定の日', 'Date'), day(c.record.date)) : ''}${after(c) ? row(L('そのあと', 'Afterward'), esc(after(c))) : ''}${c.lawRange ? row(L('当時の法律の刑', 'Law at the time'), esc(c.lawRange)) : ''}</dl>
+    ${row(c.record ? L('裁判所', 'Court') : L('審級', 'Court stage'), c.record ? esc(c.record.court) + inst(c) : esc(c.stage))}${c.record && day(c.record.date) ? row(L('判決か決定の日', 'Date'), day(c.record.date)) : ''}${after(c) ? row(L('そのあと', 'Afterward'), esc(after(c))) : ''}${c.lawRange ? row(L('当時の法律の刑', 'Law at the time'), esc(c.lawRange)) : ''}</dl>
     ${orig(c, c.source ? `<a class="btn wide gap16" href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${L('原文を開く（PDF）', 'Open the original (PDF, Japanese)')}</a>` : '')}
-    <p class="sub gap8">${L('「実際の判決」は、主文の主な内容です。裁判の前に拘束されていた日数の扱いや、物の没収などは省いています。', 'The ruling shown is the main part of the sentence. Credit for time held before the judgment, confiscation of items and similar points are left out.')}</p><p class="sub gap8">${BASIS}</p></section>
+    <p class="sub gap8">${L('上の刑は、主文の主な内容です。裁判の前に拘束されていた日数の扱いや、物の没収などは省いています。', 'The ruling shown is the main part of the sentence. Credit for time held before the judgment, confiscation of items and similar points are left out.')}</p><p class="sub gap8">${BASIS}</p></section>
   <section class="folds">
     <details><summary>${L('この事件をシェア', 'Share this case')}</summary><div><label for="share-text">${L('シェアする文', 'Text to share')}</label><textarea id="share-text" class="gap8" readonly></textarea><p class="sub gap8">${L('当事者の名前や、だれのことか分かる情報は、書き足さないでください。', 'Please do not add names or anything that could identify the people involved.')}</p>
     <label class="check"><input type="checkbox" id="share-mine">${L('自分の判決も入れる', 'Include my verdict')}</label><button type="button" id="share-go">${navigator.share ? L('シェアする', 'Share') : L('文をコピー', 'Copy text')}</button><a class="btn wide gap8" id="share-x" target="_blank" rel="noopener noreferrer">${L('Xに投稿する', 'Post on X')}</a><p id="share-msg" class="sub gap8" aria-live="polite"></p></div></details>
@@ -352,12 +354,12 @@ const result = c => {
 const GROUPS = [['性暴力', /強姦|性交|わいせつ/, 'Sexual violence'], ['車の運転', /運転/, 'Driving'], ['殺人、傷害', /殺人|致死|^傷害/, 'Killing and injury'], ['人質、監禁', /監禁|人質|拐取/, 'Hostages and confinement'], ['放火、爆発', /放火|爆発|激発/, 'Fire and explosions'], ['強盗', /強盗/, 'Robbery'], ['選挙、汚職', /選挙|収賄/, 'Elections and bribery'], ['嫌がらせ、妨害', /妨害|脅迫/, 'Harassment'], ['お金、情報、その他', /./, 'Money, data and other']].map(([t, re, e]) => [L(t, e), re]);
 const groupOf = c => (GROUPS.find(([, re]) => re.test(c.group)) || [L('分類していない事件', 'Not classified')])[0];
 const years = c => c.answer.months || 0;
-const SORT = { read: [L('最近読んだ順', 'Recently read'), (a, b) => (rec(b.id).t1 || 0) - (rec(a.id).t1 || 0)], long: [L('刑期が長い順', 'Longest first'), (a, b) => years(b) - years(a)], short: [L('無罪から短い順', 'Shortest first'), (a, b) => years(a) - years(b)], date: [L('日付が新しい順', 'Newest ruling'), (a, b) => { const d = c => ((c.record || c.late) && (c.record || c.late).date) || (c.year ? String(c.year) : ''); return d(b) < d(a) ? -1 : d(b) > d(a) ? 1 : 0; }] };
+const SORT = { read: [L('最近読んだ順', 'Recently read'), (a, b) => (rec(b.id).t1 || 0) - (rec(a.id).t1 || 0)], long: [L('刑期が長い順', 'Longest first'), (a, b) => years(b) - years(a)], short: [L('無罪から短い順', 'Shortest first'), (a, b) => years(a) - years(b)], date: [L('日付が新しい順', 'Newest ruling'), (a, b) => { const d = c => (c.record && c.record.date) || ''; return d(b) < d(a) ? -1 : d(b) > d(a) ? 1 : 0; }] };
 let view = { g: '', s: 'read' };
 const records = () => {
   const cs = cases.filter(c => done(c.id)), gs = [...GROUPS.map(g => g[0]), L('分類していない事件', 'Not classified')].filter(g => cs.some(c => groupOf(c) === g));
   if (!gs.includes(view.g)) view.g = '';
-  const list = () => cs.filter(c => !view.g || groupOf(c) === view.g).sort(SORT[view.s][1]).map(c => `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${esc(c.title)}</b><span class="sub">${c.charge ? L('起訴された罪：', 'Charge: ') + esc(c.charge) : esc(c.category)}</span><span class="sub">${L('裁判所が認めた罪：', 'Found by the court: ')}${esc(c.found)}</span><span class="sub">${esc(c.record ? c.record.court : c.stage)}${c.year ? L(`、${c.year}年`, `, ${c.year}`) : ''}</span><span class="tri"><span>${L('あなたの判決', 'Your verdict')}<b>${esc(label(rec(c.id).a[3]))}</b></span><span class="real">${L('実際の判決', 'Court ruling')}<b>${esc(c.brief)}</b></span><span>${L('求刑', 'Request')}<b>${esc(req(c))}</b></span></span></span>${A.next}</a></li>`).join('');
+  const list = () => cs.filter(c => !view.g || groupOf(c) === view.g).sort(SORT[view.s][1]).map(c => `<li><a class="row" href="#case-${c.id}"><span class="body"><b>${esc(c.title)}</b><span class="sub">${c.charge ? L('起訴された罪：', 'Charge: ') + esc(c.charge) : esc(c.category)}</span><span class="sub">${L('裁判所が認めた罪：', 'Found by the court: ')}${esc(c.found)}</span><span class="sub">${esc(c.record ? c.record.court : c.stage)}${c.year ? L(`、${c.year}年`, `, ${c.year}`) : ''}</span><span class="tri"><span>${L('あなたの判決', 'Your verdict')}<b>${esc(label(rec(c.id).a[3]))}</b></span><span class="real">${esc(tag(c))}<b>${esc(c.brief)}</b></span><span>${L('求刑', 'Request')}<b>${esc(req(c))}</b></span></span></span>${A.next}</a></li>`).join('');
   show(`${top()}<div class="grow"><h1>${L('わたしの記録', 'My record')}</h1>${saveNote()}
     ${cs.length ? `<p class="gap8">${L(`${cases.length}件のうち、${cs.length}件を読みました。`, `You have read ${cs.length} of ${cases.length} cases.`)}</p>${cs.length > 2 ? `<div class="two gap16"><label class="sel">${L('起訴された罪', 'Type of charge')}<select id="g"><option value="">${L('すべて', 'All')}</option>${gs.map(g => `<option${g === view.g ? ' selected' : ''}>${g}</option>`).join('')}</select></label><label class="sel">${L('並べ方', 'Sort by')}<select id="s">${Object.entries(SORT).map(([k, [t]]) => `<option value="${k}"${k === view.s ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>` : ''}<ul class="rows gap16" id="recs">${list()}</ul>` : `<p class="gap16">${L('事件を1件読むと、ここに並びます。', 'Cases you have read will appear here.')}</p><a class="btn main gap24" href="#home">${L('事件を選ぶ', 'Choose a case')}</a>`}
     <section id="erase"></section></div>`, L('わたしの記録', 'My record'));
@@ -390,7 +392,9 @@ const reading = () => at && (at.p === 'library' || at.p === 'read');
 const wait = () => {
   show(`<p class="load">${L('読み込んでいます。', 'Loading.')}</p>`, L('判決を検索して読む', 'Browse court rulings'));
   loading = loading || Promise.all(['library-data.js', L('library-ja.js', 'library-en.js'), 'library.js'].map(load)).then(() => {
-    LIB = window.LIBRARY({ EN, L, A, helps, notes, after, BASIS, orig, NAME, esc, txt, day, inst, show, langLink, cases, byId, carry, spot }); carry = null; });
+    /* 通読だけの事件を足して、一覧の並びの順にする。ゲームの cases は変えない */
+    const d = window.LIBRARY_DATA, ids = Object.keys(d).map(k => k.slice(1)), shelf = ids.map(id => byId.get(id) || (d['_' + id].c && ready(d['_' + id].c, EN ? d['_' + id].e : null))).filter(Boolean);
+    LIB = window.LIBRARY({ EN, L, A, helps, notes, after, BASIS, orig, NAME, esc, txt, day, inst, show, langLink, cases: shelf, carry, spot }); carry = null; });
   loading.then(() => { if (reading()) draw(at); }, () => { loading = null; if (!reading()) return;
     show(`${top()}<div class="grow"><h1 class="gap16">${L('検索の画面を読み込めませんでした', 'The search page could not be loaded')}</h1><p class="gap16">${L('電波のある所で、もう一度開いてください。ゲームは、このまま遊べます。', 'Please check your connection and try again. You can still play the game.')}</p></div><div class="bar"><button type="button" class="main" id="again">${L('もう一度開く', 'Try again')}</button></div>`);
     document.getElementById('again').addEventListener('click', wait); });
@@ -405,7 +409,7 @@ const where = () => {
   if (S.ok !== NOTICE) return { p: 'gate', d: 0 };
   if (h === 'records') return { p: 'records', d: 1 };
   if (h === 'library') return { p: 'library', d: 1 };
-  if (rd && byId.has(rd[1])) return { p: 'read', d: 2, id: rd[1] };
+  if (rd) return { p: 'read', d: 2, id: rd[1] };
   if (/^read-/.test(h)) return { p: 'none', d: 1, lib: true };
   if (!m && /^case-/.test(h)) return { p: 'none', d: 1 };
   if (!m) return { p: 'home', d: 0 };
@@ -416,7 +420,7 @@ const where = () => {
 };
 const draw = w => {
   if (w.p === 'case') return w.n < 4 ? play(w.c, w.n) : result(w.c);
-  if (w.p === 'library' || w.p === 'read') return LIB ? (w.p === 'read' ? LIB.read(w.id) : LIB.list(w.back)) : wait();
+  if (w.p === 'library' || w.p === 'read') { if (!LIB) return wait(); if (w.p === 'library') return LIB.list(w.back); if (LIB.has(w.id)) return LIB.read(w.id); w = { p: 'none', lib: true }; }
   ({ about, records, home, gate: () => gate(route), none: () => show(`${top()}<div class="grow"><h1 class="gap16">${L('この事件は、いま公開していません', 'This case is not available right now')}</h1></div><div class="bar"><a class="btn main" href="${w.lib ? '#library' : '#home'}">${w.lib ? L('検索へ戻る', 'Back to search') : L('一覧へ戻る', 'Back to all cases')}</a></div>`) })[w.p]();
 };
 /* 同じ文や題字は、前の場所から次の場所へ動かす。名前が重なると動かないので、使い終わったら外す */
