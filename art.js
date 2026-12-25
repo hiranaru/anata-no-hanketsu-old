@@ -40,11 +40,9 @@ window.ART = {
     '70': S('<path class="t" d="M8 12H56V44H8Z"/><path d="M8 12H56V44H8ZM24 54H40M32 44V54"/><path d="M20 24H36L31 19M44 33H28L33 38"/>'),
     '71': S('<path class="t" d="M8 12H56V44H8Z"/><path d="M8 12H56V44H8ZM24 54H40M32 44V54"/><path d="M20 24H36L31 19M44 33H28L33 38"/>'),
     '72': two,
-    '73': two,
     '74': S('<path class="t" d="M4 16H38V44H4ZM38 26H50L58 36V44H38Z"/><path d="M4 16H38V44H4ZM38 26H50L58 36V44H38ZM44 31V36H56"/><circle class="b" cx="15" cy="46" r="5"/><circle class="b" cx="48" cy="46" r="5"/><path d="M4 54H60"/>'),
     '75': S('<path class="t" d="M8 34L14 32L20 20H42L50 32L56 34V46H8Z"/><path d="M8 34L14 32L20 20H42L50 32L56 34V46H8Z"/><path d="M14 32H50M31 20V32"/><circle class="b" cx="19" cy="46" r="5"/><circle class="b" cx="45" cy="46" r="5"/><path d="M4 54H60"/>'),
     '76': S('<path class="t" d="M8 34L14 32L20 20H42L50 32L56 34V46H8Z"/><path d="M8 34L14 32L20 20H42L50 32L56 34V46H8Z"/><path d="M14 32H50M31 20V32"/><circle class="b" cx="19" cy="46" r="5"/><circle class="b" cx="45" cy="46" r="5"/><path d="M4 54H60"/>'),
-    '77': two,
     '78': S('<circle class="t" cx="32" cy="34" r="18"/><circle cx="18" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="32" cy="34" r="18"/><ellipse class="b" cx="32" cy="41" rx="7" ry="5"/><path d="M25 31H25.1M39 31H39.1M32 39V42"/>'),
     '79': two,
     '80': S('<path class="t" d="M6 36Q14 28 22 36T38 36T54 36L58 34V54H6Z"/><path d="M6 36Q14 28 22 36T38 36T54 36M6 46Q14 38 22 46T38 46T54 46"/><circle cx="44" cy="16" r="6"/>'),
@@ -70,8 +68,6 @@ window.ART = {
     '53': S('<circle class="t" cx="32" cy="34" r="18"/><circle cx="18" cy="18" r="6"/><circle cx="46" cy="18" r="6"/><circle cx="32" cy="34" r="18"/><ellipse class="b" cx="32" cy="41" rx="7" ry="5"/><path d="M25 31H25.1M39 31H39.1M32 39V42"/>'),
     '54': S('<path class="t" d="M18 12H42L39 52H21Z"/><path d="M18 12H42L39 52H21ZM42 20H50V36H40.5M19 24H41"/>'),
     '56': S('<path class="t" d="M18 12H42L39 52H21Z"/><path d="M18 12H42L39 52H21ZM42 20H50V36H40.5M19 24H41"/>'),
-    '58': two,
-    '59': S('<path class="t" d="M8 22H56V48H8Z"/><path d="M8 22H56V48H8ZM22 22L26 14H38L42 22"/><circle class="b" cx="32" cy="35" r="9"/><circle cx="32" cy="35" r="4"/><path d="M47 28H50"/>')
   },
   next: '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg>'
 };

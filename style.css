@@ -254,3 +254,20 @@ textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;b
   }
 }
 @media (hover:hover){.row:hover .chev{transform:translateX(4px)}button:not([aria-disabled=true]):hover,.btn:hover{border-color:var(--ink)}}
+
+/* 検索と通読への入口。始める前の注意と、表紙の2か所 */
+.toread{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
+/* 検索と通読 */
+.library .find input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:400 1rem/1.4 var(--gothic);color:var(--ink);background:var(--face);border:1px solid var(--line);border-radius:4px}
+.library .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14em,100%),1fr));gap:8px 16px}
+.library .none{padding:24px 0}
+.library .row .sub{margin-top:4px}
+:lang(ja) .library h1,:lang(ja) .library .ruling{word-break:auto-phrase}
+.library p,.library .ask-list li{text-wrap:pretty}.library p{line-height:1.8}.library p.sub{line-height:1.6}.library p.read{line-height:1.75}
+.library section{margin-top:40px}.library section.gap24{margin-top:24px}
+.library .ruling{color:var(--seal);font:900 1.1875rem/1.65 var(--mincho);letter-spacing:.03em}.library .ruling span:not(.nb){display:block;text-wrap:pretty}
+:lang(en) .library .ruling{letter-spacing:0}
+.library .ask-list{margin-top:8px;padding-left:1.25em;line-height:1.8}.library .ask-list li+li{margin-top:12px}
+.library .src ul{list-style:none}.library .src li+li{margin-top:8px}.library .src h3{font-size:1rem}.library .src .nm{color:var(--sub);margin-right:8px}
+.library .src .doc{padding:0 8px;justify-content:center;min-width:44px}
+:lang(ja) .library .picks{grid-template-columns:repeat(auto-fit,minmax(min(9em,100%),1fr))}

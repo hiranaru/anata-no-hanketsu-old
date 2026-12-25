@@ -1,4694 +1,4008 @@
-/* 「あなたの判決」出題データ
-   headline: 最初に見せる唯一の文。同情や非難につながる事情をここに書かない
-   facts: 1つずつ見せる事情。direction は遊んでいる間、画面に出さない
-     heavier=裁判所が刑を重くした / lighter=軽くした、または無罪の理由にした / notCounted=刑に反映しなかった（理由は courtNote）
-     unknown=どちらに数えたか、出典の抜粋では分からない
-   why: 判決画面に出す「この刑になった理由」。reasonHeavier と reasonLighter は照合用の控えで、画面には出さない
-   ground: 無罪の理由の種類（正当防衛／心神喪失／証拠が足りない／罪に当たらない）
-   requestSource: 求刑が判決文になく、ほかの資料で確かめた時の出典。実名が載っている記事が多いため、画面にリンクを出さない
-   order: cases の並び順が、画面に出る順番になる
-   final: 確定した時期と経過 / source.wiki: Wikipediaの記事名 / source.show: 見出しの上に呼び名を出す / care: 読む前の注意 / help: 相談先の種類
-   title: 記録などで使う短い呼び名
-   ruler: その罪名で選べる刑の範囲。prisonMin・prisonMaxは月数
-   checks.facts: "ai"=AIが出典の要約か抜粋と照合済み / "none"=未照合。human と finality は、人が確認したら日付を入れる
-   source.hideLink: true=実名が載っているため、画面にリンクを出さない */
+/* ゲームの文。build.py が作る。手で直さない */
 window.CASE_DATA = {
- "version": "2026-12-24-02",
+ "version": "22",
  "cases": [
   {
    "id": "81",
-   "title": "銀行の貸金庫",
-   "headline": "銀行の支店長代理が、客の貸金庫から、約3億9000万円分の金塊や現金を盗んだ。",
+   "title": "貸金庫と鍵の管理",
+   "headline": "銀行の管理職が貸金庫から現金や金塊などを盗んだ。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "銀行が保管する予備の鍵などを使った。"
+    },
+    {
+     "text": "判決は一連の行為を9回に整理し、被害額は3億9000万円を超えたとした。"
+    },
+    {
+     "text": "銀行が補償を進め、一部の金塊も回収された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 108,
+    "probationYears": null
+   },
+   "real": "懲役9年",
+   "first": "",
+   "why": "裁判所は、貸金庫の安全を信じた顧客に落ち度はなく、管理する立場を悪用した責任が重いとした。被害回復への協力も考慮した。",
    "charge": "窃盗",
    "chargeNote": "人の物を盗む罪",
    "lawRange": "窃盗は10年以下の懲役か、50万円以下の罰金。複数の罪をまとめて裁くと、懲役の上限は15年になる",
-   "facts": [
-    {
-     "text": "支店長代理は、銀行が保管する予備の鍵を使い、約1年7か月の間、盗みを繰り返した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "お金は、FXや競馬の損を埋めるために使った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "銀行は、被害を受けた客に順番に補償した。支店長代理は、罪に問われていない盗みも説明した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 108,
-    "probationYears": null,
-    "display": "懲役9年"
-   },
-   "prosecutorRequest": "懲役12年",
-   "court": "東京地方裁判所",
+   "request": "懲役12年",
    "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94903.pdf",
-    "known": "三菱UFJ銀行の貸金庫窃盗事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "東京地方裁判所",
     "date": "2025-10-06",
-    "number": "令和7年（刑わ）第192号"
+    "number": "令和7年刑（わ）第192号など"
    },
-   "why": "銀行に信頼された立場と予備の鍵を悪用した、まれに見るほど悪い事件だとしました。見つからないように別の客の物を移して、被害を広げたことも重く見ました。一方で、ほかの盗みも説明して被害の回復につながったことなどを考えに入れ、求刑より軽い刑にしました。",
-   "final": "二審も認め、2026年4月に確定"
-  },
-  {
-   "id": "06",
-   "title": "老人ホームの殺人",
-   "headline": "老人ホームに入所する77歳の被告人が、同じ施設の入所者を刃物で刺して殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上20年以下の懲役",
-   "facts": [
-    {
-     "text": "前から計画した犯行ではなかった。前科もなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "被告人は深く反省し、被害者に謝罪の気持ちを述べた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "被告人は前から相手を憎んでいた。その日のささいなやりとりをきっかけに刺した。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "甲府地裁",
-   "year": 2005,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6423.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "甲府地方裁判所",
-    "date": "2005-09-22",
-    "number": "平成17年（わ）第197号"
-   },
-   "why": "動機は短絡的で身勝手で、施設の人たちに与えた衝撃も大きいとしました。一方で、前から計画した犯行ではないこと、反省して謝罪していること、77歳で前科がないことも考えに入れ、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "130",
-   "title": "小学1年生の誘拐",
-   "headline": "コンビニの経営者が、学校帰りの7歳の男の子を誘拐し、家族に500万円を要求した。",
-   "charge": "身の代金拐取、拐取者身の代金要求",
-   "chargeNote": "お金を要求する目的で人を連れ去る罪",
-   "lawRange": "無期懲役、または3年以上の懲役",
-   "facts": [
-    {
-     "text": "経営者は、店の赤字と借金に困っていた。フランチャイズの契約に反して使ったお金を、穴埋めする必要があった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "経営者は数日間、小学校の周りで子どもを探していた。目隠しやガムテープも用意していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男の子は、約21時間、家族から引き離された。電話では「警察に言えば命はない」と脅していた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年"
-   },
-   "prosecutorRequest": "不明",
-   "court": "神戸地方裁判所",
-   "year": 2002,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7180.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "神戸地方裁判所",
-    "date": "2002-06-24",
-    "number": "平成13年（わ）第1420号"
-   },
-   "why": "自分の店のお金のために、幼い子どもと家族を苦しめた身勝手な動機だとしました。電話をかける場所を次々に変え、外国人のグループのふりをするなど、ずるいやり方だったとしました。子どもの安全を祈りながらお金を用意した家族の苦しみも、重く見ました。求刑は判決文に書かれていません。"
-  },
-  {
-   "id": "88",
-   "title": "25歳の長男の殺害",
-   "headline": "父が、寝ていた25歳の長男の首をロープで絞めて殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "長男には重い障害があった。父は、うつ病に苦しみながら、長い間世話を続けていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "長男が人に手を出すことに、父は悩んでいた。役所などの助けは、十分に受けられなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "父は、長男の頭を踏みつけながら、ロープで3回絞め続けた。長男に落ち度はなかった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 42,
-    "probationYears": null,
-    "display": "懲役3年6か月"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "名古屋地方裁判所",
-   "year": 2019,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89174.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2019-09-13",
-    "number": "平成30年（わ）第142号"
-   },
-   "why": "守ってくれるはずの父に、寝ているところを殺害されたとして、重い結果だとしました。強い殺意があり、執行猶予を付けられるほど軽い事件ではないとしました。一方で、うつ病に苦しみながら長年世話を続け、十分な助けもなく追い詰められたことには、同情できる点が少なくないとしました。自首したことや、遺族が許していることも考えに入れました。"
-  },
-  {
-   "id": "65",
-   "title": "高速道路で車を止めた事故",
-   "headline": "男が、高速道路で別の車の前に割り込み、車を止まらせた。止まった車にトラックが追突し、夫婦2人が死亡し、娘2人がけがをした。",
-   "charge": "危険運転致死傷など",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役。複数の罪をまとめて裁くと、上限は30年になる",
-   "facts": [
-    {
-     "text": "きっかけは、駐車のしかたを注意されたことだった。男は、割り込んで速度を落とすことを4回繰り返した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "夫婦の車にぶつかったのは、男の車ではなく、トラックだった。",
-     "direction": "notCounted",
-     "courtNote": "それでも、男の運転と事故にはつながりがあるとした"
-    },
-    {
-     "text": "男は、事故につながるような運転はしていないと主張した。",
-     "direction": "notCounted",
-     "courtNote": "妨害する運転だったと認めた"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 216,
-    "probationYears": null,
-    "display": "懲役18年（一度、裁判がやり直しになった。やり直しの前も、あとも懲役18年）"
-   },
-   "prosecutorRequest": "懲役18年",
-   "court": "東京高等裁判所",
-   "year": 2024,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92838.pdf",
-    "known": "東名高速夫婦死亡事故",
-    "wiki": "東名高速夫婦死亡事故",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京高等裁判所",
-    "date": "2024-02-26",
-    "number": "令和4年（う）第1046号"
-   },
-   "why": "男の車がぶつかったわけではなくても、妨害する運転を4回繰り返して車を止まらせたことが、事故につながったとしました。追突したトラックの不注意も、特別におかしなことではないとしました。そのため、危険運転の罪を認めました。",
-   "final": "2026年1月に、最高裁が認めて確定"
-  },
-  {
-   "id": "83",
-   "title": "168億円の不正送金",
-   "headline": "会社員が、勤め先の子会社のお金約168億円を、自分が管理する口座に送金させ、だまし取った。",
-   "charge": "詐欺、組織的犯罪処罰法違反",
-   "chargeNote": "人をだましてお金を受け取る罪と、犯罪で得たお金を隠す罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "会社員は、お金をビットコインに換えて投資した。利益が出たら全額を会社に返すつもりだった、と話した。",
-     "direction": "notCounted",
-     "courtNote": "返すつもりがあったとしても、大きくは考えられないとした"
-    },
-    {
-     "text": "会社員は、半年以上前から準備していた。ビットコインは、ネットから切り離した機器に入れて隠した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "発覚したあと、会社員は別人のふりをして会社にメールを送った。刑事告訴しなければお金を返す、と持ちかけた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 108,
-    "probationYears": null,
-    "display": "懲役9年"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "東京地方裁判所",
-   "year": 2022,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91975.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所",
-    "date": "2022-11-18",
-    "number": "令和3年（刑わ）第3188号"
-   },
-   "why": "約168億円という巨額の被害で、計画的だったことを重く見ました。会社員は返すつもりだったと話しましたが、別人のふりをして、刑事事件にしないことを条件にお金を返すと持ちかけていました。罪を問われないことを優先していたとして、返すつもりがあったことは、大きくは考えに入れませんでした。"
-  },
-  {
-   "id": "64",
-   "title": "58歳の母の殺害",
-   "headline": "31歳の娘が、58歳の母を殺害し、遺体を切断して捨てた。",
-   "charge": "殺人、死体損壊、死体遺棄",
-   "chargeNote": "殺意をもって人を死亡させる罪と、遺体を傷つけて捨てる罪",
-   "lawRange": "殺人は、死刑、無期懲役、5年以上の懲役。遺体を傷つけて捨てた罪と合わせて、年数の上限は23年",
-   "facts": [
-    {
-     "text": "娘は一審で、母を殺害していないと主張した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は長年、娘の進路や生活に強く口を出し、束縛していた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "娘は二審で、殺害を認めた。父は、社会に戻る娘を支えると約束した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年（一審は懲役15年）"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "大阪高等裁判所",
-   "year": 2021,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90018.pdf",
-    "known": "滋賀医科大学生母親殺害事件",
-    "wiki": "滋賀医科大学生母親殺害事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大阪高等裁判所",
-    "date": "2021-01-26",
-    "number": "令和2年（う）第447号"
-   },
-   "why": "一審は、遺体を切断して捨てたことの残忍さから、事件全体を重く見ました。二審は、殺害そのものは特に残忍とはいえず、長年の束縛で追い詰められた経緯には同情できる点があるとしました。殺害を認めて反省を深めたことと、父が支えると話したことも考えに入れ、一審の刑は重すぎるとしました。",
-   "final": "上告がなく、確定",
-   "requestSource": "Wikipedia"
-  },
-  {
-   "id": "120",
-   "title": "首相の演説会場での爆発",
-   "headline": "24歳の男が、選挙の演説会場で、総理大臣の近くに手作りの爆発物を投げ、爆発させた。2人が軽いけがをした。",
-   "charge": "殺人未遂、爆発物取締罰則違反、公職選挙法違反など",
-   "chargeNote": "殺意をもって人を死亡させようとした罪、爆発物を使う罪、選挙を妨害する罪など",
-   "lawRange": "爆発物を使う罪は、死刑、無期懲役、7年以上の懲役",
-   "facts": [
-    {
-     "text": "男は、選挙に立候補できる年齢などの決まりが不当だとして、国を訴えていた。SNSで発信したが、反響がなかった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "爆発物は火をつけると約1分で爆発し、破片が飛び散るものだった。男は、人が集まっている所をねらって投げた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は「注目を集めたかっただけで、殺すつもりはなかった」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "死ぬ人が出るかもしれないと分かっていたとした"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "和歌山地方裁判所",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93858.pdf",
-    "known": "2023年の首相襲撃事件",
-    "wiki": "岸田文雄襲撃事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "和歌山地方裁判所",
-    "date": "2025-02-19",
-    "number": "令和5年（わ）第285号"
-   },
-   "why": "世の中の注目を集めるために総理大臣をねらったことは短絡的で、まねをする人を防ぐためにも厳しい刑が必要だとしました。民主主義の土台である選挙の場で行ったことも重く見ました。一方で、けがが軽かったことや、人を傷つけることを積極的にねらったのではないことも考えに入れました。",
-   "final": "最高裁も認め、2026年3月に決定"
-  },
-  {
-   "id": "23",
-   "title": "寺の放火",
-   "headline": "寺の修行僧が、寺に火をつけ、寺の建物を燃やした。",
-   "charge": "現住建造物等放火",
-   "chargeNote": "人が住んでいる建物や、人がいる建物に火をつける罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "被告人は、重い役目と忙しさに悩んでいた。ほかの修行僧とうまくいかず、住職との間で板挟みになっていた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "事件のあと、被告人は警察などに「自分は関係ない」とうそを話した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "被告人の家族や知り合いの寺が、賠償金の一部として1607万円を払った。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 66,
-    "probationYears": null,
-    "display": "懲役5年6か月"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "福岡地裁",
-   "year": 2005,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8109.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2005-11-02",
-    "number": "平成17年（わ）第822号"
-   },
-   "why": "計画的で、直前にも3回火をつけ、事件への関わりを隠すうそを話したとしました。寺の建物は全焼し、文化的な価値も失われました。一方で、1607万円が支払われ、前科がなく、おおむね罪を認めて反省していることから、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "16",
-   "title": "内縁の夫の殺害",
-   "headline": "被告人が、同居していた59歳の内縁の夫を、包丁で刺して殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "夫は働かずに、被告人の収入で遊んでいた。約2年間、毎日のように暴言や暴力があった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "被告人は、抵抗していない夫の胸を続けて4回刺した。傷は心臓に達していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "被告人は「夫は殺されることを承知していた」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "夫が承知していたとは認めなかった"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 66,
-    "probationYears": null,
-    "display": "懲役5年6か月"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "岐阜地裁",
-   "year": 2014,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85505.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "岐阜地方裁判所",
-    "date": "2014-12-17",
-    "number": "平成25年（わ）第297号"
-   },
-   "why": "抵抗していない夫を突然刺し、同じ所を続けて4回刺した殺意の強さを重く見ました。一方で、約2年間、暴言や暴力を受けていて、動機に同情できる点があり、認知症の影響で行動を抑える力が弱まっていた可能性もあるとしました。この事情を考えに入れて、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "131",
-   "title": "姉妹を人質にした立てこもり",
-   "headline": "男が、元の職場の人の家に入り、6歳と3歳の姉妹に包丁を突きつけて、約6時間立てこもった。",
-   "charge": "人質による強要、逮捕監禁致傷など",
-   "chargeNote": "人質を取って要求を通そうとする罪と、人を閉じ込めてけがをさせる罪",
-   "lawRange": "逮捕監禁致傷は、3か月以上15年以下の懲役。人質による強要は、6か月以上10年以下の懲役",
-   "facts": [
-    {
-     "text": "男は、姉妹の父に不満を持っていた。この日、父の顔を殴ってから、家に入った。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は「殺す」と言って、父を連れて来るよう警察に要求した。6歳の女の子は、手と首にけがをした。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は前にも、暴力の罪で何度も刑務所に入っていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 84,
-    "probationYears": null,
-    "display": "懲役7年"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "福岡地方裁判所",
-   "year": 2020,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89935.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2020-11-20",
-    "number": "令和2年（わ）第477号"
-   },
-   "why": "幼い姉妹を人質にして要求を通そうとした、ずるい行為だとしました。一番安心できるはずの家で、両親から引き離されて長い間包丁を向けられた怖さは、とても大きいとしました。「けがをさせるつもりはなかった」という主張は、刑を軽くする理由にはならないとしました。"
-  },
-  {
-   "id": "60",
-   "title": "橋の上の追突事故",
-   "headline": "22歳の男が運転する車が、橋の上で別の車に追突した。追突された車は海に落ち、乗っていた1歳、3歳、4歳の子ども3人が死亡した。",
-   "charge": "危険運転致死傷など",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "当時の危険運転致死は、1年以上20年以下の懲役。ひき逃げの罪と合わせて、上限は25年",
-   "facts": [
-    {
-     "text": "男は、酒を何杯も飲んだあとだった。制限速度50キロの橋を、時速約100キロで走っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "事故のあと、男は友人に身代わりを頼み、水を大量に飲んで、酒を飲んだことを隠そうとした。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は勤め先を懲戒免職になった。前科はなく、謝罪の気持ちを述べた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 240,
-    "probationYears": null,
-    "display": "懲役20年（一審は懲役7年6か月。最高裁でも、裁判官の1人は危険運転ではないと反対した）"
-   },
-   "prosecutorRequest": "懲役25年",
-   "court": "最高裁判所",
-   "year": 2011,
-   "instance": "最高裁",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-81743.pdf",
-    "known": "福岡海の中道大橋飲酒運転事故",
-    "wiki": "福岡海の中道大橋飲酒運転事故"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "最高裁判所",
-    "date": "2011-10-31",
-    "number": "平成21年（あ）第1060号"
-   },
-   "why": "一審は、危険運転の罪を認めず、より軽い罪にしました。二審と最高裁は、前の車に約8秒間気づかなかったのは酒の影響だとして、危険運転の罪を認めました。二審は、幼い子ども3人が亡くなったことと、酒を隠そうとしたことを重く見て、懲役20年にしました。",
-   "final": "最高裁の判断で確定",
-   "requestSource": "Wikipedia"
-  },
-  {
-   "id": "102",
-   "title": "弁護士の使い込み",
-   "headline": "弁護士が、3人の依頼者から預かったお金、合わせて約1195万円を使い込んだ。",
-   "charge": "業務上横領",
-   "chargeNote": "仕事で預かっている物を自分の物にする罪",
-   "lawRange": "業務上横領は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "弁護士は、ボートレースなどのギャンブルに使っていた。その治療を受けている。",
-     "direction": "heavier"
-    },
-    {
-     "text": "依頼者の1人は、逮捕されて勾留されていた。弁護士は保釈のためのお金を使い込み、発覚しないように手続きをしなかった。依頼者は約3か月、外に出られなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "弁護士は、お金をほぼ返すか、受け取ってもらえるように用意した。弁護士会からは、除名された。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月"
-   },
-   "prosecutorRequest": "懲役4年",
-   "court": "福岡地方裁判所",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94134.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2025-04-21",
-    "number": "令和6年（わ）第108号"
-   },
-   "why": "弁護士への信用を悪用したずるい犯行だとしました。特に、保釈のお金を使い込んで、依頼者が約3か月も不当に閉じ込められたことは、お金では取り返せない重大な被害だとしました。お金の被害がほぼ回復していることは重視しましたが、執行猶予を付けられる事件ではないとしました。"
-  },
-  {
-   "id": "63",
-   "title": "44歳の長男の殺害",
-   "headline": "76歳の父が、44歳の長男を包丁で刺して殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "父は長年、長男の部屋を片付け、薬を届けるなどして、支えてきた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "同居を始めた次の日、父は長男から暴力を受けて、恐怖を感じていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "傷は30か所以上あった。長男が抵抗する前に、父がほぼ一方的に刺していた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 72,
-    "probationYears": null,
-    "display": "懲役6年（一審も懲役6年）"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "東京高等裁判所",
-   "year": 2021,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90036.pdf",
-    "known": "元農水事務次官長男殺害事件",
-    "wiki": "元農水事務次官長男殺害事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京高等裁判所",
-    "date": "2021-02-02",
-    "number": "令和2年（う）第201号"
-   },
-   "why": "傷が30か所以上ある強い殺意と、医師や警察に相談できたのにしなかったことを重く見ました。一方で、長年支えてきたこと、暴力を受けて恐怖を感じていたこと、自首したことも考えに入れました。正当防衛だったという主張は、差し迫った危険がなかったとして認めませんでした。",
-   "final": "上告がなく、2021年2月に確定",
-   "requestSource": "Wikipedia"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94903.pdf"
   },
   {
    "id": "70",
    "title": "顧客情報の持ち出し",
-   "headline": "システムエンジニアが、会社の顧客の情報を約2989万件持ち出し、一部を名簿業者に渡した。",
-   "charge": "不正競争防止法違反",
-   "chargeNote": "会社の秘密の情報を、不正に持ち出したり、渡したりする罪",
-   "lawRange": "10年以下の懲役か、1000万円以下の罰金。両方の場合もある",
+   "headline": "業務で顧客情報を扱う人が約2989万件の情報を不正に複製し、一部を業者に渡した。",
+   "category": "情報・技術",
+   "ck": 8,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "会社は、対策のために約200億円の費用を計上した。",
-     "direction": "heavier"
+     "text": "仕事上、顧客情報を見る権限は与えられていた。"
     },
     {
-     "text": "エンジニアは、妻の出産で高い医療費がかかり、お金に困っていた。",
-     "direction": "notCounted",
-     "courtNote": "身勝手で短絡的な動機だとした"
+     "text": "私物の端末に情報を移せる状態で、本人は実際に複製した。"
     },
     {
-     "text": "仕事部屋には、私物のスマートフォンを持ち込めた。大量の持ち出しを知らせる仕組みも、動いていなかった。",
-     "direction": "lighter"
+     "text": "大量のデータ取得を管理者に知らせる仕組みが実際には動いていなかった。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月（ほかに、罰金300万円。一審は懲役3年6か月と、罰金300万円）"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役5年と、罰金300万円",
-   "court": "東京高等裁判所",
+   "real": "懲役2年6か月",
+   "first": "ほかに、罰金300万円。",
+   "why": "二審は会社側の管理の不備も被害が広がった一因とした。一審がその点を考慮しなかったとして、罰金を維持し、懲役を3年6か月から2年6か月に短縮した。",
+   "charge": "不正競争防止法違反",
+   "chargeNote": "会社の秘密の情報を、不正に持ち出したり、渡したりする罪",
+   "lawRange": "10年以下の懲役か、1000万円以下の罰金。両方の場合もある",
+   "request": "懲役5年と、罰金300万円",
+   "news": 1,
    "year": 2017,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87028.pdf",
-    "known": "ベネッセ個人情報流出事件",
-    "wiki": "ベネッセ個人情報流出事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "東京高等裁判所",
     "date": "2017-03-21",
     "number": "平成28年（う）第974号"
    },
-   "why": "大量の情報を持ち出し、約1年の間に十数回繰り返したことを重く見ました。一方で二審は、会社の情報の管理にも不備があり、それが被害を広げた一因だとしました。一審はこの点を考えに入れていなかったとして、懲役を1年短くしました。",
-   "final": "上告を取り下げ、2017年6月に確定",
-   "requestSource": "https://www.nikkei.com/article/DGKKASDG29HEU_Z20C16A3CC1000/"
-  },
-  {
-   "id": "129",
-   "title": "市役所の相談室",
-   "headline": "生活保護の申請に来た人が、市役所の相談室で、担当の56歳の職員をナイフで刺して殺害した。",
-   "charge": "殺人、公務執行妨害など",
-   "chargeNote": "殺意をもって人を死亡させる罪と、公務員の仕事を妨害する罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "申請した人は、生活保護を受けるのは難しいと言われ、職員たちに笑われたと思い込んだ。",
-     "direction": "notCounted",
-     "courtNote": "笑われた事実は考えられないとした"
-    },
-    {
-     "text": "ナイフは、謝らせるために見せたものだった。手を払われ、顔をたたかれて、かっとなって刺した。",
-     "direction": "unknown"
-    },
-    {
-     "text": "申請した人は、年金を担保に借りたお金の大半を、競艇に使っていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 180,
-    "probationYears": null,
-    "display": "懲役15年"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "長崎地方裁判所",
-   "year": 2005,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8241.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "長崎地方裁判所",
-    "date": "2005-11-11",
-    "number": "平成17年（わ）第192号"
-   },
-   "why": "職員は、申請を受け付けるために書類を用意するなど、誠実に対応していて、責められる点は何もないとしました。素手の人を何度も深く刺したことも重く見ました。この事件で、各地の役所が窓口の安全を見直すことになり、社会に与えた影響も大きいとしました。"
-  },
-  {
-   "id": "84",
-   "title": "記者の連続放火",
-   "headline": "記者が、深夜の住宅街で、8回続けて火をつけた。1軒が全焼し、2軒の一部が焼けた。",
-   "charge": "現住建造物等放火など",
-   "chargeNote": "人が住んでいる建物や、人がいる建物に火をつける罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "記者は、仕事のことで上司に厳しく叱られ続けて、落ち込んでいた。火を見て気がまぎれたことから、放火を繰り返した。",
-     "direction": "unknown"
-    },
-    {
-     "text": "約1か月半の間に、人が寝ている家や、建築中の家をねらった。死んだ人やけがをした人はいなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "記者には、気分が大きく変わる病気があった。事件の時は、行動を抑える力がかなり弱っていた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 84,
-    "probationYears": null,
-    "display": "懲役7年"
-   },
-   "prosecutorRequest": "懲役12年",
-   "court": "大津地方裁判所",
-   "year": 2007,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92096.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大津地方裁判所",
-    "date": "2007-01-23",
-    "number": "平成18年（わ）第171号"
-   },
-   "why": "自分の悩みを晴らすために他人の家に火をつけたことに、同情できる点はないとしました。深夜の住宅街で8回も続けた危険さも重く見ました。一方で、病気のために行動を抑える力がかなり弱っていたと認めました。両親が1250万円の弁償をしたことなども考えに入れました。"
-  },
-  {
-   "id": "66",
-   "title": "男性3人への詐欺",
-   "headline": "女が、男性3人から、合わせて約1億5000万円をだまし取った。",
-   "charge": "詐欺、詐欺の手助け、所得税法違反",
-   "chargeNote": "人をだましてお金を受け取る罪と、税金をごまかす罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "女は、マッチングアプリなどで知り合った男性に好意を持たせ、お金に困っているとうそをついた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "女は、だまし方を文書にまとめて、ネットで売っていた。買った人も、男性からお金をだまし取った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "お金は、ホストクラブなどで使っていた。ホストは、約1800万円を返すために話し合っている。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 102,
-    "probationYears": null,
-    "display": "懲役8年6か月（ほかに、罰金800万円。一審は懲役9年と、罰金800万円）"
-   },
-   "prosecutorRequest": "懲役13年と、罰金1200万円",
-   "court": "名古屋高等裁判所",
-   "year": 2024,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93394.pdf",
-    "known": "頂き女子りりちゃん事件",
-    "wiki": "頂き女子りりちゃん事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋高等裁判所",
-    "date": "2024-09-30",
-    "number": "令和6年（う）第170号"
-   },
-   "why": "男性の気持ちを利用したずるいやり方で、被害が弁償されていないことを重く見ました。だまし方を売って、同じ犯罪を広めたことも重いとしました。二審は、一審のあとに反省が深まり、弁償の見通しも出てきたとして、懲役を6か月短くしました。",
-   "final": "2025年1月に、最高裁が認めて確定",
-   "requestSource": "Wikipedia"
-  },
-  {
-   "id": "124",
-   "title": "バイクを追いかけた車",
-   "headline": "車を運転していた男が、バイクを追いかけて衝突し、乗っていた22歳の男性を死亡させた。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "男は、バイクが自分の車の前に入ったことに怒っていた。",
-     "direction": "notCounted",
-     "courtNote": "バイクの男性に落ち度はないとした"
-    },
-    {
-     "text": "男は時速約100キロまで加速し、約10メートルまで近づいてから、弱いブレーキをかけただけだった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "衝突したあと、男が軽い調子で「はい、終わり」と言う声が、車の記録に残っていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 192,
-    "probationYears": null,
-    "display": "懲役16年（一審も懲役16年。二審は一審の刑を認めた）"
-   },
-   "prosecutorRequest": "懲役18年",
-   "court": "大阪高等裁判所",
-   "year": 2019,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88929.pdf",
-    "known": "堺市のあおり運転殺人事件"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大阪高等裁判所",
-    "date": "2019-09-11",
-    "number": "平成31年（う）第239号"
-   },
-   "why": "男は「殺すつもりはなかった」と主張しましたが、ぶつかれば死ぬかもしれないと分かっていて衝突したとして、殺人の罪を認めました。速度を落とせば避けられたことや、「はい、終わり」という言葉などが理由です。一方で、殺意は一瞬のもので、強くはなかったことも考えに入れました。",
-   "final": "最高裁も認め、2020年7月に決定",
-   "requestSource": "報道"
-  },
-  {
-   "id": "86",
-   "title": "トイレで産まれた赤ちゃん",
-   "headline": "女が、自宅のトイレで赤ちゃんを産み、便器の中で水を流すなどして殺害しようとした。",
-   "charge": "殺人未遂",
-   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役の範囲から減らせる",
-   "facts": [
-    {
-     "text": "女には、軽い知的障害があった。出産は、予想していなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "女は途中で助けると決め、自分で119番に通報した。赤ちゃんは命を取り留めた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "赤ちゃんには、とても重い障害が残った。寝たきりになると見込まれている。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "水戸地方裁判所",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93982.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "水戸地方裁判所",
-    "date": "2025-03-11",
-    "number": "令和6年（わ）第57号"
-   },
-   "why": "産まれたばかりの子に対する危険な行為で、残った障害もとても重いとしました。知的障害の影響で出産を予想できなかったことは、軽くする方に考えました。自分で通報しましたが、助けを呼ぶまでに時間がかかったため、大きくは考えられないとしました。父親が立ち直りを支えると約束したことなども考えに入れました。",
-   "help": "child"
-  },
-  {
-   "id": "01",
-   "title": "郵便局員の着服",
-   "headline": "郵便局員が、客のお金など1億1300万円あまりを着服し、だまし取った。",
-   "charge": "業務上横領、詐欺",
-   "chargeNote": "業務上横領は、仕事で預かっている物を自分の物にする罪",
-   "lawRange": "業務上横領も詐欺も10年以下の懲役。複数の罪をまとめて裁くと上限は15年になる",
-   "facts": [
-    {
-     "text": "被告人は、家族のことでストレスを抱えていたと話した。",
-     "direction": "notCounted",
-     "courtNote": "同情できる動機とは認めなかった"
-    },
-    {
-     "text": "お金の大半はギャンブルに使われた。起訴された分だけで、9000万円以上が返されていない。",
-     "direction": "heavier"
-    },
-    {
-     "text": "自宅を売って一部を返し、被害者全員に謝罪文を送った。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 72,
-    "probationYears": null,
-    "display": "懲役6年"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "福岡地裁",
-   "year": 2020,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89807.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2020-10-14",
-    "number": "令和2年（わ）第327号"
-   },
-   "why": "家族のことでストレスがあったと話しましたが、同情できる動機とは認めませんでした。約2年間、巧妙な手口で繰り返し、9000万円以上が返されていないことを重く見ました。自宅を売って一部を返したことと、反省していることは、刑を軽くする方に考えました。"
-  },
-  {
-   "id": "19",
-   "title": "自衛官と部下",
-   "headline": "自衛官が、53歳の部下の顔を殴り、腹を膝で蹴って死なせた。",
-   "charge": "傷害致死",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "当時の傷害致死は、2年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "先に殴ったのは部下だった。酒の席で被告人の仕事の失敗を責め、顔を4、5回殴った。",
-     "direction": "lighter"
-    },
-    {
-     "text": "部下は一度倒れた。被告人は部下を引き起こして謝るように言い、また殴り合いになった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "被告人の膝蹴りで、部下の肝臓は破裂していた。遺族に払った弁償は11万円だけだった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月"
-   },
-   "prosecutorRequest": "不明",
-   "court": "広島高裁",
-   "year": 2003,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-3795.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "広島高等裁判所",
-    "date": "2003-10-09",
-    "number": "平成15年（う）第73号"
-   },
-   "why": "部下が先に殴り、その言動にもかなり問題があったとして、身を守るための行為が行き過ぎたものだと認めました。それでも、腹を膝で蹴るなど暴行が激しく、遺族への弁償も十分ではないとして、刑務所に入る刑にしました。"
-  },
-  {
-   "id": "89",
-   "title": "27歳の一人息子の殺害",
-   "headline": "父が、祖父と一緒に、27歳の一人息子の首をロープで絞めて殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "息子は酒を飲むと暴れ、家族に暴力を振るっていた。家族は、祈祷をする人にも相談していた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "その日も、息子は母に酒代を出せと言って暴れた。酒を飲んだまま、車で出かけようとした。",
-     "direction": "lighter"
-    },
-    {
-     "text": "父と祖父は、息子を押さえつけて、動けなくしていた。そのあとで、父は殺すことを決めた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 72,
-    "probationYears": null,
-    "display": "懲役6年"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "仙台地方裁判所",
-   "year": 2002,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8409.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "仙台地方裁判所",
-    "date": "2002-10-07",
-    "number": "平成14年（わ）第351号"
-   },
-   "why": "家族が暴力に困り果てていたことや、酒を飲んだ息子の運転を止めようとしたことには、同情できるとしました。息子の側にも、責められる点があるとしました。一方で、父は暴れないように機嫌を取るだけで、問題を解決しようとする姿勢が弱かったと指摘しました。"
-  },
-  {
-   "id": "91",
-   "title": "コンビニの元同僚の殺害",
-   "headline": "男が、コンビニの事務室で、元同僚の28歳の女性を刺して殺害した。",
-   "charge": "殺人、銃刀法違反",
-   "chargeNote": "殺意をもって人を死亡させる罪と、ナイフを持ち歩いた罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "男は前に、女性に交際を申し込んで断られていた。女性ははっきり断ったあとも、普通に接していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男はナイフを買い、車の日よけを改造して隠した。客がいない時をねらって、店に入った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は事実を認めた。前科はなく、母が監督すると約束した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 192,
-    "probationYears": null,
-    "display": "懲役16年"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "仙台地方裁判所",
-   "year": 2006,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-32850.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "仙台地方裁判所",
-    "date": "2006-02-03",
-    "number": "平成17年（わ）第733号"
-   },
-   "why": "断られて一方的に憎んだという動機は短絡的で、女性に落ち度は全くないとしました。ナイフを用意して隠し、客のいない時をねらった計画性も重く見ました。検察官は、つきまといの性質が表れた犯行だと主張しましたが、裁判所は認めませんでした。前科がないことなども考えに入れました。"
-  },
-  {
-   "id": "87",
-   "title": "3歳の長男の死亡",
-   "headline": "親が、寝ていた3歳の長男を浴槽に沈めて殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "長男には、発達の遅れや、自閉症の疑いがあった。親は3人の子を育てていて、疲れきっていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "親にも心の病気があった。家族の理解や助けは十分ではなく、孤立していた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "前から計画したものではなく、虐待もなかった。寝ていた子を急に浴室へ連れて行き、沈めた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 54,
-    "probationYears": null,
-    "display": "懲役4年6か月"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "京都地方裁判所",
-   "year": 2022,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91672.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "京都地方裁判所",
-    "date": "2022-12-07",
-    "number": "令和3年（わ）第1385号"
-   },
-   "why": "寝ていた子が突然命を奪われた結果は重大で、育てる苦しさから逃れたいという動機そのものには、同情できないとしました。一方で、家族の理解や助けが足りない中で、自分の病気も重なって追い詰められたとして、そこに至るまでには同情できる事情があると認めました。",
-   "help": "child"
-  },
-  {
-   "id": "74",
-   "title": "夜行バスの事故",
-   "headline": "夜行バスの運転手が、高速道路で居眠りをして、バスを壁に衝突させた。乗客7人が死亡し、38人がけがをした。",
-   "charge": "自動車運転過失致死傷、道路運送法違反など",
-   "chargeNote": "運転の不注意で人を死なせたり、けがをさせたりする罪と、無許可でバスを営業した罪",
-   "lawRange": "当時の自動車運転過失致死傷は、7年以下の懲役か禁錮、または100万円以下の罰金。ほかの罪と合わせて、懲役の上限は10年6か月",
-   "facts": [
-    {
-     "text": "運転手は眠気を感じていた。休めるパーキングエリアがあったのに、運転を続けた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "運転手は裁判で「眠気はなかった」と話した。",
-     "direction": "notCounted",
-     "courtNote": "運転の記録と合わず、信用できないとした"
-    },
-    {
-     "text": "運転手には、眠っている間に呼吸が止まる病気があった。",
-     "direction": "notCounted",
-     "courtNote": "病気があっても、眠気を感じていたことは変わらないとした"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 114,
-    "probationYears": null,
-    "display": "懲役9年6か月（ほかに、罰金200万円）"
-   },
-   "prosecutorRequest": "懲役10年と、罰金200万円",
-   "court": "前橋地方裁判所",
-   "year": 2014,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84112.pdf",
-    "known": "関越自動車道高速バス居眠り運転事故",
-    "wiki": "関越自動車道高速バス居眠り運転事故",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "前橋地方裁判所",
-    "date": "2014-03-25",
-    "number": "平成24年（わ）第237号"
-   },
-   "why": "眠気を感じながら、休まずに運転を続けたことを重く見ました。多くの乗客の命を預かる、プロの運転手だったことも理由です。壁の作りやバス業界の問題は、刑を軽くする理由にはならないとしました。",
-   "final": "控訴がなく、2014年4月に確定"
-  },
-  {
-   "id": "85",
-   "title": "3億8400万円の強奪",
-   "headline": "10人のグループが、駐車場で男性に催涙スプレーを吹きかけ、現金3億8400万円の入ったスーツケースを奪った。被告人は、その1人だった。",
-   "charge": "強盗致傷",
-   "chargeNote": "暴力や脅しで物を奪い、人にけがをさせる罪",
-   "lawRange": "無期懲役、または6年以上の懲役",
-   "facts": [
-    {
-     "text": "被告人は、男性を襲う場にはいなかった。計画した人と、実行した人の間の連絡役だった。",
-     "direction": "notCounted",
-     "courtNote": "なくてはならない重要な役割だったとした"
-    },
-    {
-     "text": "被告人は、奪った現金を受け取って隠し、スーツケースを捨てた。報酬は約4000万円だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男性のけがは、治るまで約5日の比較的軽いものだった。被告人は警察に話し、事件の全体を明らかにするのに役立った。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 156,
-    "probationYears": null,
-    "display": "懲役13年"
-   },
-   "prosecutorRequest": "懲役14年",
-   "court": "福岡地方裁判所",
-   "year": 2018,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88146.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2018-09-25",
-    "number": "平成29年（わ）第1243号"
-   },
-   "why": "3億8400万円という巨額の被害を、一番重く見ました。被告人は襲う場にいませんでしたが、計画した人と実行した人をつなぐ、なくてはならない役割をしたとしました。約4000万円の報酬は、役割の大きさを示すものだとしました。事件の解明に役立ったことや、幼い子どもがいることも考えに入れました。"
-  },
-  {
-   "id": "82",
-   "title": "偽の牛ひき肉",
-   "headline": "食肉会社の社長が、豚や鶏などの肉を混ぜたひき肉を、牛肉だけだと偽って売った。",
-   "charge": "不正競争防止法違反、詐欺",
-   "chargeNote": "品物の中身を偽って表示する罪と、人をだましてお金を受け取る罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "1年余りで、約138トンを売った。だまし取った代金は、3926万円余りだった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "社長が偽装の方法を考え、従業員に指示していた。検査の時は、隠すように言っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "社長は全部認めた。会社も社長も破産した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "札幌地方裁判所",
-   "year": 2008,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36276.pdf",
-    "known": "ミートホープ事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2008-03-19",
-    "number": "平成19年（わ）第1454号"
-   },
-   "why": "会社ぐるみの大がかりな犯行で、社長が方法を考えて指示したことを重く見ました。食べ物の安全への信頼を傷つけたともしています。一方で、全部認めていること、会社とともに破産して社会的な罰を受けたことなどを考えに入れ、求刑より軽い刑にしました。",
-   "final": "控訴がなく、確定"
-  },
-  {
-   "id": "13",
-   "title": "海外からの詐欺電話",
-   "headline": "被告人は海外から日本に電話をかけ、銀行協会の職員などになりすまして、2人からカードや現金をだまし取った。",
-   "charge": "詐欺、組織的犯罪処罰法違反",
-   "chargeNote": "人をだましてお金や物を受け取る罪と、犯罪で得たお金の受け取り方をごまかす罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪や、前に服役したことがある場合は上限が上がる",
-   "facts": [
-    {
-     "text": "計画を立てて人を集めた首謀者は、別にいた。被告人は指示どおりに電話をかけていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "被告人は、実家の写真を見せられ、断れば家族が危ないと思ったと主張した。",
-     "direction": "notCounted",
-     "courtNote": "詐欺をやめて離れる機会や、警察に連絡する機会があったとした"
-    },
-    {
-     "text": "以前に窃盗で服役し、出所から約3年後の犯行だった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 36,
-    "probationYears": null,
-    "display": "懲役3年"
-   },
-   "prosecutorRequest": "懲役4年",
-   "court": "岐阜地裁",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93760.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "岐阜地方裁判所",
-    "date": "2024-12-26",
-    "number": "令和5年（わ）第390号"
-   },
-   "why": "断れば家族が危ないと思ったと主張しましたが、詐欺をやめて離れる機会や、警察に連絡する機会があったとしました。組織的な詐欺で欠かせない役割をし、服役を終えて約3年での犯行だったことを重く見ました。一方で、首謀者は別にいて、謝罪と弁償の申し出もありました。"
-  },
-  {
-   "id": "62",
-   "title": "2人の子どもの死亡",
-   "headline": "母が、3歳の娘と1歳の息子を部屋に残したまま約50日間帰らず、2人を死なせた。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。2人を殺害した時は、年数の上限は30年",
-   "facts": [
-    {
-     "text": "母は、粘着テープや鍵を使って、2人が部屋から出られないようにしていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は、男性の家に泊まるなどして、遊んでいた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は離婚したあと、1人で働きながら2人を育てていた。周りの助けを十分に受けられず、孤立していた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 360,
-    "probationYears": null,
-    "display": "懲役30年"
-   },
-   "prosecutorRequest": "無期懲役",
-   "court": "大阪地方裁判所",
-   "year": 2012,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-82267.pdf",
-    "known": "大阪2児餓死事件",
-    "wiki": "大阪2児餓死事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大阪地方裁判所",
-    "date": "2012-03-16",
-    "number": "平成23年（わ）第398号"
-   },
-   "why": "母は、2人が死ぬかもしれないと分かっていたとして、殺人の罪を認めました。長い間苦しませたことと、助けを求めることもできたのにしなかったことを重く見ました。一方で、死なせることを積極的に望んではいなかったこと、1人で仕事と育児を抱えて孤立していたことなどを考えに入れました。そのため、求刑の無期懲役ではなく、年数の決まった刑の上限にしました。",
-   "final": "二審と最高裁も認め、2013年3月に確定",
-   "help": "child"
-  },
-  {
-   "id": "36",
-   "title": "塗装店の経営者の死亡",
-   "headline": "被告人が、昔勤めていた塗装店の62歳の経営者を殴って死なせた。",
-   "charge": "傷害致死",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "当時の傷害致死は、2年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "被告人は病気で、経営者が自分をばかにして仕事を邪魔する声や姿を、本物だと感じていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "経営者に落ち度はなかった。遺族への弁償もされていない。",
-     "direction": "heavier"
-    },
-    {
-     "text": "被告人は次の日に自首した。後悔して謝っている。前科はない。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月（一審は無罪。1回目の二審は懲役3年）"
-   },
-   "prosecutorRequest": "不明",
-   "court": "東京高裁",
-   "year": 2009,
-   "instance": "最高裁が差し戻したあとの二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-38222.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京高等裁判所",
-    "date": "2009-05-25",
-    "number": "平成20年（う）第1097号"
-   },
-   "why": "人が亡くなった結果はとても重く、経営者に落ち度はないとしました。一方で、病気の影響で、判断する力や行動を抑える力がかなり弱っていたと認めました。この場合は、法律で必ず刑を減らすことになっています。次の日に自首したことも、考えに入れました。"
-  },
-  {
-   "id": "76",
-   "title": "歩行者4人のひき逃げ",
-   "headline": "男が運転する車が、道を歩いていた4人をうしろからはねた。3人が死亡し、1人が大けがをした。",
-   "charge": "危険運転致死傷、道路交通法違反",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役。ひき逃げの罪と合わせて、上限は30年",
-   "facts": [
-    {
-     "text": "男は、前の夜から寝ずに酒を飲んでいた。運転した時も、酒が残っていると分かっていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、15秒から20秒の間、スマートフォンの画面を見ていた。はねたあとは、助けずに走り去った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は「酒が残っていなくても、よそ見で事故を起こしていた」と話した。",
-     "direction": "notCounted",
-     "courtNote": "酒の影響だと認めた"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 264,
-    "probationYears": null,
-    "display": "懲役22年"
-   },
-   "prosecutorRequest": "懲役22年",
-   "court": "札幌地方裁判所",
-   "year": 2015,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85299.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2015-07-09",
-    "number": "平成26年（わ）第644号"
-   },
-   "why": "事故の原因は、ただのよそ見ではなく酒の影響だとして、危険運転の罪を認めました。15秒以上も前を見ないのは、よそ見の域を超えた危険な運転だとしました。3人が亡くなった被害の大きさと、助けずに逃げたことも重く見ました。"
-  },
-  {
-   "id": "92",
-   "title": "夜道の女性2人への襲撃",
-   "headline": "男が、夜道を1人で帰る女性をうしろから刃物で何度も刺した。約3週間の間に、2人が襲われた。",
-   "charge": "殺人未遂",
-   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役の範囲から減らせる",
-   "facts": [
-    {
-     "text": "男は、交際相手と別れたばかりだった。幸せそうに見える女性を困らせれば、寂しさが消えると考えた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "傷は、1人が18か所、もう1人が12か所だった。数ミリずれていれば、死んでいた傷もあった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "2人とも、命は助かった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 216,
-    "probationYears": null,
-    "display": "懲役18年"
-   },
-   "prosecutorRequest": "懲役18年",
-   "court": "札幌地方裁判所",
-   "year": 2007,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35761.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2007-11-02",
-    "number": "平成18年（わ）第1664号"
-   },
-   "why": "知らない人を襲って寂しさを晴らそうとした動機は、あまりにも身勝手だとしました。襲うために自転車を盗むなど計画的で、頭や背中を何度も刺した強い殺意があったとしました。2人が助かったのは運がよかっただけだとして、求刑どおりの刑にしました。"
-  },
-  {
-   "id": "02",
-   "title": "理事長の横領",
-   "headline": "保育園の理事長が、園のお金2億5100万円を、自分の口座などに移した。",
-   "charge": "業務上横領",
-   "chargeNote": "仕事で預かっている物を自分の物にする罪",
-   "lawRange": "10年以下の懲役。複数の罪をまとめて裁くと上限は15年になる",
-   "facts": [
-    {
-     "text": "理事長は会計の責任者でもあった。お金を移した回数は7回だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "理事長は、マッチングアプリで知り合った相手にだまされて、園のお金に手を付けた。",
-     "direction": "notCounted",
-     "courtNote": "だまされていたとしても、同情できる動機ではないとした"
-    },
-    {
-     "text": "2600万円を支払い、残りも分割で返す約束で示談が成立した。園の法人も、刑を軽くするよう求めた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役7年6か月",
-   "court": "名古屋地裁",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93012.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2024-04-23",
-    "number": "令和5年（わ）第2082号"
-   },
-   "why": "だまされて手を付けたとしても、同情できる動機ではないとしました。会計の責任者の立場を使い、7回にわたって2億5100万円を移したことを重く見ました。一方で、示談が成立し、園の法人が寛大な処分を求めたことも考えに入れ、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "79",
-   "title": "12歳の長男の殺害",
-   "headline": "父が、12歳の長男の胸を包丁で刺して殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "長男は中学受験を控えていた。父は勉強を教える時に、刃物を見せて脅していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "父は刺したあと、すぐに長男を病院へ運んだ。計画した犯行ではなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "父は「包丁が偶然刺さった」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "強い力で刺したとして、殺意を認めた"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 156,
-    "probationYears": null,
-    "display": "懲役13年"
-   },
-   "prosecutorRequest": "懲役16年",
-   "court": "名古屋地方裁判所",
-   "year": 2019,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89062.pdf",
-    "known": "名古屋小6受験殺人事件",
-    "wiki": "名古屋小6受験殺人事件"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2019-07-19",
-    "number": "平成28年（わ）第2573号"
-   },
-   "why": "子を守る立場の父が命を奪った、身勝手な犯行だとしました。刃物で脅す教え方が、だんだんひどくなっていたことも重く見ました。一方で、突然の犯行で、すぐに病院へ運んだことなどを考えに入れ、求刑より軽い刑にしました。",
-   "final": "二審と最高裁も認め、2020年6月に確定",
-   "help": "child"
-  },
-  {
-   "id": "90",
-   "title": "病棟での殺人",
-   "headline": "入院中の男が、同じ病棟に入院していた人の首を絞めて殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "男は約7か月前にも、別の病院で入院患者を殺害していた。その時は、病気のために責任を問えないとされ、罰を受けなかった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は、自分をキリストだと信じる病気だった。今回も、行動を抑える力がかなり弱っていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "男は、病院から出たくて殺したと話した。裁判でも反省せず、殺してよかったと述べた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "横浜地方裁判所",
-   "year": 2012,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-82832.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "横浜地方裁判所",
-    "date": "2012-10-26",
-    "number": "平成24年（わ）第280号"
-   },
-   "why": "病院から出るために人を殺すという動機は身勝手で、計画的で冷酷だったとしました。ただ、動機の主な部分は病気による妄想の影響だとして、責める程度は減らすべきだとしました。行動を抑える力がかなり弱っていた時は、法律で必ず刑を減らします。裁判所は、減らしたあとに選べる一番長い刑にしました。"
-  },
-  {
-   "id": "29",
-   "title": "隣の家への騒音",
-   "headline": "被告人が、隣の家に向けて約1年半、ラジオや目覚まし時計を大きな音で鳴らし続け、住人を病気にさせた。",
-   "charge": "傷害",
-   "chargeNote": "人にけがをさせたり、病気にさせたりする罪",
-   "lawRange": "当時の傷害は、10年以下の懲役か、30万円以下の罰金など",
-   "facts": [
-    {
-     "text": "被告人と隣の家の住人は、前からもめていた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "被告人は、名誉毀損で住人に訴えられて逮捕されたことを恨み、嫌がらせで音を鳴らしていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "住人には頭痛、不眠、耳鳴りが続いている。治る見込みは分からない。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 12,
-    "probationYears": null,
-    "display": "懲役1年"
-   },
-   "prosecutorRequest": "懲役2年",
-   "court": "奈良地裁",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7365.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "奈良地方裁判所",
-    "date": "2004-04-09",
-    "number": "平成15年（わ）第570号"
-   },
-   "why": "嫌がらせが目的で、警察に警告されたあとも続け、反省の態度もないとしました。前科がないこと、家族が監督を約束していることなども考えに入れたうえで、刑務所に入る刑にしました。"
-  },
-  {
-   "id": "11",
-   "title": "酒と薬を飲んだ運転",
-   "headline": "酒と薬を飲んだ被告人が、車で33歳の人をはねて死なせた。",
-   "charge": "危険運転致死",
-   "chargeNote": "酒や薬の影響で正常な運転が難しい状態で車を走らせ、人を死亡させる罪",
-   "lawRange": "1年以上20年以下の懲役",
-   "facts": [
-    {
-     "text": "睡眠の薬の一つを、医師に指示された量の3倍飲んでいた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "事故の直前に民家にぶつかったが、そのまま運転を続けた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "保険で賠償金が支払われる見込みがある。夫は、今後も支えると述べた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 84,
-    "probationYears": null,
-    "display": "懲役7年"
-   },
-   "prosecutorRequest": "懲役8年",
-   "court": "函館地裁",
-   "year": 2015,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85186.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "函館地方裁判所",
-    "date": "2015-06-19",
-    "number": "平成27年（わ）第16号"
-   },
-   "why": "酒と複数の薬の影響が強く、民家にぶつかったあとも運転を続けたことを重く見ました。遺族の処罰感情も、きわめて厳しいものでした。保険で賠償される見込みと、反省の態度は、刑を軽くする方に考えました。"
-  },
-  {
-   "id": "93",
-   "title": "兄の妻への襲撃",
-   "headline": "男が、兄の店で、26歳の兄の妻の腹を包丁で刺し、大けがをさせた。",
-   "charge": "殺人未遂",
-   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役の範囲から減らせる",
-   "facts": [
-    {
-     "text": "男は、兄の店で働きながら、住まわせてもらっていた。兄の妻に、冷たくされていると感じていた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "出て行く時に兄がくれると約束したお金に、妻が反対した。男は妻を殴り、妻が通報しようとしたところを刺した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は前に何度も刑務所に入っていた。その多くは、暴力の罪だった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "静岡地方裁判所沼津支部",
-   "year": 2010,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80098.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "静岡地方裁判所沼津支部",
-    "date": "2010-03-17",
-    "number": "平成21年（わ）第544号"
-   },
-   "why": "通報しようとした無防備な人を、刃のほとんどが入るほどの力で刺した危険な犯行だとしました。女性の態度に、思いやりが足りないと思われる点はあっても、許される理由にはならないとしました。暴力の罪で何度も服役していたことも重く見ました。一方で、反省の言葉を述べたことなどから、求刑はやや厳しいとしました。"
-  },
-  {
-   "id": "95",
-   "title": "訪問販売員の強盗",
-   "headline": "訪問販売の男が、83歳の女性の家に押し入り、工具で頭を殴って、現金5万5000円などを奪った。",
-   "charge": "強盗致傷",
-   "chargeNote": "暴力や脅しで物を奪い、人にけがをさせる罪",
-   "lawRange": "当時は、無期懲役、または7年以上の懲役",
-   "facts": [
-    {
-     "text": "男は、訪問販売がうまくいかず、収入が大きく減っていた。",
-     "direction": "notCounted",
-     "courtNote": "自分勝手な動機だとした"
-    },
-    {
-     "text": "男は、お金を奪ったあと、逃げようとする女性を、倒れ込むまで殴り続けた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "前から計画していたのではなく、販売を断られて、急に決めた。罰金のほかに、前科はなかった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "広島地方裁判所",
-   "year": 2005,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7933.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "広島地方裁判所",
-    "date": "2005-02-02",
-    "number": "平成16年（わ）第334号"
-   },
-   "why": "抵抗する力の弱いお年寄りをねらい、逃げようとする人を倒れ込むまで殴ったことを重く見ました。弁償や謝罪の手当てもされていませんでした。一方で、計画的とまでは言えないこと、大きな前科がないこと、盗んだ物を捨てた場所を教えたことなどを考えに入れ、求刑より大幅に軽い刑にしました。"
-  },
-  {
-   "id": "20",
-   "title": "隣の工場主の殺害",
-   "headline": "被告人が、昼間の路上で、隣で工場を営む48歳の男性を、包丁2本で何十か所も刺して殺害した。",
-   "charge": "殺人など",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "当時の殺人は、死刑、無期懲役、3年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "この男性は、被告人の家の敷地に部品などのごみを捨て、車庫の前に何度も車を止めていた。騒音もあった。",
-     "direction": "notCounted",
-     "courtNote": "嫌がらせがあっても、殺されてよい理由にはならないとした"
-    },
-    {
-     "text": "被告人は、逃げる男性を追いかけて刺し続けた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "被告人は精神の不調で、善悪を判断したり、行動を抑えたりする力がかなり弱っていた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年"
-   },
-   "prosecutorRequest": "不明",
-   "court": "さいたま地裁",
-   "year": 2003,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6074.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "さいたま地方裁判所",
-    "date": "2003-02-06",
-    "number": "平成13年（わ）第1790号"
-   },
-   "why": "嫌がらせがあっても、殺されてよい理由にはならないとしました。逃げる相手を追いかけて、何十か所も刺したことを重く見ました。一方で、事件の時、善悪を判断する力や行動を抑える力がかなり弱っていたと認めました。この場合は、法律で必ず刑を減らすことになっています。"
-  },
-  {
-   "id": "113",
-   "title": "入浴中の4歳の女の子",
-   "headline": "男が、交際相手の4歳の娘を風呂に入れている時、4分以上目を離し、女の子はおぼれて死亡した。",
-   "charge": "重過失致死、恐喝など",
-   "chargeNote": "ひどい不注意で人を死なせる罪と、人をおどしてお金を取る罪",
-   "lawRange": "重過失致死は5年以下の懲役か禁錮、または100万円以下の罰金。恐喝は10年以下の懲役",
-   "facts": [
-    {
-     "text": "女の子は朝から熱があり、自分で歩けないほどぐったりしていた。男はそれを知っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "目を離している間、男は風呂場で、すね毛の手入れと髪を洗うことをしていた。前の日には、女の子の頭を殴っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、事件のことでネットに悪口を書いた知人を脅した。その交際相手に借金までさせて、46万円を取った。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月"
-   },
-   "prosecutorRequest": "懲役3年6か月",
-   "court": "鹿児島地方裁判所",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93984.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "鹿児島地方裁判所",
-    "date": "2025-03-13",
-    "number": "令和4年（わ）第17号"
-   },
-   "why": "少し目を離しただけの不幸な事故とは、全く違うとしました。女の子の具合が悪いと知りながら長い時間風呂に入れ、すぐそばで顔が水につかっているのに気づきませんでした。不注意の程度は、同じ罪の中でも非常に重いとしました。反省も見られないとしました。",
-   "help": "child"
-  },
-  {
-   "id": "98",
-   "title": "43人が暮らす建物への放火",
-   "headline": "入居者が、43人が暮らす建物の自分の部屋で、布団に火をつけた。",
-   "charge": "現住建造物等放火未遂",
-   "chargeNote": "人が住んでいる建物に火をつけようとした罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役の範囲から減らせる",
-   "facts": [
-    {
-     "text": "建物には、お年寄りや障害のある人が多く、すぐに逃げるのは難しかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "入居者は、ここでの生活が不満で、騒ぎを起こして刑務所に入りたいと考えていた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "入居者には軽い知的障害があり、事の重大さが分かりにくかった。火は、消防隊が消した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役5年",
-   "court": "札幌地方裁判所",
-   "year": 2018,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87843.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2018-06-01",
-    "number": "平成30年（わ）第103号"
-   },
-   "why": "逃げるのが難しい人たちが大勢いる所で火をつけた、危険な犯行だとしました。建物から出て行きたいという動機は身勝手だとしました。知的障害の影響は無視できないとしましたが、責任が大きく下がるとは言えないとして、同じような事件の中では中くらいの重さだと考えました。"
-  },
-  {
-   "id": "99",
-   "title": "うその投資家グループ",
-   "headline": "男が、国際的な投資家グループの代表だとうそをつき、47人から8900万円をだまし取った。",
-   "charge": "詐欺",
-   "chargeNote": "人をだましてお金を受け取る罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "男は、水と油を混ぜた新しい燃料の会社を作ると説明した。燃料は完成しておらず、投資家グループもなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "同じやり方で集めたお金は、1400人以上から27億円を超えていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、会社ができない理由を「石油会社から圧力がかかるから」などと説明し、出資者を待たせていた。",
-     "direction": "unknown"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役5年",
-   "court": "前橋地方裁判所",
-   "year": 2003,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6313.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "前橋地方裁判所",
-    "date": "2003-06-30",
-    "number": "平成12年（わ）第97号"
-   },
-   "why": "大規模で計画的な、とても巧妙なやり方だったとしました。もっともらしい説明で会社の設立を先に延ばし、次々と新しい出資者を集めていました。起訴された分だけでも8900万円の被害があり、結果は重いとしました。"
-  },
-  {
-   "id": "75",
-   "title": "赤信号の交差点での事故",
-   "headline": "男2人が、車2台で競うように走り、赤信号の交差点に入って、別の車に衝突した。4人が死亡し、1人が大けがをした。",
-   "charge": "危険運転致死傷、道路交通法違反",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役。酒気帯び運転の罪と合わせて、上限は23年",
-   "facts": [
-    {
-     "text": "2人は、酒を飲みに行く途中だった。信号は約32秒前から赤で、車は時速100キロを超えていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "1人は、道路に投げ出された人をひいたあと、助けずに逃げた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "2人は、赤信号に気づかなかったと話した。",
-     "direction": "notCounted",
-     "courtNote": "見落としたとは考えられず、無視したと認めた"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 276,
-    "probationYears": null,
-    "display": "懲役23年（2人とも、同じ刑）"
-   },
-   "prosecutorRequest": "懲役23年",
-   "court": "札幌地方裁判所",
-   "year": 2016,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86302.pdf",
-    "known": "砂川市一家5人死傷事故",
-    "wiki": "砂川市一家5人死傷事故",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2016-11-10",
-    "number": "平成27年（わ）第532号"
-   },
-   "why": "必要もないのに高速で競い、赤信号を無視した、交通ルールをまるで無視した運転だとしました。4人が亡くなった結果はとても重く、2人とも本当に反省しているとは言えないとしました。そのため、法律で選べる上限の刑がふさわしいとしました。",
-   "final": "二審と最高裁も認め、2018年までに2人とも確定"
-  },
-  {
-   "id": "97",
-   "title": "走る車からの転落",
-   "headline": "中学校の教師が、女の子を手錠でつないで車に閉じ込めた。女の子は高速道路で車から飛び降り、別の車にひかれて死亡した。",
-   "charge": "監禁致死、強盗",
-   "chargeNote": "人を閉じ込めて、その結果死亡させる罪と、暴力や脅しで物を奪う罪",
-   "lawRange": "当時の監禁致死は、2年以上15年以下の懲役。強盗は、5年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "教師は、電話で知り合った女の子に催涙スプレーをかけ、手錠をかけていた。性的な目的だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "教師は、前の月にも、別の16歳の女の子に同じことをして、約3万円を奪っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "教師は、学級の運営に自信を失い、「心因反応」と診断されて、仕事を休んでいた。",
-     "direction": "unknown"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 72,
-    "probationYears": null,
-    "display": "懲役6年"
-   },
-   "prosecutorRequest": "不明",
-   "court": "神戸地方裁判所",
-   "year": 2002,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7231.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "神戸地方裁判所",
-    "date": "2002-03-25",
-    "number": "平成13年（わ）第1009号"
-   },
-   "why": "教師は長い間、見知らぬ女性と会うことを繰り返すうちに、欲望をふくらませたとしました。そして、前もって催涙スプレーと手錠を用意し、2つの事件を起こしたとしました。女の子が走る車から飛び降りたのは、怖さのためだったと認めています。求刑は判決文に書かれていません。",
-   "help": "sexual"
-  },
-  {
-   "id": "100",
-   "title": "農協の貯金の無断解約",
-   "headline": "農協の職員が、組合員の定期貯金を勝手に解約し、現金約5270万円を盗んだ。",
-   "charge": "窃盗、私電磁的記録不正作出など",
-   "chargeNote": "人の物を盗む罪と、うその電子データを作る罪",
-   "lawRange": "窃盗は10年以下の懲役か、50万円以下の罰金。複数の罪をまとめて裁くと、懲役の上限は15年になる",
-   "facts": [
-    {
-     "text": "職員は、約2年の間に30回、口座の管理ができていなさそうなお年寄りをねらって解約した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "お金は、美容、高級ブランド品、旅行などに使った。交際相手のためにも使った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "親族の助けも受けて、約1833万円を弁償した。前科はなく、母が監督すると約束した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 54,
-    "probationYears": null,
-    "display": "懲役4年6か月"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "釧路地方裁判所帯広支部",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93906.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "釧路地方裁判所帯広支部",
-    "date": "2025-02-25",
-    "number": "令和6年（わ）第45号"
-   },
-   "why": "仕事の立場を悪用し、お年寄りの口座をねらって、書類も偽造した悪質なやり方だとしました。約2年間で30回も解約し、お金を自分や交際相手のために使ったことに、同情できる点は全くないとしました。約1833万円を弁償したことや、反省していることも考えに入れ、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "61",
-   "title": "9年2か月の監禁",
-   "headline": "男が、9歳の女の子を連れ去り、約9年2か月の間、自分の部屋に閉じ込めた。",
-   "charge": "未成年者略取、逮捕監禁致傷、窃盗",
-   "chargeNote": "子どもを無理に連れ去る罪、人を閉じ込めてけがをさせる罪、物を盗む罪",
-   "lawRange": "当時の逮捕監禁致傷は、10年以下の懲役。ほかの罪と合わせて、上限は15年",
-   "facts": [
-    {
-     "text": "女の子は、見つかった時、19歳になっていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "当時の法律では、閉じ込めてけがをさせた罪の上限は、懲役10年だった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は、女の子に着せる服を、店で盗んだ罪にも問われた。",
-     "direction": "unknown"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 168,
-    "probationYears": null,
-    "display": "懲役14年（一審は懲役14年、二審は懲役11年。最高裁が一審の刑に戻した）"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "最高裁判所",
-   "year": 2003,
-   "instance": "最高裁",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-50069.pdf",
-    "known": "新潟少女監禁事件",
-    "wiki": "新潟少女監禁事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "最高裁判所",
-    "date": "2003-07-10",
-    "number": "平成15年（あ）第60号"
-   },
-   "why": "閉じ込めてけがをさせた罪の上限は懲役10年でしたが、服を盗んだ罪と合わせると、上限は15年になります。二審は、1つの罪を上限より重く評価することはできないとして、懲役11年にしました。最高裁は、全部の罪をまとめて刑を決めてよいとして、一審の懲役14年に戻しました。",
-   "final": "最高裁の判断で確定",
-   "requestSource": "Wikipedia"
-  },
-  {
-   "id": "47",
-   "title": "10歳の娘の死亡",
-   "headline": "父が、10歳の娘に食事を与えず、冷水を浴びせるなどして、死なせた。",
-   "charge": "傷害致死など",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "虐待は、約1年2か月にわたって続いた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "父は娘に、「暴力はうそだった」という書面を書かせた。児童相談所の職員には、威圧的な態度を取った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "父は裁判で、反省の言葉を述べた。ただし、暴行の多くを否定した。",
-     "direction": "notCounted",
-     "courtNote": "本当に反省しているとは認めなかった"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 192,
-    "probationYears": null,
-    "display": "懲役16年"
-   },
-   "prosecutorRequest": "懲役18年",
-   "court": "千葉地裁",
-   "year": 2020,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89455.pdf",
-    "known": "野田小4女児虐待事件",
-    "wiki": "野田小4女児虐待事件"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "千葉地方裁判所",
-    "date": "2020-03-19",
-    "number": "平成31年（わ）第243号"
-   },
-   "requestSource": "https://ja.wikipedia.org/wiki/野田小4女児虐待事件",
-   "why": "食事や眠りを奪う虐待を長く続け、児童相談所などの助けを遠ざけたことを重く見ました。責任を娘や妻に押し付けていて、本当に反省しているとは認めませんでした。1人が亡くなった傷害致死の中で、最も重い部類に入るとしました。",
-   "help": "child",
-   "final": "二審も懲役16年。2021年3月に確定"
-  },
-  {
-   "id": "08",
-   "title": "夫を殺害した妻",
-   "headline": "妻が、76歳の夫の首を絞めて殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "夫は認知症だった。妻は左半身にまひがあるなか、夫を介護していた。家族の協力も十分ではなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "夫が苦しいと訴えて抵抗しても、妻は首を絞め続けた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "妻は周囲に助けを求めず、ほかの方法を十分に探さなかった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "大津地裁",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-95341.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大津地方裁判所",
-    "date": "2025-12-11",
-    "number": "令和7年（わ）第249号"
-   },
-   "why": "夫が抵抗しても続けたほど殺意が強く、助けを求めるなどの方法も十分に探さなかったとしました。一方で、自分にもまひがあるなかで重い介護を担い、夫の認知症が急に悪化して追い詰められていたことを考えに入れました。そのため、下限の5年より軽い刑にしましたが、執行猶予は付けませんでした。",
-   "help": "care"
-  },
-  {
-   "id": "105",
-   "title": "税務署長の賄賂",
-   "headline": "税務署長が、会社の税務調査で便宜を図ったお礼として、50万円を受け取った。",
-   "charge": "収賄",
-   "chargeNote": "公務員が、仕事に関係するお金や物を受け取る罪",
-   "lawRange": "5年以下の懲役",
-   "facts": [
-    {
-     "text": "署長は、調査の情報を教えると約束した。会社の住所を自分の税務署の担当地域に移す方法も教えた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "署長は、退職したあとに、この会社の顧問税理士になれると期待していた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "会社は、税金をごまかしているのが見つかることを恐れて、署長を頼っていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 10,
-    "probationYears": null,
-    "display": "懲役10か月（ほかに、50万円の追徴）"
-   },
-   "prosecutorRequest": "懲役1年6か月",
-   "court": "大阪地方裁判所",
-   "year": 2002,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6659.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大阪地方裁判所",
-    "date": "2002-04-25",
-    "number": "平成13年（わ）第7465号"
-   },
-   "why": "税務署長は強い権限を持つので、ほかの公務員よりも、清く正しくあることが強く求められるとしました。調べる相手の会社と不透明な付き合いを続け、税金の公平さへの信頼を傷つけたことを重く見ました。50万円の追徴も命じました。"
-  },
-  {
-   "id": "118",
-   "title": "深夜の車の競走",
-   "headline": "男が、友人の車と競走していて、その前に割り込んだ。友人の車が事故を起こし、乗っていた20歳の人が死亡した。",
-   "charge": "危険運転致死傷、酒気帯び運転",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "当時の危険運転致死は、1年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "競走に誘ったのは男だった。酒を飲んでいて、時速約80キロを超えていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "亡くなった人は助手席で眠っていて、競走のことを何も知らなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "亡くなった人は、男の幼なじみだった。その夜は一緒に酒を飲み、運転する人も飲んでいたと知って乗っていた。",
-     "direction": "notCounted",
-     "courtNote": "亡くなった人にも、一定の落ち度があるとした"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 42,
-    "probationYears": null,
-    "display": "懲役3年6か月"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "神戸地方裁判所姫路支部",
-   "year": 2003,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7044.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "神戸地方裁判所姫路支部",
-    "date": "2003-02-19",
-    "number": "平成14年（わ）第593号"
-   },
-   "why": "公共の道路で競走をして、友人を驚かせようと割り込んだ、自己中心的で危険な運転だとしました。眠っている間に命を奪われた無念さを重く見ました。一方で、酒を飲んだ人の車だと知って乗ったことには、一定の落ち度があるとしました。若くて前科がないことや、保険で弁償される見込みがあることも考えに入れました。"
-  },
-  {
-   "id": "108",
-   "title": "ダイナマイトの時限爆弾",
-   "headline": "工事現場で爆破の仕事をしていた男が、時限爆弾を作って3か所に仕掛け、2か所で爆発させた。",
-   "charge": "爆発物取締罰則違反",
-   "chargeNote": "人や物を傷つける目的で、爆発物を作ったり、使ったりする罪",
-   "lawRange": "爆発物を使う罪は、死刑、無期懲役、7年以上の懲役",
-   "facts": [
-    {
-     "text": "男は、パチンコ店なら人を怖がらせることができると考えた。会社の物置にあったダイナマイトを使った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、爆発させることに快感を覚えていた。工事現場ではない所でも、爆発させてみたかったと話した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男には多くの借金があった。爆発のあと、警察に電話をかけ、次の爆破を予告してお金を要求した。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年"
-   },
-   "prosecutorRequest": "懲役12年",
-   "court": "仙台地方裁判所",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8373.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "仙台地方裁判所",
-    "date": "2004-06-03",
-    "number": "平成15年（わ）第751号"
-   },
-   "why": "爆発させて借金の重い気持ちを晴らしたい、人を怖がらせてお金を取りたいという動機に、同情できる点は全くないとしました。男は裁判で「お金が目的ではない」と話しましたが、警察への電話でお金を要求していたことなどから、信用できないとしました。"
-  },
-  {
-   "id": "27",
-   "title": "母への暴行",
-   "headline": "被告人が、78歳の母の背中を何度も蹴って死なせた。",
-   "charge": "傷害致死",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "3年以上20年以下の懲役",
-   "facts": [
-    {
-     "text": "母の肋骨は何本も折れ、肺も傷ついていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は、救急車を呼ばないように強く言った。被告人は1日以上たってから、救急に電話した。",
-     "direction": "lighter"
-    },
-    {
-     "text": "被告人の弟2人は、どちらも処罰を望んでいない。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "札幌地裁",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92907.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2024-03-15",
-    "number": "令和5年（わ）第768号"
-   },
-   "why": "高齢の母を何度も蹴り、動機は身勝手で、同情できる点がないとしました。一方で、後悔していること、弟2人が処罰を望んでいないこと、母を気遣っていた面もあることから、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "94",
-   "title": "特別養護老人ホームの殺人",
-   "headline": "特別養護老人ホームの50歳の職員が、入所者の92歳の女性に暴行し、殺害した。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "職員は、女性が自分にだけ繰り返す言葉に悩んでいた。上司に相談していたが、施設は何もしなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "職員は女性を何度も殴り、髪をつかんで引きずった。別の部屋からポットを持ってきて、熱い湯もかけた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "職員は、幼い時に母がいなくなり、父から虐待を受けていた。",
-     "direction": "notCounted",
-     "courtNote": "同情はできるが、30年以上、罪を犯さずに生きてきたので、刑を軽くする理由にはしなかった"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 204,
-    "probationYears": null,
-    "display": "懲役17年"
-   },
-   "prosecutorRequest": "懲役18年",
-   "court": "東京地方裁判所",
-   "year": 2023,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92671.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所",
-    "date": "2023-12-15",
-    "number": "令和4年（合わ）第210号"
-   },
-   "why": "体の小さい、抵抗できない人に対する残虐なやり方だとしました。安心して暮らせるはずの場所で、世話をする立場の人が殺害したことも強く責めました。施設が対応しなかったことには同情の余地があるとしましたが、応援を呼んだり、距離を置いたりできたとして、大きくは考えませんでした。"
-  },
-  {
-   "id": "114",
-   "title": "8歳の子の置き去り",
-   "headline": "母が、重い障害のある8歳の子を家に残して外泊した。子どもは、息ができなくなって死亡した。",
-   "charge": "保護責任者遺棄致死",
-   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
-   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "子どもは、数時間おきに、たんを吸い取ってもらう必要があった。母は、交際相手の家に泊まっていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は仕事をしながら、ほかに2人の子も育てていた。一時的に預けられる施設は、なかなか使えなかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "母は、ふだんから世話を怠っていたわけではなかった。帰ってすぐに119番へ通報した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 32,
-    "probationYears": null,
-    "display": "懲役2年8か月"
-   },
-   "prosecutorRequest": "懲役4年",
-   "court": "神戸地方裁判所姫路支部",
-   "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-97221.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "神戸地方裁判所姫路支部",
-    "date": "2025-11-28",
-    "number": "令和6年（わ）第533号"
-   },
-   "why": "息ができない苦しさの中で、1人で亡くなった子どもは哀れだとしました。一方で、母の負担はかなり大きく、ひとときの解放感を求めた行動を、ためらいなく責めることはできないとも述べました。それでも、昼間に家を出て泊まるのは限度を超えていて、執行猶予を付けられるほど軽くはないとしました。",
-   "help": "child"
-  },
-  {
-   "id": "71",
-   "title": "漫画を無断で載せたサイト",
-   "headline": "男が、漫画を無断で載せたサイトを運営し、広告で収入を得ていた。",
-   "charge": "著作権法違反、組織的犯罪処罰法違反",
-   "chargeNote": "人の作品を無断で使う罪と、犯罪で得たお金を隠す罪",
-   "lawRange": "著作権法違反は、10年以下の懲役か、1000万円以下の罰金。両方の場合もある。複数の罪をまとめて裁くと、懲役の上限は15年になる",
-   "facts": [
-    {
-     "text": "作者や出版社の許しを得ずに、大量の漫画を、だれでも無料で読めるようにしていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "6000万円を超えるお金を、海外の会社や他人の口座を使って隠すなどしていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は若く、前科がなかった。一緒に罪に問われた仲間の1人は、執行猶予になっていた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 36,
-    "probationYears": null,
-    "display": "懲役3年（ほかに、罰金1000万円。約6257万円の追徴も命じた）"
-   },
-   "prosecutorRequest": "懲役4年6か月と、罰金1000万円",
-   "court": "福岡地方裁判所",
-   "year": 2021,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90489.pdf",
-    "known": "漫画村",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2021-06-02",
-    "number": "令和元年（わ）第1181号"
-   },
-   "why": "漫画の作り手が収入を得る仕組みを、根元から壊すものだとしました。男はサイトの仕組みを考え、技術の役割を全部担っていたので、仲間より責任がずっと重いとしました。若くて前科がないこと、仲間の刑とのつり合いも考えに入れて、求刑より軽い刑にしました。"
-  },
-  {
-   "id": "96",
-   "title": "時計店の強盗",
-   "headline": "男が仲間と時計店に押し入り、店員をハンマーで脅して、約6900万円分の腕時計41本を奪った。",
-   "charge": "強盗",
-   "chargeNote": "暴力や脅しで、人の物を奪う罪",
-   "lawRange": "5年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "男は、店の持ち主も仲間で、店員だけが知らない、と指示役に言われていた。それは、うそだった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "仲間がハンマーでケースを割り、男が時計を取り出して、リュックサックに入れた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、指示に従う末端の立場だった。罪を認め、交際相手が監督すると約束した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 32,
-    "probationYears": null,
-    "display": "懲役2年8か月"
-   },
-   "prosecutorRequest": "懲役5年",
-   "court": "京都地方裁判所",
-   "year": 2022,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91538.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "京都地方裁判所",
-    "date": "2022-10-20",
-    "number": "令和4年（わ）第731号"
-   },
-   "why": "持ち主も仲間だといううそを信じていても、店員が知らないと聞いていたので、強盗の危険は分かっていたとしました。奪った額がとても大きく、時計を取り出す重要な役割をしたとして、執行猶予は付けられないとしました。末端の立場だったことや、反省していることを考えに入れました。"
-  },
-  {
-   "id": "119",
-   "title": "雨のトンネル",
-   "headline": "同級生を乗せた若い男の車が、トンネルで対向車線に飛び出し、向かってきた車の58歳の人を死亡させた。",
-   "charge": "危険運転致死傷",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "当時の危険運転致死は、1年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "道路は雨でぬれていて、狭くて曲がっていた。男は時速約90キロから100キロで走っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男が日常的に運転するようになって、1か月ほどだった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "亡くなった人は、家族の大黒柱だった。経営していた店は、閉めることになった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 54,
-    "probationYears": null,
-    "display": "懲役4年6か月"
-   },
-   "prosecutorRequest": "懲役5年6か月",
-   "court": "長野地方裁判所",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6486.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "長野地方裁判所",
-    "date": "2004-03-17",
-    "number": "平成15年（わ）第142号"
-   },
-   "why": "運転に慣れていないのに自分の腕を信じすぎ、見通しの悪いトンネルを、ほかの車よりずっと速く走った無謀な運転だとしました。自分の車線を普通に走っていて突然命を奪われた人には、何の落ち度もありませんでした。遺族の悲しみと、同乗者4人のけがも重く見ました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87028.pdf"
   },
   {
    "id": "35",
-   "title": "76歳の男性の死亡",
-   "headline": "64歳の被告人が、76歳の男性を殴って倒し、さらに腹を蹴り、男性は死亡した。",
-   "charge": "傷害致死（起訴された罪）",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "傷害致死は3年以上20年以下の懲役。もっと軽い罪だけが認められることもある",
+   "title": "身を守る行為とその後の行為",
+   "headline": "もみ合いの相手が殴られて転倒し、倒れた後にも暴力を受けて亡くなった。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "最高裁",
+   "sk": "supreme",
    "facts": [
     {
-     "text": "先に殴りかかったのは男性だった。被告人は、以前にもこの男性に暴行されたことがあった。",
-     "direction": "lighter"
+     "text": "先に攻撃したのは亡くなった側で、金属製の灰皿を投げた。"
     },
     {
-     "text": "男性が金属の灰皿を投げつけ、被告人は殴り返した。男性は倒れて動かなくなった。死因はこの時の頭のけがだった。",
-     "direction": "lighter"
+     "text": "被告人が殴り返し、相手は転倒時に負った頭のけがで亡くなった。"
     },
     {
-     "text": "被告人は、動かない男性に「甘く見ているな」と言い、腹を蹴ったり踏みつけたりした。",
-     "direction": "heavier"
+     "text": "被告人は相手が動かなくなった後も蹴るなどして、別のけがを負わせた。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 30,
-    "probationYears": null,
-    "display": "懲役2年6か月（一審は懲役3年6か月）"
+    "probationYears": null
    },
-   "prosecutorRequest": "不明",
-   "court": "最高裁",
+   "real": "懲役2年6か月",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "最高裁は、最初の反撃は正当防衛で、危険が去った後の攻撃には防衛の余地がないとした。後のけがに対する傷害罪だけを認めた二審を支持した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "傷害致死は3年以上20年以下の懲役。傷害は15年以下の懲役か、50万円以下の罰金",
+   "final": "最高裁が上告を退け、二審の刑が確定",
    "year": 2008,
-   "instance": "最高裁",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36523.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "最高裁判所",
     "date": "2008-06-25",
     "number": "平成20年（あ）第124号"
    },
-   "why": "死因になった1回目の殴打は、身を守るための行為で、罪にならないとしました。罪になったのは、男性が倒れたあとの暴行だけです。男性が動けないと分かったうえで腹を蹴り、けがをさせたことは、身を守るためとは言えないとしました。"
-  },
-  {
-   "id": "103",
-   "title": "震災で両親を亡くした甥のお金",
-   "headline": "おじが、両親を亡くした9歳の甥の後見人になり、甥のお金約6685万円を使い込んだ。",
-   "charge": "業務上横領、詐欺、窃盗",
-   "chargeNote": "仕事や役目で預かっている物を自分の物にする罪など",
-   "lawRange": "業務上横領は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "甥の両親は、東日本大震災で亡くなった。お金の大半は、死亡共済金、義援金、寄付金だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "おじは、店の開業や高級車に使った。裁判所には、うその報告をしていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "弁護人は、家庭裁判所がもっと早く調べていれば、被害は広がらなかったと主張した。",
-     "direction": "notCounted",
-     "courtNote": "おじがうそを続けていたので、軽くする理由にはしなかった"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 72,
-    "probationYears": null,
-    "display": "懲役6年"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "仙台地方裁判所",
-   "year": 2017,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87239.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "仙台地方裁判所",
-    "date": "2017-02-02",
-    "number": "平成28年（わ）第39号"
-   },
-   "why": "後見人は、子どもの財産を誠実に守る義務があります。おじは初めから口座や共済金があることを隠し、3年以上使い込みました。甥の将来のためのお金が失われ、人生に大きな悪い影響を与えたとして、同じような事件の中でもかなり重いとしました。一方で、震災に関係する事件だからといって、特別に重くはできないとしました。"
-  },
-  {
-   "id": "104",
-   "title": "自治会費の使い込み",
-   "headline": "団地の自治会の会計係が、自治会のお金約141万円を使い込み、働いていた店からも約139万円を盗んだ。",
-   "charge": "業務上横領、窃盗",
-   "chargeNote": "役目で預かっている物を自分の物にする罪と、人の物を盗む罪",
-   "lawRange": "業務上横領は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "会計係は、生活費や借金の返済、ホストクラブで遊ぶお金に使ったと話した。",
-     "direction": "unknown"
-    },
-    {
-     "text": "返したお金は、元夫が払った分を合わせても、約18万円だけだった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "会計係は罪を認めた。前科はなかった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 28,
-    "probationYears": null,
-    "display": "懲役2年4か月"
-   },
-   "prosecutorRequest": "懲役3年",
-   "court": "甲府地方裁判所",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93561.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "甲府地方裁判所",
-    "date": "2024-05-13",
-    "number": "令和6年（わ）第26号"
-   },
-   "why": "自治会の会計係や店員という立場を悪用し、繰り返し行ったとしました。被害のほとんどが弁償されていないことを重く見ました。店には保険金が支払われましたが、それは店が自分でかけていた保険なので、軽くする理由にはならないとしました。前科がなく、反省していることも考えに入れました。"
-  },
-  {
-   "id": "51",
-   "title": "1歳8か月の娘の死亡",
-   "headline": "親が、1歳8か月の娘の頭を強くたたくなどして、死なせた。もう1人の親は、暴行を止めなかった。",
-   "charge": "傷害致死",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "2人は以前から、娘に暴行を繰り返していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "2人は、娘の姉に責任を押し付けるようなことを言った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "2人は、身勝手な理由で、娘に必要な世話をしないこともあった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 120,
-    "probationYears": null,
-    "display": "懲役10年（一審と二審は懲役15年。止めなかった親は懲役8年）"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "最高裁",
-   "year": 2014,
-   "instance": "最高裁",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84339.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "最高裁判所",
-    "date": "2014-07-24",
-    "number": "平成25年（あ）第689号"
-   },
-   "why": "以前から暴行を繰り返し、1歳8か月の子の命を奪ったことは、重く見ました。ただ、一審と二審の懲役15年は、求刑の懲役10年を大きく超えていました。最高裁は、似た事件の刑より大幅に重くする具体的な理由が示されていないとして、刑を下げました。",
-   "help": "child"
-  },
-  {
-   "id": "67",
-   "title": "20歳の女性への襲撃",
-   "headline": "男が、20歳の女性をナイフで何度も刺し、大けがをさせた。",
-   "charge": "殺人未遂、銃刀法違反",
-   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪と、ナイフを持ち歩いた罪",
-   "lawRange": "殺人未遂は、死刑、無期懲役、5年以上の懲役の範囲から減らせる",
-   "facts": [
-    {
-     "text": "男は、芸能活動をしていた女性のファンだった。贈り物を送り返されて、恨んでいた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "傷は、主なものだけで34か所あった。女性は約107日入院し、判決の時もリハビリを続けていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男に前科はなかった。女性に200万円の弁償を申し出た。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 174,
-    "probationYears": null,
-    "display": "懲役14年6か月"
-   },
-   "prosecutorRequest": "懲役17年",
-   "court": "東京地方裁判所立川支部",
-   "year": 2017,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86712.pdf",
-    "known": "小金井ストーカー殺人未遂事件",
-    "wiki": "小金井ストーカー殺人未遂事件"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所立川支部",
-    "date": "2017-02-28",
-    "number": "平成28年（わ）第944号"
-   },
-   "why": "命に関わる所を何度も刺した、とても強い殺意があったとしました。ナイフを前もって買っていて、女性に落ち度はなく、動機に同情できる点もないとしました。前科がないことや、弁償を申し出たことなども考えに入れて、求刑より軽い刑にしました。",
-   "final": "本人が控訴を取り下げ、2017年3月に確定"
-  },
-  {
-   "id": "106",
-   "title": "報道機関での人質",
-   "headline": "男が、報道機関の支店に入り、受付の女性に包丁を突きつけて人質にした。",
-   "charge": "人質による強要など",
-   "chargeNote": "人質を取って、要求を通そうとする罪",
-   "lawRange": "人質による強要は、6か月以上10年以下の懲役",
-   "facts": [
-    {
-     "text": "男は、報道のしかたに文句を言うため、社長に会わせろと要求した。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男はギャンブルで多くの借金を抱え、生活を後悔していた。自分の考えを行動で示して、気持ちを晴らそうとした。",
-     "direction": "notCounted",
-     "courtNote": "身勝手な動機だとした"
-    },
-    {
-     "text": "男は約15分で取り押さえられた。前科はなく、今後は合法的な方法で意見を言うと話した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 24,
-    "probationYears": null,
-    "display": "懲役2年"
-   },
-   "prosecutorRequest": "懲役3年",
-   "court": "名古屋地方裁判所",
-   "year": 2003,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7598.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2003-11-11",
-    "number": "平成15年（わ）第2421号"
-   },
-   "why": "計画的で、女性の首に包丁を突きつけた危険な犯行だとしました。報道機関をねらい、暴力で自分の考えを通そうとしたことは、社会にとっても危険だとしました。すぐに取り押さえられたことや、反省していることを考えても、執行猶予を付けられる事件ではないとしました。"
-  },
-  {
-   "id": "121",
-   "title": "下校中の小学生の列",
-   "headline": "トラックが、下校中の小学生5人の列に突っ込んだ。2人が死亡し、3人が大けがをした。",
-   "charge": "危険運転致死傷",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役",
-   "facts": [
-    {
-     "text": "運転手は、配送の仕事の途中で酒を飲んでいた。運転しながら眠りこみ、電柱にぶつかっても、そのまま進んだ。",
-     "direction": "heavier"
-    },
-    {
-     "text": "小学生は、道の端を1列に並んで歩いていた。1人は頭に大けがをし、治療の先が見えない。",
-     "direction": "heavier"
-    },
-    {
-     "text": "運転手は、これまでにも交通違反を重ねていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 168,
-    "probationYears": null,
-    "display": "懲役14年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "千葉地方裁判所",
-   "year": 2022,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91083.pdf",
-    "known": "八街児童5人死傷事故",
-    "wiki": "八街児童5人死傷事故",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "千葉地方裁判所",
-    "date": "2022-03-25",
-    "number": "令和3年（わ）第1204号"
-   },
-   "why": "約6.4トンのトラックを、酒を飲んで運転する危険はとても高いとしました。小学生は逃げることもできず、2人の命が失われました。安全運転を心がけるべきプロの運転手だったことも、強く責める理由にしました。",
-   "final": "控訴がなく、2022年4月に確定"
-  },
-  {
-   "id": "107",
-   "title": "飛行機をめぐるうその電話",
-   "headline": "男が、空港に電話をかけ、これから出る飛行機で「危ないことが起こる」とうそを言って、航空会社の仕事を妨害した。",
-   "charge": "威力業務妨害",
-   "chargeNote": "人をおどすなどして、仕事を妨害する罪",
-   "lawRange": "3年以下の懲役か、50万円以下の罰金",
-   "facts": [
-    {
-     "text": "電話をしたのは、アメリカで同時多発テロが起きた約1か月後だった。航空会社は警戒を強めていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、知人のホステスに裏切られたと思い込んでいた。その人が乗る予定の飛行機だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、これほど大きな騒ぎになるとは思っていなかった。後悔していて、最近の前科はなかった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 16,
-    "probationYears": null,
-    "display": "懲役1年4か月"
-   },
-   "prosecutorRequest": "懲役2年",
-   "court": "名古屋地方裁判所",
-   "year": 2002,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7787.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2002-01-23",
-    "number": "平成13年（わ）第2553号"
-   },
-   "why": "テロのあとで警戒が強まっていたことを利用した、悪質な犯行だとしました。個人的な恨みのために、航空会社や乗客への影響を考えなかった動機は、身勝手だとしました。航空会社のほかにも大きな負担をかけ、弁償もしていませんでした。後悔して反省していることは、軽くする方に考えました。"
-  },
-  {
-   "id": "80",
-   "title": "海での28歳の妻の死亡",
-   "headline": "夫が、海で28歳の妻を溺れさせて殺害したとして、殺人の罪に問われた。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "夫は「事故だった」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "妻は海の中で押さえつけられたと認めた"
-    },
-    {
-     "text": "夫には交際相手がいて、その女性は妊娠していた。夫は妻に、新しい死亡保険をかけていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "夫は事件の前の日に、事故に見せかける方法をネットで調べていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 228,
-    "probationYears": null,
-    "display": "懲役19年"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "和歌山地方裁判所",
-   "year": 2021,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90225.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "和歌山地方裁判所",
-    "date": "2021-03-23",
-    "number": "平成30年（わ）第142号"
-   },
-   "why": "妻の胃から多くの砂が見つかったことなどから、事故ではなく、海の中で押さえつけられたと認めました。保険金を得る目的もあった、計画的で残酷な犯行だとしました。犯行を認めず、反省の態度がないことも考えに入れました。",
-   "final": "二審と最高裁も認め、2024年9月に確定"
-  },
-  {
-   "id": "109",
-   "title": "同級生の実家に置かれた爆弾",
-   "headline": "男が、手作りの爆弾を、高校時代の同級生の両親が住む家に置き、爆発させた。",
-   "charge": "爆発物取締罰則違反",
-   "chargeNote": "人や物を傷つける目的で、爆発物を作ったり、使ったりする罪",
-   "lawRange": "爆発物を使う罪は、死刑、無期懲役、7年以上の懲役",
-   "facts": [
-    {
-     "text": "男は、高校でいじめられて中退し、そのあと長く家に引きこもっていたと話した。復讐のためだった。",
-     "direction": "notCounted",
-     "courtNote": "深刻ないじめがあったとは認めなかった"
-    },
-    {
-     "text": "高校を中退してから、約16年がたっていた。同級生とは、その間まったく付き合いがなかった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は、ほかにも手作りの爆弾を7個持っていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 144,
-    "probationYears": null,
-    "display": "懲役12年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "福井地方裁判所",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7864.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福井地方裁判所",
-    "date": "2004-09-07",
-    "number": "平成15年（わ）第252号"
-   },
-   "why": "同級生の言動が、中退の原因の1つになったことはうかがえるとしました。ただ、深刻ないじめだったとは認めませんでした。もしいじめがあったとしても、約16年の間に自立する機会はいくらでもあったとして、復讐を理由に刑を軽くすることはしませんでした。"
-  },
-  {
-   "id": "68",
-   "title": "長女の監禁と死亡",
-   "headline": "両親が、長女を約10年間、家の敷地の狭い部屋に閉じ込めた。長女は33歳で死亡した。",
-   "charge": "監禁、保護責任者遺棄致死",
-   "chargeNote": "人を閉じ込める罪と、世話をする立場の人が必要な世話をせずに死なせる罪",
-   "lawRange": "保護責任者遺棄致死は、3年以上20年以下の懲役。監禁の罪と合わせて、上限は27年",
-   "facts": [
-    {
-     "text": "長女には、統合失調症などの診断があった。部屋は、初めは長女の症状に合わせる目的もあった。",
-     "direction": "unknown"
-    },
-    {
-     "text": "部屋は内側から開けられなかった。食事は1日1回で、冬の暖房は約10度に設定されていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "両親は、病院にほとんど見せず、役所にも相談していなかった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 156,
-    "probationYears": null,
-    "display": "懲役13年（父と母は、同じ刑）"
-   },
-   "prosecutorRequest": "懲役13年",
-   "court": "大阪地方裁判所",
-   "year": 2020,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89480.pdf",
-    "known": "寝屋川監禁死事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "大阪地方裁判所",
-    "date": "2020-03-12",
-    "number": "平成30年（わ）第124号"
-   },
-   "why": "約10年間も狭い所に閉じ込めたことは、人としての最低限の尊厳を否定する行為だとしました。心も体も弱りきっていたのに、治療を受けさせず、食事も1日1回だったことを重く見ました。前科がないことなども考えに入れたうえで、求刑どおりの刑にしました。",
-   "final": "二審と最高裁も認め、2021年10月に確定"
-  },
-  {
-   "id": "110",
-   "title": "島の山火事",
-   "headline": "男が、島の雑木林に火をつけた。火は燃え広がり、約31万平方メートルが焼けた。",
-   "charge": "森林法違反（森林放火）など",
-   "chargeNote": "他人の森林に火をつける罪など",
-   "lawRange": "他人の森林への放火は、2年以上の懲役。複数の罪をまとめて裁くと、上限は30年になる",
-   "facts": [
-    {
-     "text": "男は、日ごろから気持ちがふさいでいた。お堂で線香とマッチを見つけ、林に入って火をつけた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は火の勢いが怖くなって逃げた。家に帰りにくくなり、工場などで盗みを繰り返した。",
-     "direction": "heavier"
-    },
-    {
-     "text": "山火事が大きくなったあとも、嫌なことを忘れようとして、近くの山や工場にさらに火をつけた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 216,
-    "probationYears": null,
-    "display": "懲役18年"
-   },
-   "prosecutorRequest": "懲役25年",
-   "court": "松山地方裁判所",
-   "year": 2006,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-33361.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "松山地方裁判所",
-    "date": "2006-06-22",
-    "number": "平成17年（わ）第370号"
-   },
-   "why": "約31万平方メートルが焼けた、大規模な山火事でした。火が広がったのを知ったあとも、忘れるためにさらに火をつけ、盗みも続けていました。裁判所は、最初の放火の重大さを考えない行動だったとしました。"
-  },
-  {
-   "id": "115",
-   "title": "87歳の母の置き去り",
-   "headline": "息子が、自分で起き上がれない87歳の母を家に残してパチンコに出かけ、母は凍死した。",
-   "charge": "保護責任者遺棄致死",
-   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
-   "lawRange": "当時は、2年以上15年以下の懲役",
-   "facts": [
-    {
-     "text": "1月の寒い時だった。息子は、食べ物も暖房も用意しなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "息子は、母の入院の準備のために市からもらった3万円を、パチンコに使おうとした。",
-     "direction": "heavier"
-    },
-    {
-     "text": "息子は約7年間、十分ではなくても、1人で母の世話をしてきた。前科はなかった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役5年",
-   "court": "金沢地方裁判所",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7887.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "金沢地方裁判所",
-    "date": "2004-06-24",
-    "number": "平成16年（わ）第55号"
-   },
-   "why": "パチンコのために母を置き去りにした動機に、同情できる点は全くないとしました。母が弱っていて、寒さで命が危ないと十分に分かるのに、最低限の用意もしませんでした。1人で世話をしてきたことや、反省していることを考えても、執行猶予は付けられないとしました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36523.pdf"
   },
   {
    "id": "123",
-   "title": "時速146キロの車",
-   "headline": "一般道を時速約146キロで走っていた車が、道を横切ろうとしたタクシーに衝突した。4人が死亡し、1人が大けがをした。",
-   "charge": "過失運転致死傷",
-   "chargeNote": "運転の不注意で人を死なせたり、けがをさせたりする罪",
-   "lawRange": "7年以下の懲役か禁錮、または100万円以下の罰金",
+   "title": "高速度の運転と事故",
+   "headline": "一般道を時速約146キロで走った車がタクシーと衝突し、4人が死亡、1人が重傷を負った。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "道路の制限速度は、時速60キロだった。運転していた男は、前にもスピード違反で罰金を受けていた。",
-     "direction": "heavier"
+     "text": "法定最高速度は時速60キロで、片側3車線の直線道路だった。"
     },
     {
-     "text": "弁護人は、タクシーの安全確認も十分ではなかったと主張した。",
-     "direction": "notCounted",
-     "courtNote": "事故の原因は、男の異常な運転だけだとした"
+     "text": "タクシーは道路を横切っていた。"
     },
     {
-     "text": "検察官は、刑の重い「危険運転」の罪で裁くよう求めた。この罪になるかどうかが、裁判で争われた。",
-     "direction": "unknown"
+     "text": "危険運転の要件である、車の進行を制御するのが難しい速度に該当するかが争われた。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 84,
-    "probationYears": null,
-    "display": "懲役7年（一審も懲役7年。二審は一審の刑を認めた）"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役15年",
-   "court": "名古屋高等裁判所",
+   "real": "懲役7年",
+   "first": "",
+   "why": "二審はこの道路でその要件を満たすとは認めなかった。一方、相手車の動きも考慮してなお過失と結果は重大で、過失運転致死傷の当時の上限に当たる刑を維持した。",
+   "charge": "危険運転致死傷か、過失運転致死傷",
+   "chargeNote": "特に危険な運転か、不注意な運転で、人を死なせたり、けがをさせたりする罪",
+   "lawRange": "危険運転致死は1年以上20年以下の懲役。過失運転致死傷は7年以下の懲役か禁錮、または100万円以下の罰金",
+   "final": "二審の判決が確定",
+   "request": "危険運転なら懲役15年、過失運転なら懲役7年",
    "year": 2021,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90118.pdf",
-    "known": "津市のタクシー死傷事故",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "名古屋高等裁判所",
     "date": "2021-02-12",
     "number": "令和2年（う）第195号"
    },
-   "why": "裁判所は、検察官が求めた「危険運転」の罪を認めず、不注意で人を死なせた罪（過失運転致死傷）にしました。車がまっすぐ走れていて、法律の「制御が難しい速さ」に当てはまるかや、男にその自覚があったかが争われたためです。そのうえで、過失の罪で選べる一番重い懲役7年にしました。",
-   "final": "二審で確定。2026年に、危険運転に速度などの数字の基準を入れる法律の改正が成立した",
-   "requestSource": "報道"
-  },
-  {
-   "id": "56",
-   "title": "学生団体の性的暴行",
-   "headline": "学生たちの団体の代表が、酒に酔わせた女性3人に、仲間と一緒に性的暴行をした。",
-   "charge": "準強姦（当時の罪名）",
-   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
-   "lawRange": "当時の準強姦は、2年以上15年以下の懲役。複数の罪をまとめて裁くと、上限は20年になる",
-   "facts": [
-    {
-     "text": "この団体では、強い酒を飲ませる役や、見張りの役などを、仲間で分担していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "代表は「指示も計画もしていない」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "代表が中心になっていたと認めた"
-    },
-    {
-     "text": "代表に前科はなかった。父親は、被害者への償いに力を尽くすと話した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 168,
-    "probationYears": null,
-    "display": "懲役14年"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "東京地裁",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-5530.pdf",
-    "known": "スーパーフリー事件",
-    "wiki": "スーパーフリー事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所",
-    "date": "2004-11-02",
-    "number": "平成15年合（わ）第275号など"
-   },
-   "requestSource": "https://kazz.exblog.jp/1260194/（共同通信の記事の転載）",
-   "why": "代表が中心になって、組織的で計画的な犯行を繰り返したと認めました。被害が重大で、本当に反省しているかにも、重大な疑いがあるとしました。謝罪の言葉を述べたこと、前科がないことなども考えに入れて、求刑より1年短い刑にしました。",
-   "help": "sexual",
-   "final": "二審と最高裁も認め、2005年11月に確定"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90118.pdf"
   },
   {
    "id": "122",
-   "title": "100人への現金",
-   "headline": "現職の国会議員が、妻を選挙で当選させるため、地元の政治家など100人に、合わせて約2870万円を配った。",
-   "charge": "公職選挙法違反（買収）",
-   "chargeNote": "選挙で当選させるために、お金を配る罪",
-   "lawRange": "選挙運動の中心だった人の買収は、4年以下の懲役か禁錮、または100万円以下の罰金",
+   "title": "選挙と現金の配布",
+   "headline": "国会議員が選挙に関連して100人に金銭を渡した。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "受け取りを断る人に何度も迫ったり、無理やり受け取らせたりしたこともあった。",
-     "direction": "heavier"
+     "text": "総額は約2870万円で、渡す相手や額の決定に本人が関わった。"
     },
     {
-     "text": "議員は事件のあと、証拠を消していた。",
-     "direction": "heavier"
+     "text": "受け取りを断った人に繰り返し働きかけた例もあった。"
     },
     {
-     "text": "議員は初めは無罪を主張したが、裁判の途中で、ほとんどを認めた。",
-     "direction": "lighter"
+     "text": "弁護側は、相手によっては選挙以外の正当な目的もあったと主張した。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 36,
-    "probationYears": null,
-    "display": "懲役3年（ほかに、130万円の追徴）"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役4年",
-   "court": "東京地方裁判所",
+   "real": "懲役3年",
+   "first": "ほかに、追徴130万円。",
+   "why": "裁判所は、他の目的があっても候補者を当選させる目的があったと認めた。規模の大きさと選挙の公正を損なったことを特に重視した。",
+   "charge": "公職選挙法違反（買収）",
+   "chargeNote": "選挙で当選させるために、お金を渡すなどの罪",
+   "lawRange": "選挙運動の中心だった人の買収は、4年以下の懲役か禁錮、または100万円以下の罰金",
+   "final": "本人が控訴を取り下げ、2021年10月に確定",
+   "request": "懲役4年と、150万円の追徴",
    "year": 2021,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90558.pdf",
-    "known": "2019年の参議院選挙の買収事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "東京地方裁判所",
     "date": "2021-06-18",
-    "number": "令和2年（特わ）第1573号"
+    "number": "令和2年特（わ）第1573号"
    },
-   "why": "民主主義の土台である選挙の公平さを、著しく傷つけたとしました。だれにいくら渡すかを決め、大半を自分で配っていました。人数も金額も多く、同じような事件の中でも際立って重いとしました。罪をほとんど認めたことを考えても、刑務所に入る刑が必要だとしました。",
-   "final": "本人が控訴を取り下げ、2021年10月に確定"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90558.pdf"
   },
   {
-   "id": "69",
-   "title": "難病の女性と、77歳の男性の殺害",
-   "headline": "医師が、難病の51歳の女性を、本人に頼まれて殺害した。77歳の男性を殺害した罪にも問われた。",
-   "charge": "殺人、嘱託殺人、有印公文書偽造",
-   "chargeNote": "嘱託殺人は、本人に頼まれて人を殺害する罪",
-   "lawRange": "殺人は、死刑、無期懲役、5年以上の懲役。嘱託殺人は、6か月以上7年以下の懲役か禁錮。まとめて裁くと、年数の上限は30年",
+   "id": "41",
+   "title": "人を助けるための行為",
+   "headline": "通行人が人を助けようと介入し、蹴られた人が亡くなった。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "女性は、体を動かせなくなるALSという病気で、苦しんでいた。医師とは、SNSでやりとりをしていた。",
-     "direction": "lighter"
+     "text": "被告人は、酔った知人をなだめている人を、暴力を振るっていると誤解した。"
     },
     {
-     "text": "医師が女性に会ったのは、その日が初めてだった。会っていた時間は約15分で、130万円を受け取っていた。",
-     "direction": "heavier"
+     "text": "相手が身を守るために手を上げたとき、被告人は殴られると思った。"
     },
     {
-     "text": "77歳の男性は、仲間の父だった。医師は仲間と計画を立て、うその死亡診断書を使った。",
-     "direction": "heavier"
+     "text": "被告人は格闘技の経験があり、相手は素手だった。"
+    }
+   ],
+   "answer": {
+    "kind": "suspended",
+    "months": 18,
+    "probationYears": 3
+   },
+   "real": "懲役1年6か月、執行猶予3年",
+   "first": "",
+   "why": "二審は、ほかの防ぎ方もあり、顔を蹴ったのは防衛の範囲を超えたとして一審の無罪を覆した。善意の介入だったことなどを考慮し、刑の執行を猶予した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "lawRange": "当時の傷害致死は、2年以上15年以下の懲役。事情によって軽くできる",
+   "final": "最高裁も二審の判断を認めて上告を退け、二審の刑が確定",
+   "year": 1984,
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "1984-11-22",
+    "number": "昭和59年（う）第445号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-20342.pdf"
+  },
+  {
+   "id": "138",
+   "title": "荷物の受け取りと共犯",
+   "headline": "詐欺の電話が見破られた後に、荷物の受取役を引き受けた人が裁かれた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "電話をしたのは別の人物だった。"
+    },
+    {
+     "text": "電話を受けた人は警察に相談し、だまされたふりをして現金の入っていない箱を送った。"
+    },
+    {
+     "text": "受取役は発覚を知らず、詐欺のお金かもしれないと思いながら荷物を受け取った。"
+    }
+   ],
+   "answer": {
+    "kind": "suspended",
+    "months": 36,
+    "probationYears": 5
+   },
+   "real": "懲役3年、執行猶予5年",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "最高裁は、電話と受け取りが最初から一体として計画されたと判断した。一審は無罪だったが、詐欺未遂の共犯とした二審の有罪判決を維持した。",
+   "charge": "詐欺未遂",
+   "chargeNote": "人をだましてお金などを取ろうとして、取れなかった時の罪",
+   "lawRange": "詐欺は10年以下の懲役。未遂の場合は、刑を軽くできる",
+   "final": "最高裁が上告を退け、二審の刑が確定",
+   "request": "懲役3年",
+   "year": 2017,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2017-12-11",
+    "number": "平成29年（あ）第1079号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87302.pdf"
+  },
+  {
+   "id": "139",
+   "title": "看板の設置を止めた行為",
+   "headline": "建物への立ち入りを禁じる看板を付けようとした人を押し、転倒させたとして起訴された。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "建物の権利をめぐる争いがあり、看板は何度も取り付けられていた。"
+    },
+    {
+     "text": "被告人は取り付けを防ぐため、相手を両手で約10回押した。"
+    },
+    {
+     "text": "転倒は押された力だけが原因とは限らないと判断された。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "",
+   "why": "最高裁は、建物に関する権利などを守るための行為で、力の程度も軽く、必要な範囲を超えていないとして正当防衛を認めた。",
+   "charge": "傷害",
+   "chargeNote": "人にけがをさせる罪",
+   "lawRange": "傷害は15年以下の懲役か、50万円以下の罰金。暴行は2年以下の懲役か、30万円以下の罰金、拘留、科料。科料は、1万円未満のお金を払う刑",
+   "final": "最高裁で無罪が確定",
+   "year": 2009,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2009-07-16",
+    "number": "平成20年（あ）第1870号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-37833.pdf"
+  },
+  {
+   "id": "140",
+   "title": "施設の利用と告知",
+   "headline": "施設が利用を断っている団体に属すると申告せずに利用したことが、詐欺に当たるか争われた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "ゴルフ場には暴力団関係者の利用を断る規則と掲示があった。"
+    },
+    {
+     "text": "利用者は申込書の氏名などを正しく記入した。"
+    },
+    {
+     "text": "所属を尋ねる欄や確認する手続はなく、利用料も支払われた。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "",
+   "why": "最高裁は、この受付方法で申込みをしただけでは、対象の団体に属さないと示したことにはならないと判断した。一・二審を破棄し、犯罪の証明が十分でないとした。",
+   "charge": "詐欺",
+   "chargeNote": "人をだまして、お金や利益を受け取る罪",
+   "lawRange": "詐欺は10年以下の懲役",
+   "final": "最高裁で無罪が確定",
+   "year": 2014,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2014-03-28",
+    "number": "平成25年（あ）第911号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84156.pdf"
+  },
+  {
+   "id": "141",
+   "title": "航空管制の指示と事故",
+   "headline": "旅客機2機が異常接近し、57人が負傷した。便名を言い間違えた訓練中の管制官の責任を考える。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "指導役の管制官も間違いに気づかなかった。"
+    },
+    {
+     "text": "機長は衝突防止装置が上昇を指示した後も、管制の指示に沿って降下を続けた。"
+    },
+    {
+     "text": "当時、矛盾する指示の優先順位が十分に徹底されていなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "suspended",
+    "months": 12,
+    "probationYears": 3
+   },
+   "real": "禁錮1年、執行猶予3年",
+   "first": "訓練中の管制官の刑です。最高裁は上告を棄却しました。",
+   "why": "最高裁の多数意見は、誤った指示が機長の判断に影響し、負傷も予見できたとして二審の有罪を支持した。予見可能性などについて反対意見があった。",
+   "charge": "業務上過失傷害",
+   "chargeNote": "仕事に必要な注意を怠って、人にけがをさせる罪",
+   "lawRange": "当時は、5年以下の懲役か禁錮、または罰金。禁錮は、刑務所に入り、作業の義務がない刑",
+   "final": "最高裁が上告を退け、二審の刑が確定",
+   "year": 2010,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2010-10-26",
+    "number": "平成20年（あ）第920号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80801.pdf"
+  },
+  {
+   "id": "06",
+   "title": "介護施設での死亡",
+   "headline": "高齢者施設で、入居者が別の入居者を刺して死亡させた。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "二人の折り合いは悪く、被告人は不満を募らせていた。"
+    },
+    {
+     "text": "当日のやり取りがきっかけで、計画性は認められなかった。"
+    },
+    {
+     "text": "前科はなく、法廷で反省と謝罪の気持ちを述べた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null
+   },
+   "real": "懲役10年",
+   "first": "",
+   "why": "裁判所は、暮らしの場で命を奪った結果を重く見た。衝動的な犯行だったことや本人の年齢、反省も考慮した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役15年",
+   "year": 2005,
+   "record": {
+    "court": "甲府地方裁判所",
+    "date": "2005-09-22",
+    "number": "平成17年（わ）第197号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6423.pdf"
+  },
+  {
+   "id": "130",
+   "title": "子どもの誘拐",
+   "headline": "小学生が連れ去られ、家族に身代金が要求された。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は事業資金と借金の返済に困っていた。"
+    },
+    {
+     "text": "数日間にわたり対象を探し、子どもをだまして連れ出した。"
+    },
+    {
+     "text": "家族に500万円を要求し、子どもは約21時間家族と離された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "",
+   "why": "裁判所は、金銭目的で子どもと家族に与えた不安を重視した。一方、計画は綿密とまではいえず、子どもが無事に救出されたことや反省も考慮した。",
+   "charge": "身の代金拐取、拐取者身の代金要求",
+   "chargeNote": "お金を要求する目的で人を連れ去る罪",
+   "request": "懲役10年",
+   "year": 2002,
+   "record": {
+    "court": "神戸地方裁判所",
+    "date": "2002-06-24",
+    "number": "平成13年（わ）第1420号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7180.pdf"
+  },
+  {
+   "id": "88",
+   "title": "親子の間で失われた命",
+   "headline": "父親が、同居する成人の子を殺害した。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "父親は長年、子の日常生活を介助していた。"
+    },
+    {
+     "text": "裁判所は、犯行時に判断や行動を制御する能力が大きく低下した心神耗弱の状態だったと認めた。"
+    },
+    {
+     "text": "父親は自首し、犯行を認めて反省を示した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 42,
+    "probationYears": null
+   },
+   "real": "懲役3年6か月",
+   "first": "",
+   "why": "無抵抗の子の命を奪った行為には強い殺意が表れ、実刑が必要とされた。一方、介助を続けてきた経緯や自首も刑期に反映された。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役8年",
+   "year": 2019,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2019-09-13",
+    "number": "平成30年（わ）第142号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89174.pdf"
+  },
+  {
+   "id": "65",
+   "title": "高速道路上での停止と後続車の事故",
+   "headline": "高速道路で妨害を受けた車が停止し、後続のトラックに追突された。妨害した運転者の責任を考える。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "差戻し後の二審",
+   "sk": "remand",
+   "facts": [
+    {
+     "text": "裁判所は、前に入って減速するなどの妨害が4回繰り返されたと認めた。"
+    },
+    {
+     "text": "追突で大人2人が亡くなり、子ども2人が負傷した。"
+    },
+    {
+     "text": "トラックの運転者にも車間距離などに関する違反があった。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 216,
-    "probationYears": null,
-    "display": "懲役18年"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役23年",
-   "court": "京都地方裁判所",
+   "real": "懲役18年",
+   "first": "",
+   "why": "二審は、追突が高速道路上で停止を強いる行為が生んだ危険の現れだと判断した。後続車の違反も因果関係を断ち切らないとして、他の罪も含む判決を維持した。",
+   "charge": "危険運転致死傷など",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役18年",
    "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92835.pdf",
-    "known": "ALS患者嘱託殺人事件"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "京都地方裁判所",
-    "date": "2024-03-05",
-    "number": "令和2年（わ）第773号"
-   },
-   "why": "男性の殺害だけでも、懲役15年を下らないとしました。女性については、診察も意思の確認も不十分なまま、約15分で殺害していて、お金のためだったとしました。「死を選ぶ権利がある」という主張は、憲法からは導けないとして認めませんでした。",
-   "final": "二審と最高裁も認め、2025年6月に確定",
-   "help": "wish"
-  },
-  {
-   "id": "53",
-   "title": "生後2か月の子の死亡",
-   "headline": "父が、生後2か月の子を激しく揺さぶって、死なせた。",
-   "charge": "傷害致死",
-   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
-   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "夜泣きが続き、子の母は体調を崩していた。父は、育児と仕事のストレスを抱えていた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "父は、親族に助けを頼むなど、ほかの方法を真剣に考えなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "父は、すぐに救命の手当てをした。罪を認め、後悔していると話した。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 60,
-    "probationYears": null,
-    "display": "懲役5年"
-   },
-   "prosecutorRequest": "懲役10年",
-   "court": "福岡地裁",
-   "year": 2019,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88773.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2019-05-15",
-    "number": "平成30年（わ）第833号"
-   },
-   "why": "首もすわらない子を激しく揺さぶり、ほかの方法を真剣に考えなかったことを重く見ました。一方で、愛情をもって育児に関わり、繰り返し虐待していた事件とは違うこと、すぐに救命の手当てをしたことから、求刑より軽い刑にしました。",
-   "help": "child"
-  },
-  {
-   "id": "101",
-   "title": "睡眠薬入りのチョコレート",
-   "headline": "女が、出会い系サイトで知り合った男性に睡眠薬入りのチョコレートを食べさせ、眠っている間にクレジットカードを盗んだ。",
-   "charge": "昏酔強盗、詐欺",
-   "chargeNote": "人を薬などで眠らせて物を盗む罪と、人をだます罪",
-   "lawRange": "昏酔強盗は、強盗と同じ5年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "女は、約2週間で4回、同じやり方をした。盗んだカードは9枚だった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "女には、心の病気や摂食障害があったと、医師が述べた。",
-     "direction": "lighter"
-    },
-    {
-     "text": "4人の男性全員に弁償し、示談が成立した。3人は、女を許すと言った。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
-   },
-   "prosecutorRequest": "懲役7年",
-   "court": "仙台地方裁判所",
-   "year": 2016,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86511.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "仙台地方裁判所",
-    "date": "2016-12-15",
-    "number": "平成27年（わ）第394号"
-   },
-   "why": "前もって薬入りのチョコレートを作り、居酒屋で食べさせるという、計画的でずるいやり方だったとしました。薬は体に害を与える危険があり、まねされやすいことも重く見ました。病気が、判断する力に大きく影響したとは認めませんでした。弁償が済み、3人が許していることは、軽くする方に考えました。"
-  },
-  {
-   "id": "21",
-   "title": "82歳の知人への暴行",
-   "headline": "被告人が、路上に倒れた82歳の知人の頭や胸を、安全靴で20回以上蹴った。",
-   "charge": "殺人未遂（起訴された罪）",
-   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
-   "lawRange": "殺人未遂は、殺人と同じ幅から減らせる。殺意がなかったと判断されると、もっと軽い傷害罪になる",
-   "facts": [
-    {
-     "text": "知人は、仕事を手伝うなど、ふだんから被告人の世話をしていた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "被告人は酔って、知人の家の玄関ドアを約20分間蹴り続けた。知人に一撃を受けて、激しく怒った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "知人のけがは、約2週間の安静で治る程度だった。被告人は知人に20万円を払い、謝った。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 18,
-    "probationYears": null,
-    "display": "懲役1年6か月"
-   },
-   "prosecutorRequest": "懲役6年",
-   "court": "福岡地裁",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8126.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2004-10-18",
-    "number": "平成16年（わ）第257号"
-   },
-   "why": "殺意があったとは言い切れないとして、殺人未遂ではなく、傷害の罪にしました。抵抗しない高齢の人を何度も蹴ったことは命に関わる危険があり、暴行などの前科も多いとしました。20万円を払って謝罪したことも、考えに入れました。"
-  },
-  {
-   "id": "135",
-   "title": "パトカーから逃げた車",
-   "headline": "パトカーに追われた男の車が、時速約160キロで赤信号の交差点に入り、別の車に衝突した。1人が死亡し、4人がけがをした。",
-   "charge": "危険運転致死傷、道路交通法違反、詐欺",
-   "chargeNote": "危険な運転で人を死なせたり、けがをさせたりする罪と、助けずに逃げる罪、人をだます罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役。複数の罪をまとめて裁くと、上限は30年になる",
-   "facts": [
-    {
-     "text": "男は酒を飲んでいた。助けも呼ばずに、そのまま逃げた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は、警察官のふりをしてお年寄り3人から約3600万円をだまし取った詐欺にも、関わっていた。それが見つかるのも恐れていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "詐欺での男の役割は、お金を受け取る人を紹介することだった。受け取った報酬は、約30万円だった。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 204,
-    "probationYears": null,
-    "display": "懲役17年"
-   },
-   "prosecutorRequest": "懲役20年",
-   "court": "東京地方裁判所",
-   "year": 2017,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87305.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所",
-    "date": "2017-10-17",
-    "number": "平成28年（合わ）第94号"
-   },
-   "why": "交通ルールを全く無視した、危険きわまりない運転だとしました。青信号で進んでいた人には、何の落ち度もありませんでした。詐欺でも、なくてはならない役割をしたとしました。恵まれない生い立ちがあったとしても、責任を大きく減らすものではないとしました。"
-  },
-  {
-   "id": "111",
-   "title": "弁護士への嫌がらせ",
-   "headline": "男が、弁護士に嫌がらせをする集まりで目立とうとして、大学に爆破予告を送り、他人の名前で書類を作るなどした。",
-   "charge": "威力業務妨害、著作権法違反、窃盗など",
-   "chargeNote": "仕事を妨害する罪、人の作品を無断で使う罪、人の物を盗む罪など",
-   "lawRange": "窃盗と著作権法違反は、どちらも10年以下の懲役など。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "男は、ネットで知り合った匿名の人たちの集まりに入っていた。だれもしていないことをして、認められたいと考えた。",
-     "direction": "unknown"
-    },
-    {
-     "text": "男は、アニメなど109作品の動画を違法にアップロードした。他人のカードでDVDも買い、盗んでいた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "爆破予告を送る作業をしたのは仲間だった。男に前科はなく、反省していた。",
-     "direction": "lighter"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 36,
-    "probationYears": null,
-    "display": "懲役3年"
-   },
-   "prosecutorRequest": "懲役5年",
-   "court": "東京地方裁判所",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93545.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "東京地方裁判所",
-    "date": "2024-06-13",
-    "number": "令和5年（刑わ）第1462号"
-   },
-   "why": "集まりの中で認められたいという身勝手な動機で、次々と罪を重ねたとしました。爆破予告は、男が言い出し、大学のFAX番号も集めていたので、重要な役割をしたとしました。学生を帰らせるなど、大学に大きな影響が出ました。罪を認めて反省していることや、前科がないことも考えに入れました。"
-  },
-  {
-   "id": "112",
-   "title": "無言電話1212回",
-   "headline": "交際相手とほかの女性の仲を疑った人が、その女性の夫の会社に、1212回の無言電話をかけるなどした。",
-   "charge": "脅迫、業務妨害、名誉毀損など",
-   "chargeNote": "人をおどす罪、仕事を妨害する罪、人の評判を傷つける罪など",
-   "lawRange": "名誉毀損と業務妨害は、どちらも3年以下の懲役か、50万円以下の罰金",
-   "facts": [
-    {
-     "text": "家の鍵穴に3回接着剤を入れ、車のタイヤを4本ともパンクさせた。「殺してやる」というメールも送った。",
-     "direction": "heavier"
-    },
-    {
-     "text": "女性の子どもが通う小学校で、悪口を書いた紙をまいた。子どもの名前も書いてあった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "この人は、前に学校の先生をしていた。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 24,
-    "probationYears": null,
-    "display": "懲役2年"
-   },
-   "prosecutorRequest": "懲役3年",
-   "court": "福岡地方裁判所",
-   "year": 2001,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8217.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2001-12-19",
-    "number": "平成13年（わ）第184号"
-   },
-   "why": "家、車、学校、夫の会社と、家族の生活のあらゆる場所をねらった、とても陰湿でしつこい犯行だとしました。特に、先生をしていたのに、子どもたちへの悪い影響を考えず、小学校で紙をまいたことを重く見ました。"
-  },
-  {
-   "id": "78",
-   "title": "5歳の男の子の死亡",
-   "headline": "女が、知り合いの母親と一緒に、その5歳の息子に十分な食事を与えず、死なせた。",
-   "charge": "保護責任者遺棄致死、詐欺、窃盗",
-   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪、人をだましてお金を受け取る罪、物を盗む罪",
-   "lawRange": "保護責任者遺棄致死は、3年以上20年以下の懲役。複数の罪をまとめて裁くと、上限は30年になる",
-   "facts": [
-    {
-     "text": "女は母親の「ママ友」だった。うそを重ねて母親を孤立させ、198万円余りを取っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "女は家族ではなく、男の子を育てる立場ではなかった。",
-     "direction": "notCounted",
-     "courtNote": "中心になっていたことを重く見て、刑を軽くする理由にしなかった"
-    },
-    {
-     "text": "女は「母親に頼まれて、演技をしただけだ」と主張した。",
-     "direction": "notCounted",
-     "courtNote": "不自然で、信用できないとした"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 180,
-    "probationYears": null,
-    "display": "懲役15年（母親は別の裁判で、懲役5年）"
-   },
-   "prosecutorRequest": "懲役15年",
-   "court": "福岡地方裁判所",
-   "year": 2022,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92340.pdf",
-    "known": "篠栗男児餓死事件",
-    "wiki": "篠栗男児餓死事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "福岡地方裁判所",
-    "date": "2022-09-21",
-    "number": "令和3年（わ）第299号"
-   },
-   "why": "うそと支配で母親を孤立させ、食事を与えない状態を、中心になって作ったとしました。長い間飢えさせたことは、あまりにも残酷だとしました。反省もしておらず、同情できる点は全くないとして、求刑どおりの刑にしました。",
-   "final": "二審も認め、2023年3月に確定",
-   "help": "child"
-  },
-  {
-   "id": "72",
-   "title": "38歳の妻の死亡",
-   "headline": "夫が、自宅で38歳の妻の首を圧迫して殺害したとして、殺人の罪に問われた。",
-   "charge": "殺人",
-   "chargeNote": "殺意をもって人を死亡させる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "夫は「妻は自殺した」と話し、無罪を主張した。",
-     "direction": "notCounted",
-     "courtNote": "夫の話は不自然で、信用できないとした"
-    },
-    {
-     "text": "寝室のマットレスに、妻のだ液がまじった血の跡などが残っていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "最高裁は一度、調べ方が足りないとして、二審をやり直させた。",
-     "direction": "unknown"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 132,
-    "probationYears": null,
-    "display": "懲役11年（一審も懲役11年。やり直したあとの二審でも変わらなかった）"
-   },
-   "prosecutorRequest": "不明",
-   "court": "東京高等裁判所",
-   "year": 2024,
-   "instance": "やり直しの二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93305.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "東京高等裁判所",
-    "date": "2024-07-18",
-    "number": "令和4年（う）第1834号"
+    "date": "2024-02-26",
+    "number": "令和4年（う）第1046号"
    },
-   "why": "寝室に残った跡などから、夫が寝室で妻の首を圧迫したと認めました。自殺だったという夫の話は、救急隊にそのことを説明していないなど、不自然だとしました。そのため、一審の有罪の判断を支持し、懲役11年のままにしました。",
-   "final": "2025年3月に、最高裁が認めて確定"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92838.pdf"
   },
   {
-   "id": "116",
-   "title": "カナダから届いた郵便",
-   "headline": "被告人は、覚醒剤約2キロが入ったカナダからの郵便物を、日本で受け取る役をした。",
-   "charge": "覚醒剤取締法違反、関税法違反",
-   "chargeNote": "利益のために、覚醒剤を日本に持ち込む罪",
-   "lawRange": "無期懲役、または3年以上の懲役。1000万円以下の罰金を一緒に科すこともできる",
+   "id": "83",
+   "title": "不正な送金",
+   "headline": "会社の資金約168億円が、正規の取引を装って送金された。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "被告人は、仲間の指示に従う立場だった。計画を立てた人は、別にいた。",
-     "direction": "unknown"
+     "text": "被告人は資金の清算業務を担当し、送金の仕組みを知っていた。"
     },
     {
-     "text": "被告人は、違法な薬物かもしれないと強く感じていた。それでも、報酬がほしくて引き受けた。",
-     "direction": "heavier"
+     "text": "半年以上かけて準備し、資金を暗号資産に換えて管理した。"
     },
     {
-     "text": "被告人は事実を認めた。母が監督すると約束した。",
-     "direction": "lighter"
+     "text": "事件の発覚後、最終的には被害額を上回る金額が返還された。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 108,
-    "probationYears": null,
-    "display": "懲役9年（ほかに、罰金300万円）"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役10年と、罰金300万円",
-   "court": "札幌地方裁判所",
-   "year": 2019,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88966.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
+   "real": "懲役9年",
+   "first": "",
+   "why": "裁判所は巨額の被害と職務上の立場の悪用を重視した。刑事責任の追及を避けようとした経緯を指摘しつつ、返還の結果も考慮した。",
+   "charge": "詐欺、組織的犯罪処罰法違反",
+   "chargeNote": "人をだましてお金を受け取る罪と、犯罪で得たお金を隠す罪",
+   "request": "懲役10年",
+   "year": 2022,
    "record": {
-    "court": "札幌地方裁判所",
-    "date": "2019-09-20",
-    "number": "令和元年（わ）第333号"
+    "court": "東京地方裁判所",
+    "date": "2022-11-18",
+    "number": "令和3年刑（わ）第3188号"
    },
-   "why": "約2キロという大量の覚醒剤が、日本で広まる危険が大きかったとしました。指示に従う立場でも、受け取る役はなくてはならないものだとしました。薬物の密輸を防ぐため、厳しく罰する必要があるとも述べています。罰金300万円も命じました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91975.pdf"
   },
   {
-   "id": "54",
-   "title": "酔った女性への性的暴行",
-   "headline": "男が、飲食店で酒に酔い、眠り込んだ女性に、性的暴行をした。",
-   "charge": "準強姦（当時の罪名）",
-   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
-   "lawRange": "当時の準強姦は、3年以上20年以下の懲役",
+   "id": "64",
+   "title": "親子関係と刑の見直し",
+   "headline": "成人した娘が母親を殺害し、遺体を損壊して遺棄した。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "男は「女性が抵抗できない状態だとは、思わなかった」と話した。",
-     "direction": "notCounted",
-     "courtNote": "眠り込んでいるのを直接見ていたので、分かっていたことは明らかだとした"
+     "text": "進路をめぐる親子の対立が長く続いていた。"
     },
     {
-     "text": "女性が酒に酔って抵抗できない状態だったことは、一審も認めた。",
-     "direction": "heavier"
+     "text": "一審は娘の刑事責任を認め、懲役15年とした。"
     },
     {
-     "text": "二審で裁判官たちが改めて質問した時、男は答えなかった。",
-     "direction": "unknown"
+     "text": "娘は二審で殺害を認め、事件に至る経緯を語った。"
     }
    ],
    "answer": {
     "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年（一審は無罪。二審で懲役4年になり、最高裁も認めた）"
+    "months": 120,
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役4年",
-   "court": "最高裁",
+   "real": "懲役10年",
+   "first": "",
+   "why": "二審は、殺害という選択は短絡的だとした一方、心理的に追い詰められた経緯を一審が十分に考慮していないと判断した。更生への支援も踏まえて刑を軽くした。",
+   "charge": "殺人、死体損壊、死体遺棄",
+   "chargeNote": "殺意をもって人を死亡させる罪と、遺体を傷つけて捨てる罪",
    "year": 2021,
-   "instance": "最高裁",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90293.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
-    "court": "最高裁判所",
-    "date": "2021-05-12",
-    "number": "令和2年（あ）第343号"
+    "court": "大阪高等裁判所",
+    "date": "2021-01-26",
+    "number": "令和2年（う）第447号"
    },
-   "requestSource": "http://jin115.com/archives/52250502.html（当時の報道の転載）",
-   "why": "男は「抵抗できない状態だとは思わなかった」と話しました。女性が眠り込んでいるのを直接見ていたので、分かっていたことは明らかだとして、有罪を認めました。",
-   "help": "sexual"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90018.pdf"
   },
   {
-   "id": "117",
-   "title": "床下に隠された母",
-   "headline": "子が、亡くなった93歳の母の遺体を家の床下に隠し、母の年金を受け取り続けた。",
-   "charge": "死体遺棄、詐欺",
-   "chargeNote": "遺体を隠したり捨てたりする罪と、人をだましてお金を受け取る罪",
-   "lawRange": "死体遺棄は3年以下の懲役。詐欺は10年以下の懲役",
+   "id": "120",
+   "title": "演説会場での爆発",
+   "headline": "選挙の演説会場で、首相の近くに投げ込まれた爆発物が爆発した。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "子は、母の年金に頼って暮らしていた。死亡を届けると、生活できなくなると考えた。",
-     "direction": "unknown"
+     "text": "被告人は自分の訴えに世間の注目を集めようと計画した。"
     },
     {
-     "text": "子は、生きていた時の母を、熱心に介護していたようだった。",
-     "direction": "lighter"
+     "text": "投げた先の近くには複数の人がいた。"
     },
     {
-     "text": "子は別の罪で、執行猶予の期間中だった。だまし取った年金は、約53万円だった。",
-     "direction": "heavier"
+     "text": "2人が軽傷を負い、ほかの参加者も恐怖を感じた。"
     }
    ],
    "answer": {
     "kind": "prison",
-    "months": 18,
-    "probationYears": null,
-    "display": "懲役1年6か月"
+    "months": 120,
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役2年6か月",
-   "court": "大分地方裁判所",
+   "real": "懲役10年",
+   "first": "",
+   "why": "裁判所は、人が死亡する可能性を認識しながら実行したと認めた。人が集まる場での危険を重く見て、殺人未遂などを合わせて刑を決めた。",
+   "charge": "殺人未遂、爆発物取締罰則違反、公職選挙法違反など",
+   "chargeNote": "殺意をもって人を死亡させようとした罪、爆発物を使う罪、選挙を妨害する罪など",
+   "request": "懲役15年",
    "year": 2025,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94709.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
-    "court": "大分地方裁判所",
-    "date": "2025-09-05",
-    "number": "令和7年（わ）第138号"
+    "court": "和歌山地方裁判所",
+    "date": "2025-02-19",
+    "number": "令和5年（わ）第285号"
    },
-   "why": "年金をもらい続けるために遺体を隠したことを、強く責めました。シートやブロックで隠すなど手が込んでいて、執行猶予の期間中だったことも重いとしました。一方で、罪を認めて反省していることと、母を熱心に介護していた様子があることを考えに入れました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93858.pdf"
   },
   {
-   "id": "126",
-   "title": "駅前での元交際相手の殺害",
-   "headline": "男が、駅の近くの路上で、38歳の元交際相手を包丁で刺して殺害した。",
-   "charge": "殺人、ストーカー規制法違反、傷害など",
-   "chargeNote": "殺意をもって人を死亡させる罪と、つきまとう罪など",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "id": "23",
+   "title": "寺院での火災",
+   "headline": "修行中の僧が、人が暮らしている寺に放火した。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "男は、女性に近づいてはいけないという命令を、警察から受けていた。女性は何度も警察に相談していた。",
-     "direction": "heavier"
+     "text": "寺の中で板挟みになり、不満を募らせていた。"
     },
     {
-     "text": "待ち伏せしたのではなく、偶然見かけて声をかけた。女性が警察を呼ぼうとしたため、かっとなって刺した。",
-     "direction": "notCounted",
-     "courtNote": "計画的ではなかったと認めた"
+     "text": "自分が疑われないよう、事前に準備して火をつけた。"
     },
     {
-     "text": "男は職場でも責められ、「罰金」として多額のお金を求められて、生活に困っていた。",
-     "direction": "unknown"
+     "text": "建物はつながっていて火が広がった。損害の一部は弁償された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 66,
+    "probationYears": null
+   },
+   "real": "懲役5年6か月",
+   "first": "",
+   "why": "裁判所は、計画性と燃えやすい建物に放火した危険を重く見た。一部の弁償や反省、前科のないことも考慮した。",
+   "charge": "現住建造物等放火",
+   "chargeNote": "人が住んでいる建物や、人がいる建物に火をつける罪",
+   "request": "懲役8年",
+   "year": 2005,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2005-11-02",
+    "number": "平成17年（わ）第822号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8109.pdf"
+  },
+  {
+   "id": "16",
+   "title": "同居する二人の間の事件",
+   "headline": "同居していたパートナーを刺して死亡させた人が、殺人の罪に問われた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "長年にわたり、相手に従わされる関係が続いていた。"
+    },
+    {
+     "text": "裁判所は突発的な犯行と認めたが、相手が殺害を承諾していたとの説明は退けた。"
+    },
+    {
+     "text": "病気で行動を抑える力が弱まっていたが、完全責任能力は認められた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 66,
+    "probationYears": null
+   },
+   "real": "懲役5年6か月",
+   "first": "",
+   "why": "裁判所は攻撃の仕方から強い殺意を認めた。刑を決める際には、長く続いた負担と病気の影響も考慮した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役10年",
+   "year": 2014,
+   "record": {
+    "court": "岐阜地方裁判所",
+    "date": "2014-12-17",
+    "number": "平成25年（わ）第297号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85505.pdf"
+  },
+  {
+   "id": "131",
+   "title": "人質を伴う立てこもり",
+   "headline": "住宅で幼い子ども2人が人質にされ、警察に人を連れてくるよう要求が出された。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は住宅に入り、子どもの一人に刃物を突きつけた。"
+    },
+    {
+     "text": "子どもたちは約6時間拘束され、一人がけがをした。"
+    },
+    {
+     "text": "最後は被告人が自分の意思で二人を解放した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 84,
+    "probationYears": null
+   },
+   "real": "懲役7年",
+   "first": "",
+   "why": "裁判所は自宅で長時間、命の危険と恐怖にさらしたことを重視した。自ら解放した点は特に有利に考慮し、ほかの行為と合わせて刑を決めた。",
+   "charge": "人質による強要、逮捕監禁致傷など",
+   "chargeNote": "人質を取って要求を通そうとする罪と、人を閉じ込めてけがをさせる罪",
+   "request": "懲役8年",
+   "year": 2020,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2020-11-20",
+    "number": "令和2年（わ）第477号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89935.pdf"
+  },
+  {
+   "id": "60",
+   "title": "飲酒後の追突と危険運転",
+   "headline": "飲酒後に運転中の車が前の車に追突し、子どもたちが亡くなり、大人もけがをした。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "一審は脇見が原因とし、酒の影響で正常な運転が困難だったとは認めなかった。"
+    },
+    {
+     "text": "二審は、飲酒の影響で通常なら気づくはずの車に気づけない状態だったと判断した。"
+    },
+    {
+     "text": "事故後に必要な救護や報告をしなかったことも裁判の対象となった。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 240,
-    "probationYears": null,
-    "display": "懲役20年"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役30年",
-   "court": "福岡地方裁判所",
-   "year": 2024,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93338.pdf",
-    "known": "博多駅前のストーカー殺人事件"
+   "real": "懲役20年",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "最高裁の多数意見は、酒の影響で前方の危険に気づき対処することが困難で、本人もその状態を認識していたと判断し、危険運転致死傷を認めた二審の結論を支持しました。一人の裁判官は、運転が困難な状態やその自覚があったとまでは認められないと反対しました。",
+   "charge": "危険運転致死傷など",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役25年",
+   "year": 2011,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2011-10-31",
+    "number": "平成21年（あ）第1060号"
    },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-81743.pdf"
+  },
+  {
+   "id": "102",
+   "title": "専門職が預かったお金",
+   "headline": "弁護士が依頼者3人から預かった約1195万円を私的に使った。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "業務のために管理を任されたお金だった。"
+    },
+    {
+     "text": "一部は勾留中の依頼者が保釈のために用意したものだった。"
+    },
+    {
+     "text": "弁護士は事実を認めて反省し、弁護士会から除名された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 30,
+    "probationYears": null
    },
+   "real": "懲役2年6か月",
+   "first": "",
+   "why": "裁判所は、専門職への信頼の悪用、とりわけ保釈のためのお金に手を付けた点を重視し、執行猶予を付けなかった。",
+   "charge": "業務上横領",
+   "chargeNote": "仕事で預かっている物を自分の物にする罪",
+   "request": "懲役4年",
+   "year": 2025,
    "record": {
     "court": "福岡地方裁判所",
-    "date": "2024-06-28",
-    "number": "令和5年（わ）第61号"
+    "date": "2025-04-21",
+    "number": "令和6年（わ）第108号"
    },
-   "why": "少なくとも17回刺し、倒れたあとも続けた、強い殺意による残忍な犯行だとしました。警察に相談した女性に落ち度は全くなく、逆恨みだとしました。一方で、計画的ではなかったことや、職場で追い詰められていたことは、すべてが自業自得とまでは言えないとして、求刑より軽い刑にしました。",
-   "final": "控訴がなく、2024年7月に確定"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94134.pdf"
   },
   {
-   "id": "127",
-   "title": "連続ガスボンベ爆発",
-   "headline": "被告人が、約2か月の間に、駐車場や大型店などで、ガスボンベを5回爆発させた。",
-   "charge": "現住建造物等放火、激発物破裂、窃盗など",
-   "chargeNote": "建物に火をつける罪、ガスなどを爆発させて物を壊す罪、人の物を盗む罪など",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "id": "63",
+   "title": "家族間の事件と危険の予測",
+   "headline": "父親が成人した息子を刺して殺害し、身を守るためだったと主張した。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "被告人は、年賀はがき約1900枚を盗んだ疑いで調べられ、警察を恨んでいた。",
-     "direction": "unknown"
+     "text": "父親は事件の6日前に息子から暴力を受けていた。"
     },
     {
-     "text": "回を重ねるごとに、ボンベの数を増やし、画びょうや釘が飛び散るようにしていた。",
-     "direction": "heavier"
+     "text": "裁判所は、父親が恐怖を抱くに至った経緯を検討した。"
     },
     {
-     "text": "裁判では、盗みは認めたが、爆発については「自分ではない」と主張した。",
-     "direction": "unknown"
+     "text": "刺した時点では、父親の側からほぼ一方的に攻撃したと認めた。"
     }
    ],
    "answer": {
     "kind": "prison",
-    "months": 216,
-    "probationYears": null,
-    "display": "懲役18年"
+    "months": 72,
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役20年",
-   "court": "札幌地方裁判所",
-   "year": 2016,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85911.pdf",
-    "known": "札幌連続ボンベ爆発事件",
-    "wiki": "札幌連続ボンベ爆発事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "札幌地方裁判所",
-    "date": "2016-03-11",
-    "number": "平成26年（わ）第396号"
-   },
-   "why": "営業中の店や、夜の共同住宅など、人が大勢いる場所をねらった、とても危険な犯行だとしました。警察の調べ方に責められる点はなく、逆恨みだとしました。関係のない店や人を巻き込んだことも強く責め、同じような事件の中でも、まれに見るほど重いとしました。"
-  },
-  {
-   "id": "128",
-   "title": "歌う投資家",
-   "headline": "男が、海外で成功した資産家だとうそをつき、高い利息が付くと言って、8人から約1億円をだまし取った。",
-   "charge": "詐欺、出資法違反",
-   "chargeNote": "人をだましてお金を受け取る罪と、許可なく大勢からお金を集める罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
-   "facts": [
-    {
-     "text": "集めたお金は運用せず、前の客への支払いに回していた。毎月2％から3％の利息を約束していた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は全国で会議を開き、歌手のようなライブまで開いて、客を信じさせていた。勧誘した人たちも、だまされていた。",
-     "direction": "heavier"
-    },
-    {
-     "text": "男は事業に失敗し、億単位の借金を抱えていた。返ってきたお金は、600万円余りだけだった。",
-     "direction": "heavier"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年（ほかに、罰金200万円）"
-   },
-   "prosecutorRequest": "懲役10年と、罰金200万円",
-   "court": "名古屋地方裁判所",
+   "real": "懲役6年",
+   "first": "",
+   "why": "二審は、危害が差し迫っておらず、危険を誤信したともいえないと判断した。正当防衛も誤想防衛も認めず、一審の刑を維持した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
    "year": 2021,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90639.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
-   "record": {
-    "court": "名古屋地方裁判所",
-    "date": "2021-06-16",
-    "number": "平成31年（わ）第451号"
-   },
-   "why": "初めは約束どおり利息を払って信用させ、ライブまで開いて客をだます、巧妙で大胆なやり方だったとしました。だまされた人が、知らずに次の人を誘う仕組みを作ったことも重く見ました。払うお金が足りなくなっても、さらに集めるよう指示していて、同情できる点は全くないとしました。"
-  },
-  {
-   "id": "125",
-   "title": "5歳の娘の死亡",
-   "headline": "母が、夫と一緒に、5歳の娘に十分な食事を与えず、弱っても病院に連れて行かずに死なせた。",
-   "charge": "保護責任者遺棄致死",
-   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
-   "lawRange": "3年以上20年以下の懲役。事情によって減らせる",
-   "facts": [
-    {
-     "text": "約1か月の間に、娘の体重は4分の1減った。母は夫の暴力を知っていて、虐待が見つかることを恐れて病院へ行かなかった。",
-     "direction": "heavier"
-    },
-    {
-     "text": "母は、夫から言葉などで追い詰める暴力を受けていて、逆らいにくかった。",
-     "direction": "lighter"
-    },
-    {
-     "text": "母は、夫に隠れて娘に食べさせたり、離婚を切り出したりしたこともあった。",
-     "direction": "notCounted",
-     "courtNote": "自分の意思で動けていた証拠だとも見た"
-    }
-   ],
-   "answer": {
-    "kind": "prison",
-    "months": 96,
-    "probationYears": null,
-    "display": "懲役8年（一審も懲役8年。二審は一審の刑を認めた。夫は別の裁判で、懲役13年）"
-   },
-   "prosecutorRequest": "懲役11年",
-   "court": "東京高等裁判所",
-   "year": 2020,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89742.pdf",
-    "known": "目黒女児虐待事件",
-    "wiki": "目黒女児虐待事件",
-    "show": true
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
    "record": {
     "court": "東京高等裁判所",
-    "date": "2020-09-08",
-    "number": "令和元年（う）第1922号"
+    "date": "2021-02-02",
+    "number": "令和2年（う）第201号"
    },
-   "why": "食事の制限はひどいもので、娘の命は両親だけにかかっていたとしました。夫に追い詰められていた影響は、考えに入れるべきだとしました。一方で、夫に隠れて食べさせるなど、自分の意思で動けていたので、完全に支配されていたとは言えないとしました。助けられたのに助けなかった責任は重いとしています。",
-   "help": "child"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90036.pdf"
   },
   {
-   "id": "132",
-   "title": "高速バスの乗っ取り",
-   "headline": "男が、走っている高速バスの運転手に包丁を突きつけ、乗客ら34人を人質にした。",
-   "charge": "人質による強要など",
-   "chargeNote": "人質を取って、要求を通そうとする罪",
-   "lawRange": "人質による強要は、6か月以上10年以下の懲役",
+   "id": "129",
+   "title": "行政窓口での事件",
+   "headline": "公的扶助の相談に来た人が、対応した職員を刺して死亡させた。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "男は80万円の借金があり、仕事も失っていた。この日、母に家を出るように言われ、見捨てられたと思い込んだ。",
-     "direction": "unknown"
+     "text": "職員が申請の相談に応じていた。"
     },
     {
-     "text": "男は、社会を騒がせて注目されたいと考えた。デパートで、乗客からよく見える大きな包丁を選んで買った。",
-     "direction": "heavier"
+     "text": "被告人は職員たちが自分を笑っていると思い込んだ。"
     },
     {
-     "text": "止まってから、乗客は約8分後に、運転手は約45分後に解放された。",
-     "direction": "lighter"
+     "text": "殺意の有無をめぐり、捜査中の供述の信用性が争われた。"
     }
    ],
    "answer": {
     "kind": "prison",
-    "months": 48,
-    "probationYears": null,
-    "display": "懲役4年"
+    "months": 180,
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役5年",
-   "court": "長野地方裁判所",
-   "year": 2004,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6490.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
+   "real": "懲役15年",
+   "first": "",
+   "why": "裁判所は、攻撃の強さや回数と供述を照らして殺意を認めた。職員の命を奪った結果や社会への影響を重く見た。",
+   "charge": "殺人、公務執行妨害など",
+   "chargeNote": "殺意をもって人を死亡させる罪と、公務員の仕事を妨害する罪",
+   "request": "懲役20年",
+   "year": 2005,
    "record": {
-    "court": "長野地方裁判所",
-    "date": "2004-02-18",
-    "number": "平成15年（わ）第231号"
+    "court": "長崎地方裁判所",
+    "date": "2005-11-11",
+    "number": "平成17年（わ）第192号"
    },
-   "why": "絶望してやけになり、注目を集めるために多くの人を危険にさらした、短絡的で自己中心的な犯行だとしました。目立つ包丁を選び、乗客の様子を前もって確かめるなど、準備もしていました。同情できる点はないとしました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8241.pdf"
   },
   {
-   "id": "133",
-   "title": "会社のコピー機で作った偽札",
-   "headline": "会社員が、会社のパソコンとコピー機で1万円札を18枚作り、そのうち3枚を使った。",
-   "charge": "通貨偽造、偽造通貨行使",
-   "chargeNote": "偽のお金を作ったり、使ったりする罪",
-   "lawRange": "無期懲役、または3年以上の懲役。事情によって減らせる",
+   "id": "84",
+   "title": "住宅などへの連続放火",
+   "headline": "住宅などに火をつけた一連の8件が裁かれた。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "会社員は、女子高校生にお金を払って会う約束をしていて、そのお金に困っていた。相手は警察に言えないだろうと考えた。",
-     "direction": "heavier"
+     "text": "火を見て一時的に気が紛れたことが、繰り返すきっかけになったとされた。"
     },
     {
-     "text": "会社員は、仕事のあとに約1週間、色や大きさを直しながら作った。渡す時は、封筒に入れていた。",
-     "direction": "heavier"
+     "text": "住宅1軒が全焼した。"
     },
     {
-     "text": "会社の社長は雇い続けると話し、従業員も軽い刑を求める書面を出した。前科はなかった。",
-     "direction": "lighter"
+     "text": "裁判所は犯行当時の精神状態について、判断や行動を制御する能力が大きく低下していたと認めた。"
     }
    ],
    "answer": {
     "kind": "prison",
-    "months": 20,
-    "probationYears": null,
-    "display": "懲役1年8か月"
+    "months": 84,
+    "probationYears": null
    },
-   "prosecutorRequest": "不明",
-   "court": "新潟地方裁判所",
-   "year": 2003,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6513.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
+   "real": "懲役7年",
+   "first": "",
+   "why": "他人の家を危険にさらした責任を重く見た一方、心神耗弱を認め、事件後に受けた社会的な制裁も考慮した。",
+   "charge": "現住建造物等放火など",
+   "chargeNote": "人が住んでいる建物や、人がいる建物に火をつける罪",
+   "request": "懲役12年",
+   "year": 2007,
    "record": {
-    "court": "新潟地方裁判所",
-    "date": "2003-09-16",
-    "number": "平成15年（わ）第211号"
+    "court": "大津地方裁判所",
+    "date": "2007-01-23",
+    "number": "平成18年（わ）第171号"
    },
-   "why": "会社の機械を使い、ばれないように工夫した、ずるくて計画的な犯行だとしました。お金への信用を守るため、まねをする人を防ぐ必要もあるとしました。本物とは色や紙が違っていたことや、立ち直りを支える人がいることを、最大限考えに入れても、刑務所に入る刑が必要だとしました。求刑は判決文に書かれていません。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92096.pdf"
   },
   {
-   "id": "134",
-   "title": "住宅のそばのたき火",
-   "headline": "ホームレスの男が、深夜、住宅のすぐそばで物を燃やした。火が家に燃え移り、住んでいた2人が死亡した。",
-   "charge": "現住建造物等放火、重過失致死など",
-   "chargeNote": "人が住んでいる建物に火をつける罪と、ひどい不注意で人を死なせる罪",
-   "lawRange": "死刑、無期懲役、5年以上の懲役。事情によって減らせる",
+   "id": "66",
+   "title": "金銭のやり取りをめぐる詐欺",
+   "headline": "好意を寄せた3人から、うその説明で計約1億5000万円を受け取った。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "二審",
+   "sk": "second",
    "facts": [
     {
-     "text": "男は、ホームレスの生活などでたまった気持ちを晴らそうとしていた。",
-     "direction": "unknown"
+     "text": "被告人は出会いの場を利用して相手との関係を築いた。"
     },
     {
-     "text": "初めから家を燃やすつもりだったとまでは、認められなかった。油も使っていなかった。",
-     "direction": "notCounted",
-     "courtNote": "それでも、同じような事件の中で重い方だとした"
+     "text": "詐欺の方法をまとめた文書を通じて他人の詐欺も助けた。"
     },
     {
-     "text": "男には認知症があり、知的な力も低かった。前科はなかった。",
-     "direction": "notCounted",
-     "courtNote": "事件に直接は関係しないとして、大きくは考えなかった"
+     "text": "一審後、金銭の渡った先から被害者の一人に1800万円が支払われた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 102,
+    "probationYears": null
+   },
+   "real": "懲役8年6か月",
+   "first": "ほかに、罰金800万円。",
+   "why": "二審は被害の大きさを踏まえつつ、一審後の賠償の進展を評価した。ほかの罪も含む懲役9年を半年短くし、罰金は維持した。",
+   "charge": "詐欺、詐欺の手助け、所得税法違反",
+   "chargeNote": "人をだましてお金を受け取る罪と、税金をごまかす罪",
+   "year": 2024,
+   "record": {
+    "court": "名古屋高等裁判所",
+    "date": "2024-09-30",
+    "number": "令和6年（う）第170号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93394.pdf"
+  },
+  {
+   "id": "124",
+   "title": "追跡とバイクへの追突",
+   "headline": "車がバイクを追い、追突されたバイクの運転者が亡くなった。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "二審",
+   "sk": "second",
+   "facts": [
+    {
+     "text": "車の運転者側は、追跡するつもりはなかったと争った。"
+    },
+    {
+     "text": "裁判所は、車がバイクとの距離を詰めた経緯を調べた。"
+    },
+    {
+     "text": "至近距離でブレーキをかけたが、弱い制動にとどまった。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 192,
-    "probationYears": null,
-    "display": "懲役16年"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役16年",
-   "court": "大阪地方裁判所",
-   "year": 2020,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89617.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
+   "real": "懲役16年",
+   "first": "",
+   "why": "二審は、運転者が相手の死亡につながる危険を認識し、受け入れていたと判断した。殺人とした一審の認定と刑を維持した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "year": 2019,
    "record": {
-    "court": "大阪地方裁判所",
-    "date": "2020-07-08",
-    "number": "令和元年（わ）第2326号"
+    "court": "大阪高等裁判所",
+    "date": "2019-09-11",
+    "number": "平成31年（う）第239号"
    },
-   "why": "何の落ち度もない2人が亡くなった、取り返しのつかない結果を重く見ました。人が住んでいると知っていて、火が見つかりにくい深夜に、燃えそうな物を足して炎を大きくしていました。関係のない家を巻き込んだ動機に、同情できる点はないとして、求刑どおりの刑にしました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88929.pdf"
   },
   {
-   "id": "136",
-   "title": "夜の道にいた子ども2人",
-   "headline": "男が運転する軽トラックが、夜、道の端にいた12歳と8歳の子ども2人をはねて、死亡させた。",
-   "charge": "危険運転致死、器物損壊",
-   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
-   "lawRange": "危険運転致死は、1年以上20年以下の懲役",
+   "id": "86",
+   "title": "出産直後の子どもの保護",
+   "headline": "出産直後の子どもの命を危険にさらした母親が、殺人未遂に問われた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "男は酒を飲んでいて、運転しながら居眠りをした。コンビニの駐車場を出て、約3分後のことだった。",
-     "direction": "heavier"
+     "text": "母親は出産前に妊娠に気づいていなかった。"
     },
     {
-     "text": "男は前から、酒を飲んで運転することを繰り返していた。",
-     "direction": "heavier"
+     "text": "裁判所は、行為の時点では自分が産んだ子だと認識していたと判断した。"
     },
     {
-     "text": "男は反省していた。保険から賠償金の一部が支払われ、残りも払われる見込みだった。",
-     "direction": "lighter"
+     "text": "母親はその後、救急車を呼んだ。子どもは一命を取り留めたが、重い後遺症が残った。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は、死亡につながると認識して行動したとして殺人未遂を認めた。予期しない出産に至った事情を考慮しても、危険性と結果が重大だと判断した。",
+   "charge": "殺人未遂",
+   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
+   "request": "懲役6年",
+   "year": 2025,
+   "record": {
+    "court": "水戸地方裁判所",
+    "date": "2025-03-11",
+    "number": "令和6年（わ）第57号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93982.pdf",
+   "help": "child"
+  },
+  {
+   "id": "01",
+   "title": "窓口業務と預かり金",
+   "headline": "郵便局の職員が顧客から預かったお金を着服するなどし、被害は1億1300万円を超えた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "貯金や商品代として預かったお金を流用した。"
+    },
+    {
+     "text": "勤務を禁じられた後も、業務を装ってお金を受け取った。"
+    },
+    {
+     "text": "事実を認め、顧客に謝罪の手紙を送ったが、9000万円以上が未弁償だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 72,
+    "probationYears": null
+   },
+   "real": "懲役6年",
+   "first": "",
+   "why": "裁判所は被害の規模と個々の顧客の損害を重視した。被害回復への努力も認めたが、未弁償額が大きいと指摘した。",
+   "charge": "業務上横領、詐欺",
+   "chargeNote": "業務上横領は、仕事で預かっている物を自分の物にする罪",
+   "request": "懲役8年",
+   "year": 2020,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2020-10-14",
+    "number": "令和2年（わ）第327号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89807.pdf"
+  },
+  {
+   "id": "19",
+   "title": "もみ合いと反撃",
+   "headline": "自衛官が部下とのもみ合いで反撃し、部下が亡くなった。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "二審",
+   "sk": "second",
+   "facts": [
+    {
+     "text": "被告人は部下から顔や胸などを殴られた。"
+    },
+    {
+     "text": "被告人は殴り返し、膝で蹴るなどした。"
+    },
+    {
+     "text": "一審は防衛の意思を否定した。二審は反撃を一連の行為として検討した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 30,
+    "probationYears": null
+   },
+   "real": "懲役2年6か月",
+   "first": "",
+   "why": "二審は、攻撃する気持ちと身を守る意思が併存したと認めた。ただし、反撃は必要な範囲を超えたとして過剰防衛を認め、一審判決を破棄した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "year": 2003,
+   "record": {
+    "court": "広島高等裁判所",
+    "date": "2003-10-09",
+    "number": "平成15年（う）第73号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-3795.pdf"
+  },
+  {
+   "id": "89",
+   "title": "家族と飲酒運転の制止",
+   "headline": "父親が祖父とともに成人した息子を殺害した。父親の責任を考える。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "家庭では、息子が酒を飲んで暴れることがあった。"
+    },
+    {
+     "text": "事件直前、家族は飲酒運転を止めようとしていた。"
+    },
+    {
+     "text": "裁判所は、父親と祖父が意思を通じて命を奪ったと認めた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 72,
+    "probationYears": null
+   },
+   "real": "懲役6年",
+   "first": "",
+   "why": "裁判所は、家族が置かれた状況や飲酒運転を止めようとした事情を考慮した。それでも、殺意をもって命を奪った責任は重いと判断した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役8年",
+   "year": 2002,
+   "record": {
+    "court": "仙台地方裁判所",
+    "date": "2002-10-07",
+    "number": "平成14年（わ）第351号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8409.pdf"
+  },
+  {
+   "id": "91",
+   "title": "以前の仕事仲間との事件",
+   "headline": "元同僚が勤務先に来て、従業員を殺害した。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は交際を断られた後、一方的に恨みを募らせていた。"
+    },
+    {
+     "text": "刃物を隠し持ち、客がいなくなるまで待った。"
+    },
+    {
+     "text": "被害者は交際を断った後も、同僚として普通に接していた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 192,
+    "probationYears": null
+   },
+   "real": "懲役16年",
+   "first": "",
+   "why": "裁判所は、相手に責任を転嫁できない動機と犯行前の行動を重く見た。前科がないことなども考慮し、刃物の携帯と合わせて刑を決めた。",
+   "charge": "殺人、銃刀法違反",
+   "chargeNote": "殺意をもって人を死亡させる罪と、ナイフを持ち歩いた罪",
+   "request": "懲役20年",
+   "year": 2006,
+   "record": {
+    "court": "仙台地方裁判所",
+    "date": "2006-02-03",
+    "number": "平成17年（わ）第733号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-32850.pdf"
+  },
+  {
+   "id": "87",
+   "title": "幼い子どもの死亡と保護",
+   "headline": "親が幼い子どもの命を奪った。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は日々の養育で疲れ切っていた。"
+    },
+    {
+     "text": "あらかじめ計画した行為とは認められなかった。"
+    },
+    {
+     "text": "裁判では、今後治療を受ける意思を示した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 54,
+    "probationYears": null
+   },
+   "real": "懲役4年6か月",
+   "first": "",
+   "why": "裁判所は幼い命が失われた結果を重く見た。一方、心身の状態も影響して追い詰められた経緯を考慮し、刑を法律上の通常の下限より軽くした。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役8年",
+   "year": 2022,
+   "record": {
+    "court": "京都地方裁判所",
+    "date": "2022-12-07",
+    "number": "令和3年（わ）第1385号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91672.pdf",
+   "help": "child"
+  },
+  {
+   "id": "74",
+   "title": "長距離バスの事故",
+   "headline": "夜行バスが高速道路の防音壁に衝突し、乗客7人が死亡、38人が負傷した。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "運転者が睡眠不足だったことに争いはなかった。"
+    },
+    {
+     "text": "裁判所は、事故の前に眠気を感じながら運転を続けたと認めた。"
+    },
+    {
+     "text": "眠気を感じた地点と事故現場の間には休憩できる場所があった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 114,
+    "probationYears": null
+   },
+   "real": "懲役9年6か月",
+   "first": "ほかに、罰金200万円。",
+   "why": "運転を中断できたのに続け、居眠りして多数の乗客を死傷させた点を重視した。道路運送法違反なども含めた刑である。",
+   "charge": "自動車運転過失致死傷、道路運送法違反など",
+   "chargeNote": "運転の不注意で人を死なせたり、けがをさせたりする罪と、無許可でバスを営業した罪",
+   "request": "懲役10年と、罰金200万円",
+   "year": 2014,
+   "record": {
+    "court": "前橋地方裁判所",
+    "date": "2014-03-25",
+    "number": "平成24年（わ）第237号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84112.pdf"
+  },
+  {
+   "id": "85",
+   "title": "多額の現金の強奪",
+   "headline": "複数人が人を襲い、現金3億8400万円を奪った。連絡役を担った人の責任を考える。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は入手した情報を仲間に伝え、実行を依頼した。"
+    },
+    {
+     "text": "現場では被害者に刺激性のスプレーが使われた。"
+    },
+    {
+     "text": "被告人は奪った現金を隠し、約4000万円の報酬を得た。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 156,
+    "probationYears": null
+   },
+   "real": "懲役13年",
+   "first": "",
+   "why": "裁判所は、直接襲っていなくても実行の手配や事件後の処理に大きく関わったと評価した。被害者の恐怖も重視した。",
+   "charge": "強盗致傷",
+   "chargeNote": "暴力や脅しで物を奪い、人にけがをさせる罪",
+   "request": "懲役14年",
+   "year": 2018,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2018-09-25",
+    "number": "平成29年（わ）第1243号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88146.pdf"
+  },
+  {
+   "id": "82",
+   "title": "食品の表示と取引",
+   "headline": "食肉会社が、他の肉を混ぜたひき肉を牛肉だけと偽って販売した。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "経営者は利益を増やすため、大量に製造して販売した。"
+    },
+    {
+     "text": "取引先の抜き打ち検査では従業員に隠すよう指示した。"
+    },
+    {
+     "text": "だまし取った金額は3900万円を超えた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は取引先への金銭的な被害に加え、食品表示を信頼する消費者にも不安を広げたことを重視した。",
+   "charge": "不正競争防止法違反、詐欺",
+   "chargeNote": "品物の中身を偽って表示する罪と、人をだましてお金を受け取る罪",
+   "request": "懲役6年",
+   "year": 2008,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2008-03-19",
+    "number": "平成19年（わ）第1454号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-36276.pdf"
+  },
+  {
+   "id": "13",
+   "title": "海外からの電話を使った詐欺",
+   "headline": "海外の拠点から日本に電話をかけた人が、詐欺グループの一員として裁かれた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は銀行関係の団体の職員などを装った。"
+    },
+    {
+     "text": "電話で相手を信じ込ませ、仲間がカードなどを受け取った。"
+    },
+    {
+     "text": "計画を立て、メンバーを集めたのは別の人物だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 36,
+    "probationYears": null
+   },
+   "real": "懲役3年",
+   "first": "",
+   "why": "裁判所は、日本語で相手をだます役割が不可欠だったと判断した。首謀者ではないことや、弁償を申し出たことも考慮した。",
+   "charge": "詐欺、組織的犯罪処罰法違反",
+   "chargeNote": "人をだましてお金や物を受け取る罪と、犯罪で得たお金の受け取り方をごまかす罪",
+   "request": "懲役4年",
+   "year": 2024,
+   "record": {
+    "court": "岐阜地方裁判所",
+    "date": "2024-12-26",
+    "number": "令和5年（わ）第390号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93760.pdf"
+  },
+  {
+   "id": "62",
+   "title": "子どもの生活を守る責任",
+   "headline": "母親が幼い子ども2人を部屋に残し、2人が亡くなった。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "母親が家に戻らない期間は次第に長くなっていた。"
+    },
+    {
+     "text": "子どもたちは自分で生活に必要な食事を確保できなかった。"
+    },
+    {
+     "text": "最後に家を出てから戻るまで約50日が経過した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 360,
+    "probationYears": null
+   },
+   "real": "懲役30年",
+   "first": "",
+   "why": "裁判所は、子どもたちが死亡する危険を知りながら放置したとして殺人を認めた。養育をめぐる事情も検討し、有期懲役の上限を選んだ。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "無期懲役",
+   "year": 2012,
+   "record": {
+    "court": "大阪地方裁判所",
+    "date": "2012-03-16",
+    "number": "平成23年（わ）第398号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-82267.pdf",
+   "help": "child"
+  },
+  {
+   "id": "36",
+   "title": "死亡事件と裁判のやり直し",
+   "headline": "かつての勤務先を訪れた人が、経営者を殴って死亡させた。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "差戻し後の二審",
+   "sk": "remand",
+   "facts": [
+    {
+     "text": "犯行時の精神状態が争点になった。"
+    },
+    {
+     "text": "最高裁が審理をやり直すよう求め、二審で追加の審理が行われた。"
+    },
+    {
+     "text": "被告人は事件の翌日に自首し、事実関係を説明した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 30,
+    "probationYears": null
+   },
+   "real": "懲役2年6か月",
+   "first": "",
+   "why": "差戻し後の二審は、判断や行動を制御する能力が著しく低下していたが、失われてはいなかったと判断した。死亡という結果と自首などを考慮した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "year": 2009,
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "2009-05-25",
+    "number": "平成20年（う）第1097号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-38222.pdf"
+  },
+  {
+   "id": "76",
+   "title": "歩行者の事故と救護",
+   "headline": "車が歩行者4人を後ろからはね、3人が亡くなり1人が重傷を負った。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "運転者は運転を始める前に酒を飲んでいた。"
+    },
+    {
+     "text": "事故まで進行方向の歩行者に気づかなかった。"
+    },
+    {
+     "text": "衝突後、直ちに停止して救護することなく現場を離れた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 264,
+    "probationYears": null
+   },
+   "real": "懲役22年",
+   "first": "",
+   "why": "裁判所は、酒の影響で前方への注意が難しく、正常な運転が困難だったと認めた。死傷結果に加えて、ひき逃げも重く見た。",
+   "charge": "危険運転致死傷、道路交通法違反",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役22年",
+   "year": 2015,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2015-07-09",
+    "number": "平成26年（わ）第644号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85299.pdf"
+  },
+  {
+   "id": "92",
+   "title": "夜間の路上での被害",
+   "headline": "夜間の路上で2人が別々に刃物で襲われた。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "約3週間の間に2件の事件が起きた。"
+    },
+    {
+     "text": "裁判所は、被告人が自分の不満を晴らすために相手を選んだと認めた。"
+    },
+    {
+     "text": "2人とも負傷し、命に関わる危険があった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 216,
+    "probationYears": null
+   },
+   "real": "懲役18年",
+   "first": "",
+   "why": "裁判所は2件の殺人未遂を認めた。自分の不満を無関係な人に向け、命に関わる攻撃を繰り返した点を重視した。",
+   "charge": "殺人未遂",
+   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
+   "request": "懲役18年",
+   "year": 2007,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2007-11-02",
+    "number": "平成18年（わ）第1664号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-35761.pdf"
+  },
+  {
+   "id": "02",
+   "title": "組織の資金の管理",
+   "headline": "保育園を運営する法人の理事長が、法人の資金2億5100万円を横領した。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は法人の口座を使って資金を移した。"
+    },
+    {
+     "text": "法人と示談し、2600万円の支払いと毎月の返済を取り決めた。"
+    },
+    {
+     "text": "法人は寛大な処分を求めた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は、被害の大きさと資金の扱いに関する規範意識の低さを重視した。示談を考慮しても刑の執行を猶予できないと判断した。",
+   "charge": "業務上横領",
+   "chargeNote": "仕事で預かっている物を自分の物にする罪",
+   "request": "懲役7年6か月",
+   "year": 2024,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2024-04-23",
+    "number": "令和5年（わ）第2082号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93012.pdf"
+  },
+  {
+   "id": "79",
+   "title": "家庭内の行為と子どもの死亡",
+   "headline": "父親が子どもを刃物で刺して死亡させた。偶然だったかが争われた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "父親は受験勉強を教える際、以前から刃物を見せていた。"
+    },
+    {
+     "text": "裁判所は、偶然刺さった可能性などを傷の状態や事件の経緯から検討した。"
+    },
+    {
+     "text": "父親は直後に子どもを病院へ運んだ。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 156,
+    "probationYears": null
+   },
+   "real": "懲役13年",
+   "first": "",
+   "why": "裁判所は、突発的で積極的に命を奪おうとしたわけではないとしつつ、行為の危険性などから殺意を認めた。救護や反省も考慮した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役16年",
+   "year": 2019,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2019-07-19",
+    "number": "平成28年（わ）第2573号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89062.pdf",
+   "help": "child"
+  },
+  {
+   "id": "90",
+   "title": "病棟で起きた死亡事件",
+   "headline": "入院中の人が、同じ病棟の患者を殺害した。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "裁判所は、病院から出たいという思いが動機になったと認めた。"
+    },
+    {
+     "text": "行為当時、病気によって刑事責任を負う能力が著しく低下していた。"
+    },
+    {
+     "text": "検察は懲役20年を求めた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null
+   },
+   "real": "懲役10年",
+   "first": "",
+   "why": "裁判所は無期懲役を選ぶ事案とまではいえないとした。有期懲役を選んで心神耗弱による減軽を行い、行為の重大さなどから減軽後の上限を選んだ。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役20年",
+   "year": 2012,
+   "record": {
+    "court": "横浜地方裁判所",
+    "date": "2012-10-26",
+    "number": "平成24年（わ）第280号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-82832.pdf"
+  },
+  {
+   "id": "29",
+   "title": "近隣の騒音と生活への影響",
+   "headline": "隣家に向けて大きな音を繰り返し流し、住人に健康被害が生じた。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "ラジオや目覚まし時計の音が使われた。"
+    },
+    {
+     "text": "裁判所は音を出した期間、時間帯、音の大きさを調べた。"
+    },
+    {
+     "text": "住人には慢性的な頭痛や睡眠障害などが生じた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 12,
+    "probationYears": null
+   },
+   "real": "懲役1年",
+   "first": "",
+   "why": "裁判所は、音によって住人の健康を損なわせたことが傷害に当たると認めた。行為を正当化し続けた態度も踏まえ、実刑とした。",
+   "charge": "傷害",
+   "chargeNote": "人にけがをさせたり、病気にさせたりする罪",
+   "request": "懲役2年",
+   "year": 2004,
+   "record": {
+    "court": "奈良地方裁判所",
+    "date": "2004-04-09",
+    "number": "平成15年（わ）第570号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7365.pdf"
+  },
+  {
+   "id": "11",
+   "title": "酒や薬の影響と運転",
+   "headline": "酒を飲み、薬を服用した人が車で人をはね、死亡させた。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "運転前に睡眠を促す薬などを服用していた。"
+    },
+    {
+     "text": "一つの薬については医師が指定した量の3倍を服用していた。"
+    },
+    {
+     "text": "遺族には自動車保険から賠償金が支払われる見込みだった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 84,
+    "probationYears": null
+   },
+   "real": "懲役7年",
+   "first": "",
+   "why": "酒と薬の影響で前方への注意や運転操作が難しかったと認め、危険運転致死の責任を重く見た。賠償の見込みも考慮した。",
+   "charge": "危険運転致死",
+   "chargeNote": "酒や薬の影響で正常な運転が難しい状態で車を走らせ、人を死亡させる罪",
+   "request": "懲役8年",
+   "year": 2015,
+   "record": {
+    "court": "函館地方裁判所",
+    "date": "2015-06-19",
+    "number": "平成27年（わ）第16号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85186.pdf"
+  },
+  {
+   "id": "93",
+   "title": "親族間の暴力",
+   "headline": "親族を刃物で刺して重傷を負わせた人が、殺人未遂に問われた。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は相手への憎しみを募らせていた。"
+    },
+    {
+     "text": "弁護側は刺したのが1回だったことなどを挙げ、殺意の強さを争った。"
+    },
+    {
+     "text": "裁判所は刺した位置や力の強さにも注目した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "",
+   "why": "裁判所は無防備な相手に強い力を加えた点から強い殺意を認めた。前科や同種事件の刑も検討し、求刑の懲役10年はやや重いとした。",
+   "charge": "殺人未遂",
+   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
+   "request": "懲役10年",
+   "year": 2010,
+   "record": {
+    "court": "静岡地方裁判所沼津支部",
+    "date": "2010-03-17",
+    "number": "平成21年（わ）第544号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80098.pdf"
+  },
+  {
+   "id": "95",
+   "title": "訪問時の強盗",
+   "headline": "訪問販売を断られた人が住宅に入り、住人を負傷させて現金などを奪った。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は販売収入が減っていた。"
+    },
+    {
+     "text": "住人に暴力を加え、現金5万5000円などを奪った。"
+    },
+    {
+     "text": "住人が逃げようとした後も、通報を恐れて暴力を続けた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "",
+   "why": "裁判所は、金品を奪う意思を認めた一方、殺意の立証は十分でないとした。強盗致傷などの責任を問い、逃げようとした人への暴力を重視した。",
+   "charge": "住居侵入、強盗殺人未遂",
+   "chargeNote": "人の家に入る罪と、物を奪う時に、殺意をもって人を死亡させようとした罪",
+   "request": "懲役15年",
+   "year": 2005,
+   "record": {
+    "court": "広島地方裁判所",
+    "date": "2005-02-02",
+    "number": "平成16年（わ）第334号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7933.pdf"
+  },
+  {
+   "id": "20",
+   "title": "近隣の対立と路上での事件",
+   "headline": "自宅の隣で工場を営む人を、路上で襲って殺害した。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "自宅の隣の工場から騒音が出るなどの問題があった。"
+    },
+    {
+     "text": "被告人は人通りのある道路で相手を襲い、逃げる相手を追った。"
+    },
+    {
+     "text": "裁判所は当時、責任を負う能力が著しく低下していたと認めた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "",
+   "why": "公道で攻撃を続けた危険と命を奪った責任を重く見た一方、心神耗弱により刑を減じた。",
+   "charge": "殺人など",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "year": 2003,
+   "record": {
+    "court": "さいたま地方裁判所",
+    "date": "2003-02-06",
+    "number": "平成13年（わ）第1790号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6074.pdf"
+  },
+  {
+   "id": "113",
+   "title": "入浴中の子どもの死亡と見守り",
+   "headline": "幼い子どもが入浴中に溺れて亡くなった。一緒にいた大人の責任を考える。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "子どもは朝から熱があり、日中は自力で歩くのも難しい状態だった。"
+    },
+    {
+     "text": "被告人は浴槽にいる子どもの様子を見ていなかった。"
+    },
+    {
+     "text": "子どもの口と鼻が水につかった状態に、少なくとも約4分間気づかなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 30,
+    "probationYears": null
+   },
+   "real": "懲役2年6か月",
+   "first": "",
+   "why": "裁判所は体調と時間の長さから、わずかな不注意を超える重大な過失を認めた。刑には別の恐喝と恐喝未遂も含まれる。",
+   "charge": "重過失致死、恐喝など",
+   "chargeNote": "ひどい不注意で人を死なせる罪と、人をおどしてお金を取る罪",
+   "request": "懲役3年6か月",
+   "year": 2025,
+   "record": {
+    "court": "鹿児島地方裁判所",
+    "date": "2025-03-13",
+    "number": "令和4年（わ）第17号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93984.pdf",
+   "help": "child"
+  },
+  {
+   "id": "98",
+   "title": "寝具の火と建物への危険",
+   "headline": "多くの人が暮らす建物で、入居者が自室の寝具に火をつけた。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は騒ぎを起こして建物を出たいと考えていた。"
+    },
+    {
+     "text": "寝具などは燃えたが、建物自体は焼けなかった。"
+    },
+    {
+     "text": "建物にも火が移る可能性を理解していたかが争点となった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は燃え移る可能性を認識していたと判断し、人が住む建物への放火未遂を認めた。危険な行為に至った動機も検討した。",
+   "charge": "現住建造物等放火未遂",
+   "chargeNote": "人が住んでいる建物に火をつけようとした罪",
+   "request": "懲役5年",
+   "year": 2018,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2018-06-01",
+    "number": "平成30年（わ）第103号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87843.pdf"
+  },
+  {
+   "id": "99",
+   "title": "投資をめぐる勧誘",
+   "headline": "燃料事業への出資を募り、47人から計8900万円を集めた人が詐欺に問われた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "新会社を設立するための資金と説明していた。"
+    },
+    {
+     "text": "裁判所は、勧誘時に燃料の一つが完成しておらず、近く完成する見込みもなかったと認めた。"
+    },
+    {
+     "text": "会社設立を延期する一方で、別の地域でも募集を続けた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "事業の実態と説明の隔たり、延期を重ねながら募集を広げた経緯から詐欺と認めた。被害の規模と前科のないことなどを考慮した。",
+   "charge": "詐欺",
+   "chargeNote": "人をだましてお金を受け取る罪",
+   "request": "懲役5年",
+   "year": 2003,
+   "record": {
+    "court": "前橋地方裁判所",
+    "date": "2003-06-30",
+    "number": "平成12年（わ）第97号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6313.pdf"
+  },
+  {
+   "id": "75",
+   "title": "交差点の事故と複数の運転者",
+   "headline": "車2台が競うように赤信号の交差点に進入し、4人が亡くなり1人が重傷を負った。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "両運転者は飲酒後、高速で走っていた。"
+    },
+    {
+     "text": "Aの車が被害車両に衝突し、3人が亡くなった。"
+    },
+    {
+     "text": "Bの車は被害車両には当たらなかったが、車外に投げ出された1人を死亡させた。Bは救護せずに立ち去った。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 276,
+    "probationYears": null
+   },
+   "real": "懲役23年",
+   "first": "2人にそれぞれ言い渡されました。",
+   "why": "裁判所は両者が一緒に危険な運転をしたと認めた。Aの直接の衝突や酒気帯び、Bの救護・報告義務違反などを個別に検討し、同じ刑を言い渡した。",
+   "charge": "危険運転致死傷、道路交通法違反",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "2人にそれぞれ懲役23年",
+   "year": 2016,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2016-11-10",
+    "number": "平成27年（わ）第532号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86302.pdf"
+  },
+  {
+   "id": "97",
+   "title": "車内での監禁と逃れる際の被害",
+   "headline": "車に閉じ込められた未成年者が逃れようとして走行中の車から出て、後続車にはねられ亡くなった。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "裁判所は、被告人が性的な目的で子どもを連れて行くために暴力を使ったと認めた。"
+    },
+    {
+     "text": "子どもは拘束されたまま、走行中の車から逃れようとして路上で動けなくなった。"
+    },
+    {
+     "text": "この裁判では、別の被害者から現金を奪った行為も審理された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 72,
+    "probationYears": null
+   },
+   "real": "懲役6年",
+   "first": "",
+   "why": "裁判所は、逃れようとした末の死亡を監禁による結果と認め、強盗も含めて刑を決めた。前科がないことなども考慮した。",
+   "charge": "監禁致死、強盗",
+   "chargeNote": "人を閉じ込めて、その結果死亡させる罪と、暴力や脅しで物を奪う罪",
+   "request": "懲役12年",
+   "year": 2002,
+   "record": {
+    "court": "神戸地方裁判所",
+    "date": "2002-03-25",
+    "number": "平成13年（わ）第1009号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7231.pdf",
+   "help": "sexual"
+  },
+  {
+   "id": "100",
+   "title": "預金の無断解約",
+   "headline": "金融業務を担当する職員が、組合員の定期貯金を無断で解約して現金を盗んだ。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "職員は口座の開設や解約を扱っていた。"
+    },
+    {
+     "text": "約2年間に30回の無断解約と25回の現金の持ち出しがあり、被害は約5270万円だった。"
+    },
+    {
+     "text": "親族の援助も受け、約1833万円を弁償した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 54,
+    "probationYears": null
+   },
+   "real": "懲役4年6か月",
+   "first": "",
+   "why": "職務を利用して長期にわたり繰り返した点を重く見た。弁償や反省、前科のないことも考慮した。",
+   "charge": "窃盗、私電磁的記録不正作出など",
+   "chargeNote": "人の物を盗む罪と、うその電子データを作る罪",
+   "request": "懲役6年",
+   "year": 2025,
+   "record": {
+    "court": "釧路地方裁判所帯広支部",
+    "date": "2025-02-25",
+    "number": "令和6年（わ）第45号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93906.pdf"
+  },
+  {
+   "id": "61",
+   "title": "監禁と複数の罪の量刑",
+   "headline": "未成年者の連れ去りと監禁による負傷に加え、窃盗も同じ裁判で審理された。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "連れ去りと監禁による負傷は、重い方の罪の刑で扱われた。"
+    },
+    {
+     "text": "当時、その罪だけなら懲役の上限は10年だった。"
+    },
+    {
+     "text": "窃盗を合わせた場合に、個々の罪の上限がどのように影響するかで判断が分かれた。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 168,
-    "probationYears": null,
-    "display": "懲役14年"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役18年",
-   "court": "神戸地方裁判所",
-   "year": 2012,
-   "instance": "一審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-83437.pdf"
-   },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
-   },
+   "real": "懲役14年",
+   "first": "最高裁は二審を破棄し、一審を維持しました。",
+   "why": "最高裁は、全体の刑の範囲を定めた後は個々の罪の上限に別々に縛られないとした。この事件では上限15年の範囲で一審の刑を認め、二審判決を破棄した。",
+   "charge": "未成年者略取、逮捕監禁致傷、窃盗",
+   "chargeNote": "子どもを無理に連れ去る罪、人を閉じ込めてけがをさせる罪、物を盗む罪",
+   "year": 2003,
    "record": {
-    "court": "神戸地方裁判所",
-    "date": "2012-12-12",
-    "number": "平成23年（わ）第1226号"
+    "court": "最高裁判所",
+    "date": "2003-07-10",
+    "number": "平成15年（あ）第60号"
    },
-   "why": "幼い子どもを一度に2人失った遺族の悲しみは、察しきれないとしました。飲酒運転を繰り返し、いけないことだという意識が弱かったことが、事故の原因の1つだとしました。反省していることや、賠償が進んでいることなどを考えに入れ、求刑より軽い刑にしました。"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-50069.pdf"
   },
   {
-   "id": "137",
-   "title": "学校法人の補助金",
-   "headline": "学校法人の理事長が、小学校の建設費や幼稚園の先生の数などを偽り、国や府や市の補助金、約1億7000万円をだまし取った。",
-   "charge": "詐欺",
-   "chargeNote": "人をだましてお金を受け取る罪",
-   "lawRange": "詐欺は10年以下の懲役。複数の罪をまとめて裁くと、上限は15年になる",
+   "id": "47",
+   "title": "子どもへの暴力と保護",
+   "headline": "父親が子どもに暴力を繰り返し、食事も与えず、子どもが亡くなった。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
    "facts": [
     {
-     "text": "お金は、建てる予定の小学校や、運営する幼稚園のために使うつもりだった。",
-     "direction": "notCounted",
-     "courtNote": "自分のために使うつもりがなくても、詐欺になるとした"
+     "text": "子どもは被害を訴え、児童相談所が一時保護したことがあった。"
     },
     {
-     "text": "役所から指摘されたあと、関係者に指示して、うその書類を作らせていた。",
-     "direction": "heavier"
+     "text": "父親は子どもに、訴えは事実でなかったという書面を書かせた。"
     },
     {
-     "text": "この学校法人に国の土地が大きく値引きされて売られたことが、国会でも問題になっていた。",
-     "direction": "unknown"
+     "text": "裁判の対象になっただけでも虐待は1年以上にわたった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 192,
+    "probationYears": null
+   },
+   "real": "懲役16年",
+   "first": "",
+   "why": "裁判所は繰り返された虐待と、外部が介入しようとした際に子どもの訴えを封じた経緯を重視した。傷害致死や強要などを合わせた刑である。",
+   "charge": "傷害致死など",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "year": 2020,
+   "record": {
+    "court": "千葉地方裁判所",
+    "date": "2020-03-19",
+    "number": "平成31年（わ）第243号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89455.pdf",
+   "help": "child"
+  },
+  {
+   "id": "08",
+   "title": "配偶者間の死亡事件",
+   "headline": "介護を担っていた妻が夫を殺害した。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "夫の状態が急に悪化し、夜間も対応が必要になった。"
+    },
+    {
+     "text": "妻は今後も続く介護に追い詰められていた。"
+    },
+    {
+     "text": "周囲には助けを求めれば支援が得られる可能性も残っていた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 30,
+    "probationYears": null
+   },
+   "real": "懲役2年6か月",
+   "first": "",
+   "why": "裁判所は、夫が抵抗しても行為を続けた点を重く見た。一方、介護負担の増加と、今後家族の支えを得られることも考慮した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役6年",
+   "year": 2025,
+   "record": {
+    "court": "大津地方裁判所",
+    "date": "2025-12-11",
+    "number": "令和7年（わ）第249号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-95341.pdf",
+   "help": "care"
+  },
+  {
+   "id": "105",
+   "title": "公務と金品の授受",
+   "headline": "税務署長が、税務調査の対象だった会社の関係者から50万円を受け取った。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "署長には税務調査に関する権限があった。"
+    },
+    {
+     "text": "金銭には、既に受けた便宜への謝礼と今後の便宜への期待が込められていた。"
+    },
+    {
+     "text": "被告人から金銭を要求した事件ではなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 10,
+    "probationYears": null
+   },
+   "real": "懲役10か月",
+   "first": "ほかに、追徴50万円。",
+   "why": "金銭の趣旨を知って受け取ったとして収賄を認め、税務行政の公平さを守る立場にあったことを重視した。",
+   "charge": "収賄",
+   "chargeNote": "公務員が、仕事に関係するお金や物を受け取る罪",
+   "request": "懲役1年6か月と、50万円の追徴",
+   "year": 2002,
+   "record": {
+    "court": "大阪地方裁判所",
+    "date": "2002-04-25",
+    "number": "平成13年（わ）第7465号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6659.pdf"
+  },
+  {
+   "id": "118",
+   "title": "公道での競走",
+   "headline": "公道で車2台が競走し、割り込みを受けた車の同乗者が亡くなった。割り込んだ運転者の責任を考える。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人から競走を持ちかけた。"
+    },
+    {
+     "text": "相手を驚かせようと、高速で走行中に無理な車線変更をした。"
+    },
+    {
+     "text": "亡くなった同乗者は競走が行われることを知らなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 42,
+    "probationYears": null
+   },
+   "real": "懲役3年6か月",
+   "first": "",
+   "why": "裁判所は周囲を危険にさらした運転と、競走に関与しない人が亡くなったことを重く見た。酒気帯び運転も含む刑である。",
+   "charge": "危険運転致死傷、酒気帯び運転",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役6年",
+   "year": 2003,
+   "record": {
+    "court": "神戸地方裁判所姫路支部",
+    "date": "2003-02-19",
+    "number": "平成14年（わ）第593号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7044.pdf"
+  },
+  {
+   "id": "108",
+   "title": "爆発物による危険",
+   "headline": "3か所に爆発物が置かれ、うち2か所で爆発した。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は仕事で発破に携わった経験があった。"
+    },
+    {
+     "text": "爆発で設備などに財産的な損害が出た。"
+    },
+    {
+     "text": "その後、警察にさらに爆発が起きると予告して金銭を要求した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null
+   },
+   "real": "懲役10年",
+   "first": "",
+   "why": "裁判所は、爆発によって周囲を危険にさらしたことと、実際の物的被害が弁償されていない点などを重く見た。",
+   "charge": "爆発物取締罰則違反",
+   "chargeNote": "人や物を傷つける目的で、爆発物を作ったり、使ったりする罪",
+   "request": "懲役12年",
+   "year": 2004,
+   "record": {
+    "court": "仙台地方裁判所",
+    "date": "2004-06-03",
+    "number": "平成15年（わ）第751号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8373.pdf"
+  },
+  {
+   "id": "27",
+   "title": "親への暴力",
+   "headline": "自宅で高齢の母親に暴力を振るい、死亡させた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は食事をめぐるやり取りがきっかけだったと説明した。"
+    },
+    {
+     "text": "凶器は使わなかったが、強い暴力を繰り返した。"
+    },
+    {
+     "text": "救急に連絡したのは暴行から1日以上後だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は一方的な暴行の激しさを重視した。救急車を呼ぶのを母親が拒んだ経緯や、被告人の反省なども考慮した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "request": "懲役6年",
+   "year": 2024,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2024-03-15",
+    "number": "令和5年（わ）第768号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92907.pdf"
+  },
+  {
+   "id": "94",
+   "title": "高齢者施設での死亡",
+   "headline": "介護施設の職員が、世話をしていた入居者を殺害した。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "職員は対応に悩み、上司や同僚に相談していた。"
+    },
+    {
+     "text": "裁判所は施設側が対応を取らなかったと指摘した。"
+    },
+    {
+     "text": "職員は一連の暴力の途中で別室に移動してから、さらに危害を加えた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 204,
+    "probationYears": null
+   },
+   "real": "懲役17年",
+   "first": "",
+   "why": "裁判所は、利用者を守る立場で攻撃を続けた責任を重く見た。相談後の施設の対応は考慮したが、距離を置いて見守る選択もできたとした。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役18年",
+   "year": 2023,
+   "record": {
+    "court": "東京地方裁判所",
+    "date": "2023-12-15",
+    "number": "令和4年合（わ）第210号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92671.pdf"
+  },
+  {
+   "id": "114",
+   "title": "医療的ケアが途切れたとき",
+   "headline": "日常的に医療的ケアを必要とする子どもが、保護者の外泊中に亡くなった。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "子どもは呼吸を保つため、他の人による定期的な処置を必要としていた。"
+    },
+    {
+     "text": "一人で養育していた被告人は、必要性を知りながら子どもを残して外出した。"
+    },
+    {
+     "text": "普段は仕事と介護を両立させており、負担が大きかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 32,
+    "probationYears": null
+   },
+   "real": "懲役2年8か月",
+   "first": "",
+   "why": "裁判所は生命に必要な保護を欠いたことと死亡を結び付けた。一方、普段の介護の状況や負担を考慮して刑を減じた。",
+   "charge": "保護責任者遺棄致死",
+   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
+   "request": "懲役4年",
+   "year": 2025,
+   "record": {
+    "court": "神戸地方裁判所姫路支部",
+    "date": "2025-11-28",
+    "number": "令和6年（わ）第533号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-97221.pdf",
+   "help": "child"
+  },
+  {
+   "id": "71",
+   "title": "作品の無断掲載",
+   "headline": "漫画を許可なく公開したサイトの運営者が裁かれた。",
+   "category": "情報・技術",
+   "ck": 8,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "運営者は仲間と画像を繰り返し配信できる状態にした。"
+    },
+    {
+     "text": "サイトの広告から報酬を得ていた。"
+    },
+    {
+     "text": "犯罪による収益など6000万円を超える金額を隠す行為も審理された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 36,
+    "probationYears": null
+   },
+   "real": "懲役3年",
+   "first": "ほかに、罰金1000万円と、追徴6257万1336円。",
+   "why": "裁判所は大量の無断配信と収益を隠した行為を重視した。別サイトに関わる報酬も含め、対象となった金額の全額を追徴した。",
+   "charge": "著作権法違反、組織的犯罪処罰法違反",
+   "chargeNote": "人の作品を無断で使う罪と、犯罪で得たお金を隠す罪",
+   "request": "懲役4年6か月と、罰金1000万円と、判決と同じ額の追徴",
+   "year": 2021,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2021-06-02",
+    "number": "令和元年（わ）第1181号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90489.pdf"
+  },
+  {
+   "id": "96",
+   "title": "店舗への強盗と役割分担",
+   "headline": "時計店で従業員が脅され、腕時計41点が奪われた。商品を持ち出した人の責任を考える。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は報酬を得るため、指示を受けて現場に行った。"
+    },
+    {
+     "text": "仲間が陳列ケースを壊し、被告人が商品を袋に入れた。"
+    },
+    {
+     "text": "奪われた時計の販売価格は合計約6900万円だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 32,
+    "probationYears": null
+   },
+   "real": "懲役2年8か月",
+   "first": "",
+   "why": "裁判所は従属的な立場や反省を認めた。一方、自ら商品を持ち出す重要な役割と被害の規模を踏まえ、実刑を選んだ。",
+   "charge": "強盗",
+   "chargeNote": "暴力や脅しで、人の物を奪う罪",
+   "request": "懲役5年",
+   "year": 2022,
+   "record": {
+    "court": "京都地方裁判所",
+    "date": "2022-10-20",
+    "number": "令和4年（わ）第731号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91538.pdf"
+  },
+  {
+   "id": "119",
+   "title": "雨のトンネルでの事故",
+   "headline": "トンネル内で車が対向車線へ飛び出し、対向車の運転者が亡くなった。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "雨で路面がぬれ、道幅が狭く、見通しの悪いカーブだった。"
+    },
+    {
+     "text": "裁判所は走行速度を時速約90〜100キロと認定した。"
+    },
+    {
+     "text": "被告人が日常的に運転を始めてから約1か月だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 54,
+    "probationYears": null
+   },
+   "real": "懲役4年6か月",
+   "first": "",
+   "why": "裁判所は道路の形や路面の状態に照らし、車を制御するのが難しい速度だったと認めた。運転経験が浅い中で技術を過信した点も指摘した。",
+   "charge": "危険運転致死傷",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役5年6か月",
+   "year": 2004,
+   "record": {
+    "court": "長野地方裁判所",
+    "date": "2004-03-17",
+    "number": "平成15年（わ）第142号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6486.pdf"
+  },
+  {
+   "id": "103",
+   "title": "子どもの財産を管理する人の責任",
+   "headline": "未成年後見人として子どもの財産を管理していた人が、子どものお金を使い込んだとして裁判にかけられました。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "預かったお金の多くは、両親を亡くした子どもの生活を支えるためのものでした。"
+    },
+    {
+     "text": "裁判所は、後見人が一部の財産を家庭裁判所に知らせず、虚偽の報告をしながら、3年以上にわたって横領を繰り返したと認定しました。"
+    },
+    {
+     "text": "弁護側は家庭裁判所の対応も被害拡大に関係したと主張しました。裁判所は、後見人の説明が事実と異なり、届け出ていない口座などを広く調べることは難しかったとしました。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 72,
+    "probationYears": null
+   },
+   "real": "懲役6年",
+   "first": "",
+   "why": "裁判所は、子どもの将来の資金が失われ、後見人の公的な責任が裏切られたことを重く見ました。同種の事件の刑や一部の弁償なども考慮しました。この刑には、業務上横領のほか、詐欺と窃盗も含まれます。",
+   "charge": "業務上横領、詐欺、窃盗",
+   "chargeNote": "仕事や役目で預かっている物を自分の物にする罪など",
+   "request": "懲役10年",
+   "year": 2017,
+   "record": {
+    "court": "仙台地方裁判所",
+    "date": "2017-02-02",
+    "number": "平成28年（わ）第39号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87239.pdf"
+  },
+  {
+   "id": "104",
+   "title": "地域で集めた会費",
+   "headline": "自治会の会計担当者が会費を横領し、勤務先からも現金を盗んだ。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "自治会費の集金と保管を任されていた。"
+    },
+    {
+     "text": "横領は約141万円、勤務先での窃盗は約139万円に上った。"
+    },
+    {
+     "text": "勤務先には、自ら掛けていた保険から保険金が支払われた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 28,
+    "probationYears": null
+   },
+   "real": "懲役2年4か月",
+   "first": "",
+   "why": "立場と知識を利用して繰り返した点を重視した。勤務先自身の保険による補填は被告人の弁償と同じには扱わず、反省や前科のないことを考慮した。",
+   "charge": "業務上横領、窃盗",
+   "chargeNote": "役目で預かっている物を自分の物にする罪と、人の物を盗む罪",
+   "request": "懲役3年",
+   "year": 2024,
+   "record": {
+    "court": "甲府地方裁判所",
+    "date": "2024-05-13",
+    "number": "令和6年（わ）第26号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93561.pdf"
+  },
+  {
+   "id": "51",
+   "title": "子どもの死亡と刑の公平さ",
+   "headline": "幼い子どもが家庭内の暴力で亡くなった。死亡につながる暴行を直接加えた親の責任を考える。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "両親はそれぞれ子どもに暴力を繰り返し、相手の暴力を容認していた。"
+    },
+    {
+     "text": "一審は、両親の責任に差がないと判断した。"
+    },
+    {
+     "text": "検察は両親に各10年を求めた。一審は各15年とし、二審も維持した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 120,
+    "probationYears": null
+   },
+   "real": "懲役10年",
+   "first": "直接暴行を加えた親の刑です。もう一方の親は懲役8年です。",
+   "why": "最高裁は、過去の同種事件の傾向を変えること自体は認めました。ただし、刑の公平さを保つには、従来の傾向を離れて重くする具体的で説得力のある理由が必要で、この裁判では説明が足りないと判断しました。死亡につながる暴行を直接加えた親を懲役10年、直接加えていない親を懲役8年としました。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "request": "両親にそれぞれ懲役10年",
+   "year": 2014,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2014-07-24",
+    "number": "平成25年（あ）第689号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84339.pdf",
+   "help": "child"
+  },
+  {
+   "id": "67",
+   "title": "交際の拒絶と暴力",
+   "headline": "一方的に好意を抱いた相手を刃物で襲い、重傷を負わせた。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は以前から相手に贈り物を渡していた。"
+    },
+    {
+     "text": "拒絶されたことに怒り、相手を繰り返し攻撃した。"
+    },
+    {
+     "text": "被害者は事件後もリハビリを続け、仕事に大きな影響が出た。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 174,
+    "probationYears": null
+   },
+   "real": "懲役14年6か月",
+   "first": "",
+   "why": "裁判所は殺意を認め、攻撃の危険と生活に残る影響を重く見た。弁護人を通じた弁償の申し出なども考慮した。",
+   "charge": "殺人未遂、銃刀法違反",
+   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪と、ナイフを持ち歩いた罪",
+   "request": "懲役17年",
+   "year": 2017,
+   "record": {
+    "court": "東京地方裁判所立川支部",
+    "date": "2017-02-28",
+    "number": "平成28年（わ）第944号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86712.pdf"
+  },
+  {
+   "id": "106",
+   "title": "報道機関と人質事件",
+   "headline": "報道機関の事務所で受付担当者が人質にされた。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は会社の代表者に会うことを求めた。"
+    },
+    {
+     "text": "受付担当者を刃物で脅して拘束した。"
+    },
+    {
+     "text": "早い段階で取り押さえられた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 24,
+    "probationYears": null
+   },
+   "real": "懲役2年",
+   "first": "",
+   "why": "裁判所は、他の類似事件を参考にしており、社会に危険が広がるおそれもあるとした。謝罪の言葉などを考慮しても実刑が必要と判断した。",
+   "charge": "人質による強要など",
+   "chargeNote": "人質を取って、要求を通そうとする罪",
+   "request": "懲役3年",
+   "year": 2003,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2003-11-11",
+    "number": "平成15年（わ）第2421号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7598.pdf"
+  },
+  {
+   "id": "121",
+   "title": "下校中の子どもと飲酒運転",
+   "headline": "飲酒した運転者のトラックが、下校中の子どもたちに衝突しました。亡くなった子どもと、大けがをした子どもがいます。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "裁判所は、運転者が以前から勤務中に酒を飲んで運転しており、周囲に指摘され、上司から注意されたこともあったと認定しました。"
+    },
+    {
+     "text": "運転者はその時間に子どもが通学路を使うと分かっていました。飲酒直後に運転を再開し、走行中に酒の影響で居眠りをしたと認定されました。"
+    },
+    {
+     "text": "運転者は法廷で罪を認めました。裁判所は、反省しようとする態度がうかがわれ、保険による賠償も見込まれるとしました。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 168,
+    "probationYears": null
+   },
+   "real": "懲役14年",
+   "first": "",
+   "why": "裁判所は、危険運転致死傷の罪を認めました。運転の危険性、繰り返し飲酒運転をしていたこと、被害の重大さを重く見て、本人に有利な事情が刑に与える影響は小さいと判断しました。",
+   "charge": "危険運転致死傷",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役15年",
+   "year": 2022,
+   "record": {
+    "court": "千葉地方裁判所",
+    "date": "2022-03-25",
+    "number": "令和3年（わ）第1204号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91083.pdf"
+  },
+  {
+   "id": "107",
+   "title": "航空機をめぐる虚偽の連絡",
+   "headline": "出発予定の航空便に危険があるという虚偽の電話で、運航が遅れた。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "大規模なテロ事件の後で、航空会社は警備を強化していた。"
+    },
+    {
+     "text": "乗客と手荷物の厳重な検査が必要になった。"
+    },
+    {
+     "text": "出発は1時間18分遅れた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 16,
+    "probationYears": null
+   },
+   "real": "懲役1年4か月",
+   "first": "",
+   "why": "裁判所は、厳しい警備が必要な時期を利用し、現実に業務を大きく妨げた点を重視した。被告人の予想を超えた影響でも執行猶予は付けなかった。",
+   "charge": "威力業務妨害",
+   "chargeNote": "人をおどすなどして、仕事を妨害する罪",
+   "request": "懲役2年",
+   "year": 2002,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2002-01-23",
+    "number": "平成13年（わ）第2553号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7787.pdf"
+  },
+  {
+   "id": "80",
+   "title": "水辺での死亡と証拠",
+   "headline": "海で妻が溺れて亡くなり、夫が殺人の罪に問われた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "夫は殺害を否定した。"
+    },
+    {
+     "text": "裁判所は、溺れた場所の近くに第三者がおらず、夫が行為に及べる時間もあったと認めた。"
+    },
+    {
+     "text": "事件前の保険契約やインターネットの検索履歴も調べられた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 228,
+    "probationYears": null
+   },
+   "real": "懲役19年",
+   "first": "",
+   "why": "裁判所は溺れた経緯や現場の状況から、夫による殺人と認めた。事前の検索や契約から計画性と保険金を得る目的も認定した。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "request": "懲役20年",
+   "year": 2021,
+   "record": {
+    "court": "和歌山地方裁判所",
+    "date": "2021-03-23",
+    "number": "平成30年（わ）第142号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90225.pdf"
+  },
+  {
+   "id": "109",
+   "title": "住宅付近に置かれた爆発物",
+   "headline": "かつての同級生の家族が住む住宅で爆発物を爆発させた。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人側は、学生時代のいじめが背景にあると主張した。"
+    },
+    {
+     "text": "爆発したのは同級生の両親が暮らす住宅だった。"
+    },
+    {
+     "text": "別の場所でも複数の爆発物を所持していた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 144,
+    "probationYears": null
+   },
+   "real": "懲役12年",
+   "first": "",
+   "why": "裁判所は、主張された過去の出来事があったとしても家族まで危険にさらす理由にならないとした。使用と所持の双方の危険を考慮した。",
+   "charge": "爆発物取締罰則違反",
+   "chargeNote": "人や物を傷つける目的で、爆発物を作ったり、使ったりする罪",
+   "request": "懲役15年",
+   "year": 2004,
+   "record": {
+    "court": "福井地方裁判所",
+    "date": "2004-09-07",
+    "number": "平成15年（わ）第252号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7864.pdf"
+  },
+  {
+   "id": "68",
+   "title": "家庭内での監禁と死亡",
+   "headline": "両親が成人の娘を約10年にわたり監禁し、娘が亡くなった。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "娘は狭い部屋から自由に出られなかった。"
+    },
+    {
+     "text": "両親側は、娘の状態に合わせた療養だったと説明した。"
+    },
+    {
+     "text": "著しく衰弱した後も、生きるために必要な保護を受けられなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 156,
+    "probationYears": null
+   },
+   "real": "懲役13年",
+   "first": "両親にそれぞれ言い渡されました。",
+   "why": "裁判所は長期にわたり自由を奪い尊厳を損ねたことを重視した。監禁と、保護を怠って死亡させた責任を合わせて両親を同じ刑とした。",
+   "charge": "監禁、保護責任者遺棄致死",
+   "chargeNote": "人を閉じ込める罪と、世話をする立場の人が必要な世話をせずに死なせる罪",
+   "request": "両親にそれぞれ懲役13年",
+   "year": 2020,
+   "record": {
+    "court": "大阪地方裁判所",
+    "date": "2020-03-12",
+    "number": "平成30年（わ）第124号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89480.pdf"
+  },
+  {
+   "id": "110",
+   "title": "山林の火災",
+   "headline": "林への放火で約31万平方メートルが焼けた。一連の放火や窃盗も裁かれた。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "最初の山火事の後にも、別の林などに4回火をつけた。"
+    },
+    {
+     "text": "工場に入り、休憩所にも火をつけた。"
+    },
+    {
+     "text": "複数の場所で工具などを盗んだ。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 216,
+    "probationYears": null
+   },
+   "real": "懲役18年",
+   "first": "",
+   "why": "裁判所は類似例が少ない大規模な山火事の評価を検討した。被害の規模に加え、放火の繰り返しや侵入、窃盗も含めて刑を決めた。",
+   "charge": "森林法違反（森林放火）など",
+   "chargeNote": "他人の森林に火をつける罪など",
+   "request": "懲役25年",
+   "year": 2006,
+   "record": {
+    "court": "松山地方裁判所",
+    "date": "2006-06-22",
+    "number": "平成17年（わ）第370号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-33361.pdf"
+  },
+  {
+   "id": "115",
+   "title": "介護を必要とする人の置き去り",
+   "headline": "自力で起き上がれない母親を家に残して外出し、母親が亡くなった。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は母親と二人で暮らし、世話をしてきた。"
+    },
+    {
+     "text": "母親に介助が必要だと知りながら、必要な手配をせずに遊びに出た。"
+    },
+    {
+     "text": "母親は栄養不足と寒さで亡くなった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は、保護する責任と危険を理解しながら母親を残した点を重く見た。従来の世話や反省を考慮しても実刑が必要とした。",
+   "charge": "保護責任者遺棄致死",
+   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
+   "request": "懲役5年",
+   "year": 2004,
+   "record": {
+    "court": "金沢地方裁判所",
+    "date": "2004-06-24",
+    "number": "平成16年（わ）第55号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-7887.pdf"
+  },
+  {
+   "id": "56",
+   "title": "集団内での性被害",
+   "headline": "飲酒の場で3人が性的暴力を受けた。中心となった人物の責任を考える。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "複数人が関与し、被害者が抵抗できない状態で行為に及んだ。"
+    },
+    {
+     "text": "被告人は事件の計画や実行の指示に関わった。"
+    },
+    {
+     "text": "被害者の友人が近づくのを妨げる行動も取った。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 168,
+    "probationYears": null
+   },
+   "real": "懲役14年",
+   "first": "",
+   "why": "裁判所は被告人が一連の行為を主導したと認めた。共に関与した人の中でも責任が特に重いと判断した。",
+   "charge": "準強姦（当時の罪名）",
+   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
+   "year": 2004,
+   "record": {
+    "court": "東京地方裁判所",
+    "date": "2004-11-02",
+    "number": "平成15年合（わ）第275号など"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-5530.pdf",
+   "help": "sexual"
+  },
+  {
+   "id": "69",
+   "title": "医療と生命に関わる判断",
+   "headline": "医師が患者の依頼を受けて命を奪った事件と、別の人の殺害などが一緒に裁かれた。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "医師と患者は短いやり取りをした後、約15分間面会した。"
+    },
+    {
+     "text": "裁判所は十分な診察や意思確認がされず、報酬の支払いを待って行動したと認めた。"
+    },
+    {
+     "text": "別の殺人についても、医師が計画の中心を担ったとされた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 216,
+    "probationYears": null
+   },
+   "real": "懲役18年",
+   "first": "",
+   "why": "裁判所は別の殺人の計画性を特に重く見た。患者の依頼を受けた嘱託殺人と公文書偽造も含む刑で、患者の一件だけの刑ではない。",
+   "charge": "殺人、嘱託殺人、有印公文書偽造",
+   "chargeNote": "嘱託殺人は、本人に頼まれて人を殺害する罪",
+   "request": "懲役23年",
+   "year": 2024,
+   "record": {
+    "court": "京都地方裁判所",
+    "date": "2024-03-05",
+    "number": "令和2年（わ）第773号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92835.pdf",
+   "help": "wish"
+  },
+  {
+   "id": "53",
+   "title": "乳児の死亡と証拠",
+   "headline": "乳児が父親から暴力を受け、亡くなった。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "父親は普段から育児に関わっていた。"
+    },
+    {
+     "text": "その日は夜泣きが続き、父親は乳児を激しく揺さぶるなどした。"
+    },
+    {
+     "text": "直後に救命のための措置を取り、裁判でも罪を認めた。"
     }
    ],
    "answer": {
     "kind": "prison",
     "months": 60,
-    "probationYears": null,
-    "display": "懲役5年（一審も懲役5年。二審は一審の刑を認めた。妻は懲役2年6か月）"
+    "probationYears": null
    },
-   "prosecutorRequest": "懲役7年",
-   "court": "大阪高等裁判所",
+   "real": "懲役5年",
+   "first": "",
+   "why": "裁判所は、他の人に育児の協力を求めるなどの方法を十分検討せず暴力に及んだ点を指摘した。救命のための行動や反省も考慮した。",
+   "charge": "傷害致死",
+   "chargeNote": "人にけがをさせ、その結果死亡させる罪。殺すつもりがなかった場合",
+   "request": "懲役10年",
+   "year": 2019,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2019-05-15",
+    "number": "平成30年（わ）第833号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88773.pdf",
+   "help": "child"
+  },
+  {
+   "id": "101",
+   "title": "薬物と食べ物をめぐる事件",
+   "headline": "飲食の相手を薬で抵抗できない状態にして、カードを奪った。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "会う前から準備して、約2週間に4件を繰り返した。"
+    },
+    {
+     "text": "奪ったクレジットカードは計9枚で、一部が買い物に使われた。"
+    },
+    {
+     "text": "カードを奪われた人たちに弁償し、示談が成立した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "計画性と身体への危険、カードが実際に使われたことを重く見た。弁償や更生支援も考慮し、昏酔強盗4件と詐欺1件を合わせて刑を決めた。",
+   "charge": "昏酔強盗、詐欺",
+   "chargeNote": "人を薬などで眠らせて物を盗む罪と、人をだます罪",
+   "request": "懲役7年",
+   "year": 2016,
+   "record": {
+    "court": "仙台地方裁判所",
+    "date": "2016-12-15",
+    "number": "平成27年（わ）第394号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-86511.pdf"
+  },
+  {
+   "id": "21",
+   "title": "高齢の知人への暴力",
+   "headline": "倒れた高齢の知人に暴力を繰り返した人が、殺人未遂に問われた。",
+   "category": "暴力・防衛",
+   "ck": 9,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "相手から飲酒時の振る舞いを注意されたことがきっかけだった。"
+    },
+    {
+     "text": "被告人は倒れて抵抗できない相手を繰り返し蹴り、けがをさせた。"
+    },
+    {
+     "text": "事件直後の発言が殺意を示すか、過去の言動と合わせて検討された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 18,
+    "probationYears": null
+   },
+   "real": "懲役1年6か月",
+   "first": "",
+   "why": "裁判所は発言が一時的な怒りの表れである可能性を否定できず、殺意の証明が足りないとした。殺人未遂の主張を退けて傷害罪を認めた。",
+   "charge": "殺人未遂（起訴された罪）",
+   "chargeNote": "殺意をもって人を死亡させようとしたが、死亡しなかった場合の罪",
+   "request": "懲役6年",
+   "year": 2004,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2004-10-18",
+    "number": "平成16年（わ）第257号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8126.pdf"
+  },
+  {
+   "id": "135",
+   "title": "警察の追跡中の事故",
+   "headline": "警察に追われる車が赤信号の交差点に突入し、1人が死亡、4人が負傷した。",
+   "category": "交通・運輸",
+   "ck": 5,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "交差点に入った時の速度は時速約160キロだった。"
+    },
+    {
+     "text": "別の車に衝突した後、さらにもう1台に衝突した。"
+    },
+    {
+     "text": "この裁判では、高齢者から金銭をだまし取った詐欺への関与も審理された。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 204,
+    "probationYears": null
+   },
+   "real": "懲役17年",
+   "first": "",
+   "why": "裁判所は極めて高い速度で赤信号を無視した危険と死傷結果を重視した。詐欺で担った役割など、他の罪も含めた刑である。",
+   "charge": "危険運転致死傷、道路交通法違反、詐欺",
+   "chargeNote": "危険な運転で人を死なせたり、けがをさせたりする罪と、助けずに逃げる罪、人をだます罪",
+   "request": "懲役20年",
+   "year": 2017,
+   "record": {
+    "court": "東京地方裁判所",
+    "date": "2017-10-17",
+    "number": "平成28年合（わ）第94号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-87305.pdf"
+  },
+  {
+   "id": "111",
+   "title": "ネット上での嫌がらせと共犯",
+   "headline": "大学に爆破予告が届いた。実際に送信した人とは別に、計画を提案した人が裁かれた。",
+   "category": "情報・技術",
+   "ck": 8,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "背景には、特定の人への嫌がらせをする集団で認められたい思いがあった。"
+    },
+    {
+     "text": "被告人は予告を提案し、送信先の情報を集めた。"
+    },
+    {
+     "text": "送信は共犯者が行った。著作権侵害や文書の偽造なども裁判の対象になった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 36,
+    "probationYears": null
+   },
+   "real": "懲役3年",
+   "first": "",
+   "why": "裁判所は、送信を直接しなくても提案や準備に関わったことを重視した。集団内での評価などを求めて複数の犯罪を重ねた点も考慮した。",
+   "charge": "威力業務妨害、著作権法違反、窃盗など",
+   "chargeNote": "仕事を妨害する罪、人の作品を無断で使う罪、人の物を盗む罪など",
+   "request": "懲役5年",
+   "year": 2024,
+   "record": {
+    "court": "東京地方裁判所",
+    "date": "2024-06-13",
+    "number": "令和5年刑（わ）第1462号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93545.pdf"
+  },
+  {
+   "id": "112",
+   "title": "繰り返される無言電話",
+   "headline": "ある家族への嫌がらせが、勤務先への千回を超える無言電話などに広がった。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は交際相手と別の人との関係を疑っていた。"
+    },
+    {
+     "text": "家族の車が傷つけられ、名誉を傷つけるビラも配られた。"
+    },
+    {
+     "text": "家族の勤務先への無言電話などは1212回に上った。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 24,
+    "probationYears": null
+   },
+   "real": "懲役2年",
+   "first": "",
+   "why": "裁判所は生活の場や職場にまで複数の方法で被害を広げたことを重視し、執行猶予を付けなかった。",
+   "charge": "脅迫、業務妨害、名誉毀損など",
+   "chargeNote": "人をおどす罪、仕事を妨害する罪、人の評判を傷つける罪など",
+   "request": "懲役3年",
+   "year": 2001,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2001-12-19",
+    "number": "平成13年（わ）第184号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-8217.pdf"
+  },
+  {
+   "id": "78",
+   "title": "子どもの食事を制限した知人の責任",
+   "headline": "食事を十分に与えられなかった子どもが亡くなった。母親の知人の責任を考える。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "裁判所は、知人が母親をだまし、収入のほとんどを取り上げたと認めた。"
+    },
+    {
+     "text": "知人は外部から食べ物を受け取ったり、公的機関や病院に助けを求めたりしないよう指示した。"
+    },
+    {
+     "text": "子どもが著しく衰弱した後も、こうした制限は続いた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 180,
+    "probationYears": null
+   },
+   "real": "懲役15年",
+   "first": "",
+   "why": "裁判所は知人が食料の確保を難しくする状況を主導し、危険を認識していたことを重視した。保護責任者遺棄致死のほか財産に関する罪も含む。",
+   "charge": "保護責任者遺棄致死、詐欺、窃盗",
+   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪、人をだましてお金を受け取る罪、物を盗む罪",
+   "request": "懲役15年",
    "year": 2022,
-   "instance": "二審",
-   "source": {
-    "type": "court",
-    "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91249.pdf",
-    "known": "森友学園問題",
-    "show": true
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2022-09-21",
+    "number": "令和3年（わ）第299号"
    },
-   "checks": {
-    "facts": "ai",
-    "human": null,
-    "finality": null
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92340.pdf",
+   "help": "child"
+  },
+  {
+   "id": "72",
+   "title": "配偶者の死亡と差戻し",
+   "headline": "自宅で妻が亡くなり、夫が殺人罪に問われた。死亡に至った経緯が争われた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "差戻し後の二審",
+   "sk": "remand",
+   "facts": [
+    {
+     "text": "一審は夫が殺害したと判断した。"
+    },
+    {
+     "text": "最高裁が事件を差し戻し、二審で改めて証拠が検討された。"
+    },
+    {
+     "text": "室内の痕跡や衣服に残った資料と、夫の説明が合うかが調べられた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 132,
+    "probationYears": null
    },
+   "real": "懲役11年",
+   "first": "",
+   "why": "差戻し後の二審は、自ら命を絶った可能性を含めて検討した上で、夫による殺害を認めた一審の判断は不合理でないとして控訴を退けた。",
+   "charge": "殺人",
+   "chargeNote": "殺意をもって人を死亡させる罪",
+   "year": 2024,
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "2024-07-18",
+    "number": "令和4年（う）第1834号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93305.pdf"
+  },
+  {
+   "id": "116",
+   "title": "海外からの郵便物",
+   "headline": "海外から覚醒剤約2キロが入った郵便物が送られた。国内の受取役の責任を考える。",
+   "category": "社会・公共",
+   "ck": 6,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "輸入は組織的に計画されていた。"
+    },
+    {
+     "text": "被告人は他の人の指示に従う立場だった。"
+    },
+    {
+     "text": "裁判所は、違法薬物が入っている可能性を強く認識しながら報酬を求めて関与したと認めた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 108,
+    "probationYears": null
+   },
+   "real": "懲役9年",
+   "first": "ほかに、罰金300万円。",
+   "why": "量が多く、国内に広がる危険が大きかった。指示を受ける立場でも受取役は不可欠とし、事実を認めた点も考慮した。",
+   "charge": "覚醒剤取締法違反、関税法違反",
+   "chargeNote": "利益のために、覚醒剤を日本に持ち込む罪",
+   "request": "懲役10年と、罰金300万円",
+   "year": 2019,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2019-09-20",
+    "number": "令和元年（わ）第333号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-88966.pdf"
+  },
+  {
+   "id": "54",
+   "title": "性被害と相手の状態の認識",
+   "headline": "飲酒後に眠り込んだ人への性的行為をめぐり、被告人が相手の状態を認識していたかが争われた。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "一審は被害者が抵抗できない状態だったと認めた。"
+    },
+    {
+     "text": "一方、被告人がその状態を認識していたかには疑いが残るとして無罪とした。"
+    },
+    {
+     "text": "二審は被告人に質問し、本人が相手の状態を直接見ていたことを検討した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "二審は認識を認めて有罪とした。最高裁は、二審が中心的な争点について証拠を調べた上で自ら判決をした手続を認め、上告を退けた。",
+   "charge": "準強姦（当時の罪名）",
+   "chargeNote": "酔うなどして抵抗できない人に、性的暴行をする罪。いまは「不同意性交等」という罪になっている",
+   "year": 2021,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2021-05-12",
+    "number": "令和2年（あ）第343号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90293.pdf",
+   "help": "sexual"
+  },
+  {
+   "id": "117",
+   "title": "家族が亡くなった後の行動",
+   "headline": "同居していた母親の死亡を届け出ず、年金などを受け取り続けた。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は母親の遺体を自宅に隠した。"
+    },
+    {
+     "text": "死亡を届け出ると支給が止まり、生活できなくなると考えた。"
+    },
+    {
+     "text": "以前の刑の執行猶予期間中に起きた事件だった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 18,
+    "probationYears": null
+   },
+   "real": "懲役1年6か月",
+   "first": "",
+   "why": "遺体を隠したことと年金などをだまし取ったことが裁かれた。裁判所は事実を認めた点や、生前に母親を介護していた事情も考慮した。",
+   "charge": "死体遺棄、詐欺",
+   "chargeNote": "遺体を隠したり捨てたりする罪と、人をだましてお金を受け取る罪",
+   "request": "懲役2年6か月",
+   "year": 2025,
+   "record": {
+    "court": "大分地方裁判所",
+    "date": "2025-09-05",
+    "number": "令和7年（わ）第138号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-94709.pdf"
+  },
+  {
+   "id": "126",
+   "title": "禁止命令の後に起きた事件",
+   "headline": "禁止命令を受けていた人が、元交際相手を路上で殺害した。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被害者はそれまでの行為について警察に相談していた。"
+    },
+    {
+     "text": "禁止命令から事件までは約1か月半だった。"
+    },
+    {
+     "text": "被告人は路上で相手を追い、倒れた後も攻撃を続けた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 240,
+    "probationYears": null
+   },
+   "real": "懲役20年",
+   "first": "",
+   "why": "裁判所は被害者が相談したことへの逆恨みや、強い殺意を伴う執拗な攻撃を重く見た。ストーカー規制法違反と別の人への傷害を含む刑である。",
+   "charge": "殺人、ストーカー規制法違反、傷害など",
+   "chargeNote": "殺意をもって人を死亡させる罪と、つきまとう罪など",
+   "request": "懲役30年",
+   "year": 2024,
+   "record": {
+    "court": "福岡地方裁判所",
+    "date": "2024-06-28",
+    "number": "令和5年（わ）第61号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-93338.pdf"
+  },
+  {
+   "id": "127",
+   "title": "相次いだ爆発と周囲の安全",
+   "headline": "約2か月の間に爆発を伴う事件が5件起き、同じ人によるものかが争われた。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は関与を否定した。"
+    },
+    {
+     "text": "裁判所は文書や防犯カメラの映像などを検討した。"
+    },
+    {
+     "text": "弁護側は、逮捕後にも似た事件があったと指摘した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 216,
+    "probationYears": null
+   },
+   "real": "懲役18年",
+   "first": "",
+   "why": "裁判所は後の事件との違いを指摘し、複数の間接的な事実を合わせて被告人の関与を認めた。危険を増す行為の繰り返しを重く見て、窃盗なども合わせて刑を決めた。",
+   "charge": "現住建造物等放火、激発物破裂、窃盗など",
+   "chargeNote": "建物に火をつける罪、ガスなどを爆発させて物を壊す罪、人の物を盗む罪など",
+   "request": "懲役20年",
+   "year": 2016,
+   "record": {
+    "court": "札幌地方裁判所",
+    "date": "2016-03-11",
+    "number": "平成26年（わ）第396号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-85911.pdf"
+  },
+  {
+   "id": "128",
+   "title": "投資をめぐる資金の募集",
+   "headline": "資産の裏付けと高い配当をうたい、8人から合計1億円を集めた人が詐欺などに問われた。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は海外で成功した資産家だと説明したが、多額の債務を抱えていた。"
+    },
+    {
+     "text": "元本を保証し、月に2〜3％の配当を約束した。"
+    },
+    {
+     "text": "当初の説明を信じた人が、新たに人を勧誘する側にもなった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "ほかに、罰金200万円。",
+   "why": "裁判所は、支払いの実績を作りながら組織を通じて被害を広げた点を重視した。出資法違反による経済的な利益を戒めるため、罰金も科した。",
+   "charge": "詐欺、出資法違反",
+   "chargeNote": "人をだましてお金を受け取る罪と、許可なく大勢からお金を集める罪",
+   "request": "懲役10年と、罰金200万円",
+   "year": 2021,
+   "record": {
+    "court": "名古屋地方裁判所",
+    "date": "2021-06-16",
+    "number": "平成31年（わ）第451号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90639.pdf"
+  },
+  {
+   "id": "125",
+   "title": "子どもの命を守る義務",
+   "headline": "幼い子どもが十分な食事や医療を受けられず亡くなった。母親の責任を考える。",
+   "category": "家庭・養育",
+   "ck": 4,
+   "stage": "二審",
+   "sk": "second",
+   "facts": [
+    {
+     "text": "家庭で食事が制限され、子どもは栄養不良になった。"
+    },
+    {
+     "text": "弁護側は、夫からの心理的な支配が行動を制約したと主張した。"
+    },
+    {
+     "text": "裁判所は母親が夫に抵抗した場面や、自分で行動できた機会も調べた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 96,
+    "probationYears": null
+   },
+   "real": "懲役8年",
+   "first": "",
+   "why": "二審は夫に逆らいにくかった面を認めつつ、その支配の程度を検討した。必要な保護をしなかった責任について、一審の刑が重すぎるとはいえないとした。",
+   "charge": "保護責任者遺棄致死",
+   "chargeNote": "世話をする立場の人が必要な世話をせずに死なせる罪",
+   "request": "懲役11年",
+   "year": 2020,
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "2020-09-08",
+    "number": "令和元年（う）第1922号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89742.pdf",
+   "help": "child"
+  },
+  {
+   "id": "132",
+   "title": "高速バスの乗客と運転者",
+   "headline": "走行中の高速バスで運転者が刃物で脅され、乗客らが人質になった。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人は社会の注目を集めようとした。"
+    },
+    {
+     "text": "運転者は運転中に警察と連絡するよう求められた。"
+    },
+    {
+     "text": "休憩施設で乗客33人が先に解放され、運転者はその後も対応を続けた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 48,
+    "probationYears": null
+   },
+   "real": "懲役4年",
+   "first": "",
+   "why": "裁判所は走行中の危険に加え、乗客が降りた後も続いた運転者の恐怖を重視した。家族の支援なども考慮した。",
+   "charge": "人質による強要など",
+   "chargeNote": "人質を取って、要求を通そうとする罪",
+   "request": "懲役5年",
+   "year": 2004,
+   "record": {
+    "court": "長野地方裁判所",
+    "date": "2004-02-18",
+    "number": "平成15年（わ）第231号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6490.pdf"
+  },
+  {
+   "id": "133",
+   "title": "通貨の偽造",
+   "headline": "1万円札を偽造し、一部を支払いに使った。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "被告人が偽造した紙幣は18枚だった。"
+    },
+    {
+     "text": "そのうち3枚を使った行為が裁かれた。"
+    },
+    {
+     "text": "事件後、作成に使ったデータを消去した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 20,
+    "probationYears": null
+   },
+   "real": "懲役1年8か月",
+   "first": "",
+   "why": "裁判所は計画性や証拠を隠そうとした行動を重く見た。勤務先が雇用の継続を申し出たなど、更生を支える事情も検討した。",
+   "charge": "通貨偽造、偽造通貨行使",
+   "chargeNote": "偽のお金を作ったり、使ったりする罪",
+   "year": 2003,
+   "record": {
+    "court": "新潟地方裁判所",
+    "date": "2003-09-16",
+    "number": "平成15年（わ）第211号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-6513.pdf"
+  },
+  {
+   "id": "134",
+   "title": "住宅付近で火を扱う責任",
+   "headline": "深夜、住宅のすぐ近くで起こした火が燃え移り、住人2人が亡くなった。",
+   "category": "火災・危険",
+   "ck": 7,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "住宅が密集し、深夜で火災を発見しにくい時間だった。"
+    },
+    {
+     "text": "被告人は燃える物を加えて火を大きくした。"
+    },
+    {
+     "text": "当初から住宅を燃やすつもりだったとまでは認められなかった。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 192,
+    "probationYears": null
+   },
+   "real": "懲役16年",
+   "first": "",
+   "why": "裁判所は途中の行動も含めて放火の故意を認めた。延焼の危険と2人の死亡を重く見た。廃棄物の焼却や自転車の横領も含む刑である。",
+   "charge": "現住建造物等放火、重過失致死など",
+   "chargeNote": "人が住んでいる建物に火をつける罪と、ひどい不注意で人を死なせる罪",
+   "request": "懲役16年",
+   "year": 2020,
+   "record": {
+    "court": "大阪地方裁判所",
+    "date": "2020-07-08",
+    "number": "令和元年（わ）第2326号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89617.pdf"
+  },
+  {
+   "id": "136",
+   "title": "夜間の子どもの安全",
+   "headline": "夜間に小型トラックが道路の端にいた子ども2人をはね、2人とも亡くなった。",
+   "category": "自由・安全",
+   "ck": 3,
+   "stage": "一審",
+   "sk": "first",
+   "facts": [
+    {
+     "text": "運転者は酒を飲み、走行中に居眠り状態になった。"
+    },
+    {
+     "text": "裁判では、運転者が自分の状態をどこまで認識していたかが争われた。"
+    },
+    {
+     "text": "運転者は以前から飲酒運転を繰り返していた。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 168,
+    "probationYears": null
+   },
+   "real": "懲役14年",
+   "first": "",
+   "why": "裁判所は酒の影響で正常な運転が難しい状態だったと認め、危険の大きさと2人の死亡を重視した。検査用具を壊した行為も含む刑である。",
+   "charge": "危険運転致死、器物損壊",
+   "chargeNote": "酒の影響などで正常な運転が難しい状態や、ほかの車を妨害する運転などで、人を死なせたり、けがをさせたりする罪",
+   "request": "懲役18年",
+   "year": 2012,
+   "record": {
+    "court": "神戸地方裁判所",
+    "date": "2012-12-12",
+    "number": "平成23年（わ）第1226号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-83437.pdf"
+  },
+  {
+   "id": "137",
+   "title": "学校法人への補助金",
+   "headline": "学校法人の補助金申請に虚偽の内容が含まれていた。理事長だった被告人Aの責任を考える。",
+   "category": "財産・取引",
+   "ck": 1,
+   "stage": "二審",
+   "sk": "second",
+   "facts": [
+    {
+     "text": "建設費をめぐる申請のほか、教員数などに関する申請も審理された。"
+    },
+    {
+     "text": "複数の申請について、Aともう一人の被告人がどこまで関与したかが争われた。"
+    },
+    {
+     "text": "Aは一審の懲役5年が重すぎると主張した。"
+    }
+   ],
+   "answer": {
+    "kind": "prison",
+    "months": 60,
+    "probationYears": null
+   },
+   "real": "懲役5年",
+   "first": "Aの刑です。Bは懲役2年6か月で、いずれも実刑です。",
+   "why": "二審は、他の関係者の提案でもAが了承して関与した責任は変わらないとした。Aの刑を維持し、別の被告人Bには懲役2年6か月を言い渡した。",
+   "charge": "詐欺、詐欺未遂",
+   "chargeNote": "人をだましてお金を受け取る罪と、だまそうとして受け取れなかった時の罪",
+   "year": 2022,
    "record": {
     "court": "大阪高等裁判所",
     "date": "2022-04-18",
     "number": "令和2年（う）第479号"
    },
-   "why": "理事長は、契約書の金額を水増しするなどして補助金を申請していて、事件の中心人物だったとしました。幼稚園の経営のためでも、本来受け取れないお金をだまし取ったことに変わりはないとしました。妻も一緒に罪に問われ、一審の執行猶予が、二審で懲役2年6か月の実刑に変わりました。",
-   "final": "最高裁も認め、2023年1月に決定",
-   "requestSource": "報道"
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91249.pdf"
+  },
+  {
+   "id": "40",
+   "title": "ファイル共有ソフトの公開",
+   "headline": "ファイル共有ソフトの開発者が、利用者の著作権侵害を手助けした罪に問われた。",
+   "category": "情報・技術",
+   "ck": 8,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "ソフトには合法的な使い道もあった。"
+    },
+    {
+     "text": "開発者は違法な利用をしないよう注意を付け、無償で公開した。"
+    },
+    {
+     "text": "著作権を侵害する利用者がいることは認識していた。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "最高裁の多数意見は、侵害目的の利用が一部の例外にとどまらない可能性が高いことを、開発者が認識し受け入れていたとまでは証明されていないと判断した。検察の上告を退けた。",
+   "charge": "著作権法違反の手助け",
+   "chargeNote": "ほかの人が著作権を侵害するのを手助けする罪",
+   "year": 2011,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2011-12-19",
+    "number": "平成21年（あ）第1900号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-81846.pdf"
+  },
+  {
+   "id": "44",
+   "title": "ウェブサイト上のプログラム",
+   "headline": "ウェブサイトの閲覧中に端末で計算を行うプログラムを置いた運営者が、刑事責任を問われた。",
+   "category": "情報・技術",
+   "ck": 8,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "計算は暗号資産のマイニングのために行われた。"
+    },
+    {
+     "text": "閲覧者に事前の説明や同意の機会はなかった。"
+    },
+    {
+     "text": "裁判所は端末への負荷を、一般的な広告表示に伴う負荷と比較した。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "最高裁は二審を破棄し、一審を維持しました。",
+   "why": "最高裁は利用者の意図に反する動作と認めた。一方、この件の負荷や利用方法は社会的に許容できないとまではいえず、犯罪に必要な不正性がないとして一審の無罪を維持した。",
+   "charge": "不正指令電磁的記録保管",
+   "chargeNote": "使う人の意図に反する不正な指令を与えるプログラムを、ほかの人の端末で動かす目的で保管する罪",
+   "year": 2022,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2022-01-20",
+    "number": "令和2年（あ）第457号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-90869.pdf"
+  },
+  {
+   "id": "12",
+   "title": "介護施設での食事と事故",
+   "headline": "介護施設で間食を提供された入居者が亡くなり、担当した准看護師が業務上過失致死に問われた。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "二審",
+   "sk": "second",
+   "facts": [
+    {
+     "text": "入居者に提供する間食の形態が変更されていた。"
+    },
+    {
+     "text": "准看護師は変更を把握せずドーナツを提供した。"
+    },
+    {
+     "text": "二審は普段の業務で変更を知ることがどれほど容易だったかを調べた。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "",
+   "why": "二審は窒息や死亡を予見できる可能性はかなり低く、この状況で確認しなかったことが刑法上の注意義務違反とはいえないとした。一審を破棄し、死因については結論を出さなかった。",
+   "charge": "業務上過失致死",
+   "chargeNote": "仕事に必要な注意を怠って、人を死なせる罪",
+   "year": 2020,
+   "record": {
+    "court": "東京高等裁判所",
+    "date": "2020-07-28",
+    "number": "平成31年（う）第791号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89653.pdf"
+  },
+  {
+   "id": "T01",
+   "title": "入れ墨の施術と医師法",
+   "headline": "医師免許を持たない彫り師が、依頼を受けて入れ墨を施し、医師法違反に問われた。",
+   "category": "医療・介護",
+   "ck": 2,
+   "stage": "最高裁",
+   "sk": "supreme",
+   "facts": [
+    {
+     "text": "検察は行為が健康に及ぼし得る危険を重視した。"
+    },
+    {
+     "text": "二審は一審の有罪判決を破棄した。"
+    },
+    {
+     "text": "最高裁では、方法のほか、目的や社会での受け止め方も検討された。"
+    }
+   ],
+   "answer": {
+    "kind": "acquittal",
+    "months": null,
+    "probationYears": null
+   },
+   "real": "無罪",
+   "first": "最高裁は上告を棄却しました。",
+   "why": "最高裁は、依頼を受けて装飾や表現のために行うこの施術は医療や保健指導に属さないと判断した。検察の上告を退け、二審の無罪を維持した。",
+   "charge": "医師法違反",
+   "chargeNote": "医師でない人が、医療の行為を仕事として行う罪",
+   "year": 2020,
+   "record": {
+    "court": "最高裁判所",
+    "date": "2020-09-16",
+    "number": "平成30年（あ）第1790号"
+   },
+   "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-89717.pdf"
   }
  ]
 };
