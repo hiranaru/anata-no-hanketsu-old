@@ -1,5 +1,5 @@
 /* 判決の検索と通読。app.js から渡された部品だけを使い、ゲームの記録には触らない */
-window.LIBRARY = ({ EN, L, A, HELP, esc, txt, day, inst, show, langLink, cases, byId, carry, spot }) => {
+window.LIBRARY = ({ EN, L, A, helps, notes, after, BASIS, orig, esc, txt, day, inst, show, langLink, cases, byId, carry, spot }) => {
   const DATA = window.LIBRARY_DATA, TEXT = window.LIBRARY_TEXT, all = cases.filter(c => DATA[c.id] && TEXT[c.id]), by = new Map(all.map(c => [c.id, c]));
   const PAGE = 20, NEW = { q: '', topic: '', kind: '', sk: '', n: PAGE };
   /* 条件と位置。この画面を開いている間だけ覚える。row は選んだ行、origin は関連記事をたどる前の記事 */
@@ -73,9 +73,8 @@ window.LIBRARY = ({ EN, L, A, HELP, esc, txt, day, inst, show, langLink, cases, 
   const paper = s => `<li>${s.n.map(([ja, en, ps]) => `<p><span class="nm">${esc(L(ja, en))}</span> ${ps.map(p => `<a class="doc" href="${esc(s.u)}#page=${p[0]}" target="_blank" rel="noopener noreferrer">${page(p)}</a>`).join(' ')}</p>`).join('')}</li>`;
   const sources = c => { const src = DATA[c.id].src.filter(s => OK.test(s.u)), court = src.filter(s => s.r), etc = src.filter(s => !s.r), r = c.record;
     return `<section class="src"><h2>${L('出典', 'Sources')}</h2>${r ? `<p class="gap8">${esc(r.court)}${inst(c)}${day(r.date) ? L('　', ', ') + day(r.date) : ''}<br>${L('裁判所の事件番号：', 'Court case number: ')}<span lang="ja">${esc(r.number)}</span></p>` : ''}
-      ${court.length ? `<h3 class="gap16">${L('裁判所の判決・決定（PDF）', 'Court rulings (PDF, in Japanese)')}</h3><ul>${court.map(paper).join('')}</ul>` : ''}${etc.length ? `<h3 class="gap16">${L('判決とは別の資料（PDF）', 'Other material, not a ruling (PDF, in Japanese)')}</h3><ul>${etc.map(paper).join('')}</ul>` : ''}
-      ${src.length ? `<p class="sub gap8">${L('原文には、ここで省いた具体的な情報が書かれています。リンクは新しいタブで開きます。', 'The original documents contain specific details left out here. Links open in a new tab.')}</p>` : ''}
-      <p class="sub gap8">${L('裁判所の判決や決定をAIで要約しています。事情は一部を選び、プライバシーに配慮して情報を省いています。', 'This AI-assisted summary and translation covers selected facts from the court’s ruling. Some details are omitted for privacy.')}</p></section>`; };
+      ${orig(c, src.length ? `${court.length ? `<h3 class="gap16">${L('裁判所の判決・決定（PDF）', 'Court rulings (PDF, in Japanese)')}</h3><ul>${court.map(paper).join('')}</ul>` : ''}${etc.length ? `<h3 class="gap16">${L('判決とは別の資料（PDF）', 'Other material, not a ruling (PDF, in Japanese)')}</h3><ul>${etc.map(paper).join('')}</ul>` : ''}<p class="sub gap8">${L('リンクは新しいタブで開きます。', 'Links open in a new tab.')}</p>` : '')}
+      <p class="sub gap8">${BASIS}</p></section>`; };
   const read = id => {
     const c = by.get(id); if (!c) { location.replace('#library'); return; }
     const t = TEXT[id], order = S.seen ? hits() : all, i = order.findIndex(x => x.id === id), prev = order[i - 1], next = i < 0 ? null : order[i + 1];
@@ -86,11 +85,11 @@ window.LIBRARY = ({ EN, L, A, HELP, esc, txt, day, inst, show, langLink, cases, 
       <p class="sub">${L('分野：', 'Topic: ')}${esc(c.category)}${t.n ? `<br>${L('内容の注意：', 'Content note: ')}${esc(t.n)}` : ''}</p>
       <h1 class="gap8">${esc(t.t)}</h1>
       ${t.p.map((x, k) => `<p class="${k ? 'gap16' : 'read gap16'}">${txt(x)}</p>`).join('')}
-      <section><h2>${L('取り上げた裁判の結論', 'The ruling covered here')}</h2><p class="sub gap8">${L('審級：', 'Court stage: ')}${esc(c.stage)}</p><p class="ruling gap8">${t.v.split('　／　').map(x => `<span>${txt(x)}</span>`).join(' ')}</p></section>
+      <section><h2>${L('取り上げた裁判の結論', 'The ruling covered here')}</h2><p class="sub gap8">${L('審級：', 'Court stage: ')}${esc(c.stage)}${c.charge ? `<br>${L('起訴された罪：', 'Charge: ')}${esc(c.charge)}` : ''}<br>${L('裁判所が認めた罪：', 'Found by the court: ')}${esc(c.found)}</p><p class="ruling gap8">${t.v.map(([a, b]) => `<span>${txt(a + L('　', ': ') + b)}</span>`).join(' ')}</p>${t.s ? `<p class="sub gap8">${esc(t.s)}</p>` : ''}${after(c) ? `<p class="sub gap8">${L('そのあと：', 'Afterward: ')}${esc(after(c))}</p>` : ''}</section>
       <section><h2>${L('裁判所の理由', 'The court’s reasons')}</h2><p class="gap8">${txt(t.w)}</p></section>
-      <section><h2>${L('編集部からの問い', 'Questions from the editors')}</h2><ul class="ask-list">${t.q.map(x => `<li>${txt(x)}</li>`).join('')}</ul></section>
+      <section><h2>${L('編集部からの問い', 'Questions from the editors')}</h2><ul class="ask-list">${t.q.map(x => `<li>${txt(x)}</li>`).join('')}</ul>${notes(c)}</section>
       ${sources(c)}
-      ${HELP[c.help] ? `<p class="gap24">${HELP[c.help]}</p>` : ''}
+      ${helps(c)}<p class="sub gap24">${L('当事者やご家族を中傷したり、特定したり、連絡を取ったりしないでください。', 'Please do not abuse, try to identify or contact the people involved or their families.')}<br><a class="doc" href="#about">${L('このサイトの注意とお願い', 'Notes and requests about this site')}</a></p>
       ${rel.length ? `<section><h2>${L('あわせて読む', 'Related cases')}</h2><ul class="rows gap8" id="rel">${rel.map(k => row(by.get(k))).join('')}</ul></section>` : ''}
       ${i < 0 ? '' : `<nav class="turn gap48" aria-label="${L('前後の事件', 'Previous and next cases')}"><p class="sub">${L(`全${order.length}件中${i + 1}件目`, `Case ${i + 1} of ${order.length}`)}</p><div class="two gap8">${prev ? `<a class="btn" id="prev" href="#read-${prev.id}">${L('前の事件', 'Previous case')}</a>` : ''}${next ? `<a class="btn" id="next" href="#read-${next.id}">${L('次の事件', 'Next case')}</a>` : ''}</div></nav>`}
       <p class="sub gap24">${L(`作品内の番号：${c.id}（裁判所の事件番号とは別です）`, `Case number on this site: ${c.id} (not the court’s case number)`)}</p></article>`, t.t);

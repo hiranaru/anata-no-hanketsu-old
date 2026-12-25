@@ -68,8 +68,6 @@ section+section{margin-top:48px}
 .gate :focus-visible{outline-color:var(--on-wall)}
 
 /* 絵 */
-.pic{display:block;flex:none;width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pic .t{fill:var(--wood);stroke:none}.pic .b{fill:var(--bg)}.pic .i{fill:currentColor}.pic .s{fill:var(--seal);stroke:var(--seal)}
 
 /* 表紙 */
 .hero{margin:0 calc(50% - 50vw);background:var(--wall);color:var(--on-wall);text-align:center;overflow:hidden}
@@ -106,7 +104,6 @@ button,.btn{font:400 1rem/1.4 var(--gothic);letter-spacing:.02em;min-height:48px
 select{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;font:400 1rem/1.4 var(--gothic);color:var(--ink);background:var(--face);border:1px solid var(--line);border-radius:4px}
 
 /* 読んだ順に下へ増える文 */
-.grow>.pic{margin-top:8px}
 .told{margin-top:8px;color:var(--sub);font:600 1rem/1.7 var(--mincho);letter-spacing:.03em}
 .told p+p{margin-top:8px}
 
@@ -149,6 +146,7 @@ select{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;
 .folds details{border-bottom:1px solid var(--line)}
 summary{min-height:48px;padding:8px 0;cursor:pointer;line-height:1.6;align-content:center}
 details>div{padding:0 0 16px}
+.orig>summary{list-style:none}.orig>summary::-webkit-details-marker{display:none}.orig[open]>summary{border-color:var(--ink)}
 details.plain summary{min-height:44px;padding:4px 0;font-size:.9375rem}details.plain>div{padding-bottom:8px}
 textarea{width:100%;min-height:9.5em;font:inherit;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:var(--ink);resize:vertical}
 .check{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}

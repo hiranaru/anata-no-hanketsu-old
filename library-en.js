@@ -3,153 +3,271 @@ window.LIBRARY_TEXT = {
  "81": {
   "t": "Safe deposit boxes and spare keys",
   "p": [
-   "The person entrusted with keeping deposits safe used that position to take them. The court returned to why customers stored valuables there.",
-   "A manager used the bank’s spare keys and other means to take cash and gold from customers’ boxes. The court grouped the thefts into nine incidents worth over ¥390 million. The bank began paying compensation and some gold was recovered."
+   "A bank manager stole cash, gold and other property from customers’ safe deposit boxes. The manager used spare keys kept by the bank, among other means.",
+   "The court counted nine thefts and found losses of more than ¥390 million in total. The bank began compensating the customers, and some of the gold was recovered. The court had to weigh the abuse of a trusted position against the manager’s cooperation afterward."
   ],
-  "v": "Trial court · 9 years in prison",
-  "w": "The court found that customers were entitled to trust the bank with their valuables. It stressed the manager’s abuse of authority and also considered the help given in recovering the property.",
+  "v": [
+   [
+    "Trial court",
+    "9 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the customers, who trusted the bank to keep their valuables safe, were not at fault. It found the manager’s responsibility grave because the manager abused a position of control over the boxes. It also considered the manager’s help in recovering the losses.",
   "q": [
-   "How does the scope of entrusted authority affect responsibility?",
-   "Who could check each use of a bank’s spare key without placing more work on customers?"
+   "How should being trusted with wide authority at work affect a person’s responsibility?",
+   "When a bank uses a spare key, who should check, and how, to prevent the same harm?"
   ],
   "n": ""
  },
  "70": {
   "t": "Customer data taken from work",
   "p": [
-   "Could the organization have limited the loss, and how should that possibility affect the individual’s sentence?",
-   "A worker with legitimate access copied about 29.89 million records onto a personal device and supplied some to a data broker. A system designed to flag large downloads had been installed but was not operating."
+   "The defendant, whose job involved a company’s customer data, copied about 29.89 million records to a personal device without permission and gave some of them to a data broker.",
+   "The defendant had access to the data for work. There was a system to alert managers when large amounts of data were taken out, but it was not actually working. On appeal the question was whether flaws in the company’s controls should count when sentencing the defendant."
   ],
-  "v": "Trial court · 3 years and 6 months in prison and a ¥3 million fine. Appellate court · 2 years and 6 months in prison with the same fine.",
-  "w": "The appellate court found that organizational failures contributed to the spread of harm. The trial court had overlooked them. It kept the fine and cut a year from the initial three years and six months.",
+  "v": [
+   [
+    "Trial court",
+    "3 years and 6 months in prison and a fine of ¥3,000,000"
+   ],
+   [
+    "Appellate court",
+    "2 years and 6 months in prison and a fine of ¥3,000,000"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court said the defendant bore heavy responsibility for taking the data. But it also found that flaws in the company’s controls were one reason the harm spread. Because the trial court had not considered this, it cut the prison term from 3 years and 6 months to 2 years and 6 months. The fine of ¥3 million stayed the same.",
   "q": [
-   "How should weaknesses in the company’s controls affect an individual’s sentence?",
-   "After an alert system is installed, who should test whether warnings reach the right people, and how?"
+   "How should flaws in the company’s controls affect the sentence of the person who took the data?",
+   "After an alert system is installed, who should check that the warnings really arrive, and how?"
   ],
   "n": ""
  },
  "35": {
-  "t": "After the danger passed",
+  "t": "Fighting back, and what came after the fall",
   "p": [
-   "The act that caused death differed from the act punished. The turning point was the fall.",
-   "After a metal ashtray was thrown at the defendant, the defendant struck back. The other person fell and sustained the fatal head injury. Further blows after the person stopped moving caused separate injuries."
+   "During a struggle, the defendant punched the other person in the face, and after the person fell, kicked them in the abdomen. The person later died in hospital. The other person had struck first, pushing the defendant against a fence and kicking several times.",
+   "When the other person threw a metal ashtray, the defendant dodged it and punched the person in the face. The person fell and hit the back of the head, and that injury caused the death. The defendant realized the person had stopped moving but kicked them in the abdomen, among other acts, breaking ribs and causing other injuries. Those injuries did not cause the death. The question was whether what happened before and after the fall should be treated separately."
   ],
-  "v": "Trial court · 3 years and 6 months in prison for injury causing death. Appellate court · 2 years and 6 months for injury. Supreme Court · Appeal dismissed.",
-  "w": "The Supreme Court upheld the appellate finding of self-defense for the initial response. Once danger had passed, only the later injuries gave rise to liability.",
+  "v": [
+   [
+    "Trial court",
+    "3 years and 6 months in prison for injury resulting in death"
+   ],
+   [
+    "Appellate court",
+    "2 years and 6 months in prison for causing injury"
+   ],
+   [
+    "Supreme Court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court accepted that fighting back was lawful self-defense up to the moment the other person fell. It was this fall that led to the death. But the defendant went on kicking after realizing that the person was no longer going to attack. The court found the defendant guilty only of causing the injuries inflicted after the fall. The Supreme Court upheld this decision.",
   "q": [
-   "Where does self-defense end when an attack has stopped?",
-   "At what point would you draw the line between the first response and the later violence?"
+   "If you were to divide this series of actions into two parts, which facts would you focus on?",
+   "How can people nearby stop a fight quickly without getting hurt themselves?"
   ],
   "n": "Death / Violence or confinement"
  },
  "123": {
-  "t": "Speed and loss of control",
+  "t": "High speed and a collision with a taxi",
   "p": [
-   "Both courts reached the same sentence for different reasons. The appeal revisited how speed interacted with the road.",
-   "On a straight road with a 60 km/h limit, a car traveling at about 146 km/h struck a taxi crossing its path. Four people died and one was seriously injured. The issue was whether control of the vehicle’s path was difficult at that speed."
+   "On an ordinary road, the defendant drove at about 146 km/h and collided with a taxi crossing the road. Four people died and one was seriously injured. It was a straight road with three lanes in each direction, and the legal speed limit was 60 km/h.",
+   "Prosecutors argued that this was the crime of dangerous driving. For that crime, the speed has to be so high that it is difficult to control the car’s course. Neither the trial court nor the appellate court convicted of dangerous driving, and both reached the same sentence. But their reasons were different."
   ],
-  "v": "Trial court · 7 years in prison for causing deaths and injury by negligent driving. Appellate court · Both appeals dismissed.",
-  "w": "The appellate court found that threshold unmet on this road. Even considering the taxi’s movement, the negligence and consequences warranted the maximum term then available for negligent driving causing death and injury.",
+  "v": [
+   [
+    "Trial court",
+    "7 years in prison for negligent driving causing death and injury"
+   ],
+   [
+    "Appellate court",
+    "Appeals by both sides dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court said it could not be found that, on this road, the speed made the car difficult to control, and did not convict of dangerous driving. The crime recognized was negligent driving causing death and injury. Even considering the taxi’s movement, it judged the carelessness and the result grave, and upheld 7 years, the maximum for that crime under the law at the time.",
   "q": [
-   "Where should the legal boundary of dangerous speed be drawn?",
-   "Does being able to stay on a straight course mean a driver can avoid a collision with crossing traffic?"
+   "Where should the line be drawn between dangerous driving and careless driving?",
+   "What could road design, enforcement and vehicle technology do to reduce extreme speeding?"
   ],
   "n": "Death"
  },
  "122": {
   "t": "Payments during an election",
   "p": [
-   "A single payment can have several purposes. The court had to determine which were present here.",
-   "A legislator distributed about ¥28.7 million to 100 people in connection with an election. Some recipients were approached again after declining. The defense cited other legitimate purposes for particular payments."
+   "The defendant, a member of the national legislature, gave a total of about ¥28.7 million to 100 people in connection with an election. The charge was that this was done to get a candidate elected.",
+   "In some cases, when people refused the money, the defendant asked them again and again to take it. The defense said that for some of the people there was also a legitimate purpose unrelated to the election. The question was whether a payment with several purposes can still be vote buying."
   ],
-  "v": "Trial court · 3 years in prison, plus a recovery order of ¥1,300,000",
-  "w": "The court found that securing the candidate’s election was a purpose even if there were others. It stressed the scale and harm to electoral fairness.",
+  "v": [
+   [
+    "Trial court",
+    "3 years in prison and a recovery order of ¥1,300,000"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that, even if there were other purposes, one purpose was to get the candidate elected. It gave particular weight to the large number of people and amount of money, and to the damage done to the fairness of the election.",
   "q": [
-   "How should the purpose of an election-related payment be established?",
-   "What significance would you attach to approaching someone again after they declined money?"
+   "What would show the purpose of money given around an election?",
+   "What would allow someone offered money in an election to refuse it and report it?"
   ],
   "n": ""
  },
  "41": {
   "t": "A bystander intervenes",
   "p": [
-   "The purpose of helping someone and the appropriateness of the means chosen raised separate questions.",
-   "A passerby mistook an attempt to calm a drunk acquaintance for an assault and stepped in to help. When the person trying to calm the acquaintance raised a hand in self-protection, the passerby anticipated a blow. The passerby, trained in martial arts, kicked the unarmed person in the face. The person died."
+   "A passerby, the defendant, thought a man was using violence against a woman and stepped in to help her. The defendant kicked the man in the face. The man hit his head and later died.",
+   "In fact, the man had been calming the woman, who was drunk. She had just fallen during a struggle between them. When the defendant stepped in, the man raised both hands in front of his chest to protect himself. Seeing this, the defendant expected to be punched. The defendant had martial arts training, and the man was unarmed. The defendant’s mistaken belief and whether the response went too far were considered separately."
   ],
-  "v": "Trial court · Acquittal. Appellate court · 1 year and 6 months in prison, suspended for 3 years.",
-  "w": "The appellate court found alternatives to kicking the face and held the response excessive. It reversed the acquittal but suspended the sentence, considering the good intentions behind the intervention.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "Appellate court",
+    "1 year and 6 months in prison, suspended for 3 years"
+   ]
+  ],
+  "s": "",
+  "w": "The trial court acquitted the defendant. The appellate court convicted, saying that even given the defendant’s mistaken belief, there were other ways to respond, and kicking the man in the face went beyond what was needed for self-defense. It suspended the sentence, considering among other points that the defendant had been trying to help.",
   "q": [
-   "How should a mistaken belief in danger be assessed separately from the response?",
-   "How could a bystander check whether someone needs help without exposing others to more danger?"
+   "How would you separate mistaking the danger from going too far in response?",
+   "When someone seems to need help, how can you find out what is happening without making things more dangerous?"
   ],
   "n": "Death / Violence or confinement"
  },
  "138": {
   "t": "A late role in an attempted fraud",
   "p": [
-   "The box contained no cash. When the collector joined and what the collector understood still mattered.",
-   "After consulting the police, the target of a scam call pretended to comply and sent a box without any cash. Recruited after the call, the defendant had no idea the scheme had been uncovered and took delivery suspecting the box might contain the proceeds of fraud."
+   "Someone made a false phone call to cheat a person out of cash. The person who took the call saw through the lie, went to the police, pretended to be fooled and sent a box with no cash in it.",
+   "It was after the call that the defendant agreed to collect the package. Not knowing that the lie had been discovered, the defendant accepted the box while thinking it might contain money from fraud. The question was how far the defendant was responsible after joining a fraud that had already been discovered."
   ],
-  "v": "Trial court · Acquittal. Appellate court · 3 years in prison, suspended for 5 years. Supreme Court · Appeal dismissed.",
-  "w": "The Supreme Court treated the call and collection as parts of a single plan. It upheld the appellate conviction for joint attempted fraud after acquittal at trial.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "Appellate court",
+    "3 years in prison, suspended for 5 years"
+   ],
+   [
+    "Supreme Court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The trial court acquitted, and the appellate court convicted. The Supreme Court said that deceiving someone by phone and collecting the package were one plan from the start. Although the defendant joined partway, it held the defendant jointly responsible for attempted fraud and upheld the conviction.",
   "q": [
-   "How should responsibility be assessed for someone who joins later?",
-   "What does the absence of cash tell us about the fraud plan and about what the recipient believed?"
+   "Should someone who joins partway be responsible for what was done before?",
+   "What would help someone asked “just to pick up a package” realize it may be fraud before taking part?"
   ],
   "n": ""
  },
  "139": {
   "t": "A disputed sign",
   "p": [
-   "Can the right of lawful defense extend to protecting the use of property? The dispute here centered on a building.",
-   "During a dispute over a building, signs prohibiting entry had repeatedly been put up. To stop another sign from going up, the defendant pushed the person installing it about ten times with both hands. The person fell, though the court found the pushes might not have been the sole cause."
+   "The defendant pushed a person who was trying to put up a sign on a building, about ten times with both hands. The person fell. The defendant was charged with causing injury.",
+   "There was a dispute over rights to the building, and the other side had put up no-entry signs again and again. The defendant belonged to the side that held rights to the building. The question was whether lawful self-defense applies not only when stopping an attack on the body but also when protecting rights to a building, work and other interests."
   ],
-  "v": "Trial court · A ¥150,000 fine for causing injury. Appellate court · A petty fine of ¥9,900 for assault. Supreme Court · Acquittal.",
-  "w": "The Supreme Court found that the defendant was protecting rights in the building and used limited, proportionate force. It recognized lawful defense.",
+  "v": [
+   [
+    "Trial court",
+    "A fine of ¥150,000 for causing injury"
+   ],
+   [
+    "Appellate court",
+    "A petty fine of ¥9,900 for assault"
+   ],
+   [
+    "Supreme Court",
+    "Both judgments overturned; not guilty"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court said that putting up the sign violated the rights to the building, the work and other interests of the defendant’s side. The defendant pushed in order to prevent this, the force was slight and it did not go too far, so the court accepted it as lawful self-defense.",
   "q": [
-   "When can lawful defense protect rights beyond bodily safety?",
-   "How should the number of pushes and the force of each be weighed when assessing proportionality?"
+   "Can acting to protect rights or work, not only the body, count as lawful self-defense?",
+   "How can disputes over a building or land be settled before anyone uses force?"
   ],
   "n": ""
  },
  "140": {
-  "t": "A visitor’s duty to disclose",
+  "t": "A golf course and what was not disclosed",
   "p": [
-   "The rules of the facility and the meaning conveyed by the application were examined separately.",
-   "A golf course displayed a rule barring people affiliated with organized crime groups. The defendant gave accurate details on the form and paid the fee. Neither the form nor the check-in procedure asked about affiliation. Was failing to volunteer that information an act of deception?"
+   "The defendant, a member of an organized crime group, used a golf course without telling the reception desk about this. The defendant was charged with fraud, accused of deceiving the golf course.",
+   "The golf course had a rule against use by people connected with organized crime, and a sign at the entrance said so. On the reception form, the defendant wrote a true name and address, and the fee was paid. The form did not ask whether the person was connected with organized crime, and the desk did not check. The dispute was whether failing to mention it amounted to deceiving someone."
   ],
-  "v": "Trial court · 1 year and 6 months in prison, suspended for 3 years. Appellate court · Appeal dismissed. Supreme Court · Acquittal.",
-  "w": "The Supreme Court held that applying under these procedures did not itself represent nonmembership. It reversed both lower judgments for insufficient proof of the offense.",
+  "v": [
+   [
+    "Trial court",
+    "1 year and 6 months in prison, suspended for 3 years"
+   ],
+   [
+    "Appellate court",
+    "Appeal dismissed"
+   ],
+   [
+    "Supreme Court",
+    "Both judgments overturned; not guilty"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court said that applying in this way did not amount to saying “I am not connected with organized crime.” It found that deception had not been sufficiently proven, overturned the convictions by the trial and appellate courts and found the defendant not guilty.",
   "q": [
-   "When does silence about a fact amount to deception?",
-   "How could you distinguish an explicit statement from something the other person assumed?"
+   "When someone leaves out something important, in what cases can it be called deception?",
+   "What should a reception desk check to make sure that people using a facility know its rules?"
   ],
   "n": ""
  },
  "141": {
   "t": "Conflicting instructions in flight",
   "p": [
-   "The court examined whether the pilot’s decision in response to conflicting instructions broke the chain of causation.",
-   "A trainee controller used the wrong flight number. The supervising controller missed the error. Even when the onboard collision avoidance system instructed a climb, the captain continued descending in line with the ground instruction. Priority between conflicting instructions had not been made sufficiently clear. Two airliners came dangerously close and 57 people were injured."
+   "A trainee air traffic controller said the wrong flight number when giving instructions to an airliner. The supervising controller did not notice either. Two airliners came abnormally close, and 57 people were injured.",
+   "In one plane, the collision avoidance system told the crew to climb. But the captain kept descending, following the controller’s instruction. At the time, it had not been made clearly known which instruction to follow. The question was whether the captain’s own decision to keep descending broke the link between the controller’s mistake and the incident."
   ],
-  "v": "The trainee controller received 1 year of imprisonment without labor, suspended for 3 years, on appeal. The Supreme Court dismissed the further appeal. The terms come from a supplementary source.",
-  "w": "The Supreme Court majority upheld the appellate conviction, finding that the error influenced the pilot and that injury was foreseeable. One justice dissented on foreseeability and related issues.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "Appellate court",
+    "1 year of imprisonment without labor, suspended for 3 years"
+   ],
+   [
+    "Supreme Court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "The length of the sentence and the suspension come from a separate document (p. 24), not from the Supreme Court decision.",
+  "w": "The Supreme Court majority said the captain kept descending largely because of the controller’s mistaken instruction. It also found that injuries could have been foreseen, and upheld the conviction by the appellate court. There was a dissent on points such as whether the result could have been foreseen.",
   "q": [
-   "How can individual vigilance and organizational safeguards work together?",
-   "How should training address a conflict between instructions from the ground and an onboard warning?"
+   "How should each person’s care be combined with systems that prevent mistakes?",
+   "How should training deal with a situation where the controller and the system give opposite instructions?"
   ],
   "n": "Aircraft incident / Injuries"
  },
  "06": {
   "t": "A death in a care home",
   "p": [
-   "The judgment describes both a long buildup of resentment in shared living quarters and a brief exchange on the day of the killing.",
-   "Two residents at a care home had a strained relationship. After an exchange one day, one fatally stabbed the other. The court found longstanding resentment but no plan to kill."
+   "The defendant, a resident of a care home, stabbed another resident to death. The two had been on bad terms for some time.",
+   "The defendant’s resentment had been growing, and a conversation that day set off the attack. The court accepted that the resentment was longstanding but did not find a plan to kill. The defendant had no criminal record and expressed remorse in court."
   ],
-  "v": "Trial court · 10 years in prison",
-  "w": "The court stressed the loss of a life where the victim lived. It also considered the defendant’s age, remorse and impulsive conduct.",
+  "v": [
+   [
+    "Trial court",
+    "10 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court gave weight to the fact that the victim was killed in the place where the victim lived. It also considered that the attack was impulsive, the defendant’s age and the defendant’s remorse.",
   "q": [
-   "What should a care home record to help protect residents?",
+   "What should a care home record day to day to help protect its residents?",
    "How could a care home help both residents live safely while a conflict persists?"
   ],
   "n": "Death / Violence or confinement"
@@ -157,644 +275,980 @@ window.LIBRARY_TEXT = {
  "130": {
   "t": "A child held for ransom",
   "p": [
-   "While the family dealt with the demand, the child could not go home freely. The judgment also considered that stretch of time.",
-   "Short of money for a business, the defendant spent days looking for a target, then tricked a schoolchild into leaving. A demand for ¥5 million followed. The child spent about 21 hours away from family."
+   "Short of money for a business and for repaying debts, the defendant abducted a primary school child and demanded a ransom of ¥5 million from the family.",
+   "The defendant had spent several days looking for a child to abduct, then tricked the child into coming along. For about 21 hours the child was kept from family and could not go home. The child was later rescued unharmed."
   ],
-  "v": "Trial court · 8 years in prison",
-  "w": "The court stressed the distress inflicted on a child and family for financial gain. It also noted that the plan lacked sophistication, the child was rescued safely and the defendant showed remorse.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the great distress the defendant caused the child and the family in order to get money. It also considered that the plan was not elaborate, that the child was rescued unharmed and that the defendant showed remorse.",
   "q": [
    "How should time spent in captivity count even when a child returns safely?",
-   "How would you weigh the risk during captivity separately from actions that brought it to an end?"
+   "Beyond telling children not to go with strangers, what can adults and communities do to protect them?"
   ],
   "n": "Harm to children"
  },
  "88": {
-  "t": "A death after years of family care",
+  "t": "A father who had cared for his child for years",
   "p": [
-   "The court considered diminished responsibility separately from the question of whether to suspend the sentence.",
-   "A father killed his adult child during sleep after years of helping with daily life. He turned himself in. The court found that his ability to control his conduct was substantially impaired at the time."
+   "A father who had helped his adult child with daily life for many years killed the child, who was asleep, and then turned himself in.",
+   "The court found that he was in a state of diminished capacity: his ability to judge right from wrong or control his actions was greatly reduced. In Japan this finding requires a lighter sentence. The court then considered whether the sentence could be suspended."
   ],
-  "v": "Trial court · 3 years and 6 months in prison",
-  "w": "The court found strong intent in the attack on a defenseless person and considered imprisonment necessary. It also weighed the history of care and voluntary surrender.",
+  "v": [
+   [
+    "Trial court",
+    "3 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said that taking the life of a child who could not resist showed a strong intent to kill and required time in prison. It reduced the term in view of his many years of care and the fact that he turned himself in.",
   "q": [
    "How should family accounts be distinguished from facts supported by records?",
-   "Where could care be handed over if a family caregiver urgently needed a break today?"
+   "If someone caring for a family member needed a break today, who could take over, and where?"
   ],
   "n": "Death / Violence or confinement"
  },
  "65": {
   "t": "A forced stop on an expressway",
   "p": [
-   "A truck struck a stationary car. The court had to decide how the actions of a different driver who had forced the car to stop contributed to the deaths and injuries.",
-   "Repeated obstruction, including cutting in and slowing, forced a car to stop on an expressway. A truck struck it, killing two adults and injuring two children. The truck driver had also followed too closely."
+   "On an expressway, the defendant obstructed another car four times, including by cutting in front of it and slowing down. The other car stopped in a traffic lane, and a truck coming from behind hit it. Two adults in the car died and two children were injured.",
+   "The vehicle that hit the car was a truck, not the defendant’s car, and the truck driver had also broken traffic rules, including by following too closely. The dispute was whether the defendant’s driving, which made the car stop, could be called the cause of the deaths and injuries."
   ],
-  "v": "The first trial resulted in 18 years in prison. A procedural error led to a new trial, which again resulted in 18 years. The appeal from that judgment was dismissed.",
-  "w": "The appellate court held that the crash realized the risk created by forcing a stop. The truck driver’s violations did not break that causal link. It upheld a sentence covering other offenses as well.",
+  "v": [
+   [
+    "First trial",
+    "18 years in prison"
+   ],
+   [
+    "First appeal",
+    "A new trial was ordered because of a problem with the trial procedure"
+   ],
+   [
+    "New trial",
+    "18 years in prison"
+   ],
+   [
+    "Second appellate hearing",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court held that the defendant’s driving, which forced a car to stop on an expressway, created a danger that came about in the crash. The truck driver’s violations did not remove the link between the defendant’s driving and the deaths and injuries. It upheld the trial court’s sentence, which also covers other offenses.",
   "q": [
-   "How do you connect forcing a stop to a later collision?",
-   "How should the truck driver’s own violations affect the responsibility of the driver who forced the stop?"
+   "How would you connect driving that forced a car to stop with the collision that followed?",
+   "What would let a driver who is being obstructed on the road call for help while staying safe?"
   ],
   "n": "Harm to children / Death"
  },
  "83": {
   "t": "An unauthorized corporate transfer",
   "p": [
-   "The court distinguished how much was eventually returned from what the defendant did immediately after discovery.",
-   "After over six months of preparation, a settlements worker disguised a transfer of about ¥16.8 billion as company business and converted the money into cryptocurrency. Before more than the original loss was returned, repayment had been offered on condition that criminal proceedings be avoided."
+   "The defendant, who settled payments for a company, sent about ¥16.8 billion of the company’s money away by disguising the transfer as legitimate business, then converted it into cryptocurrency.",
+   "The defendant had prepared for more than six months. After the transfer was discovered, the defendant at one point offered to return the money on condition that no criminal case be brought. In the end more than the amount taken was returned. The court examined both the repayment and the defendant’s conduct after discovery."
   ],
-  "v": "Trial court · 9 years in prison",
-  "w": "The court stressed the scale of the loss and abuse of office. It credited repayment while noting efforts to avoid criminal accountability.",
+  "v": [
+   [
+    "Trial court",
+    "9 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the enormous loss and the abuse of a position at work. It noted that the defendant had tried to avoid a criminal case. It also took into account that more than the amount taken was eventually returned.",
   "q": [
-   "How should you weigh individual responsibility alongside approval procedures for large transfers?",
-   "How would you weigh the conditions attached to an offer of repayment and the amount eventually returned?"
+   "When one employee can move such a large sum, how would you assess the company’s approval process and the employee’s own responsibility?",
+   "What checks should a company add so that no one person can carry out a very large transfer alone?"
   ],
   "n": ""
  },
  "64": {
-  "t": "Family pressure and a sentence on appeal",
+  "t": "A mother’s death and a sentence changed on appeal",
   "p": [
-   "The appeal returned to a long history of conflict at home over the daughter’s plans for her future.",
-   "A daughter received 15 years at trial for killing her mother and damaging and disposing of the body. On appeal she admitted the killing. Her testimony prompted closer examination of the pressure surrounding her future plans."
+   "An adult daughter killed her mother, then damaged the body and disposed of it. The court found that the two had long been in conflict over the daughter’s education and future.",
+   "At trial the daughter denied the killing and was sentenced to 15 years. On appeal she admitted it and described life at home before the killing in detail. The appellate court looked again at how far the years of conflict had cornered her."
   ],
-  "v": "Trial court · 15 years in prison. Appellate court · 10 years.",
-  "w": "The appellate court rejected her resort to killing but found that the trial court had given too little weight to the pressure she had faced. Support for rehabilitation also favored a reduction.",
+  "v": [
+   [
+    "Trial court",
+    "15 years in prison"
+   ],
+   [
+    "Appellate court",
+    "10 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court said it was rash to conclude that killing her mother was the only way out. But it found that the trial court had not given enough weight to how far the relationship had driven her into a corner psychologically. It also considered that people were ready to support her rehabilitation, and reduced the sentence.",
   "q": [
-   "How much weight should a court give to a long family history?",
-   "When circumstances emerge for the first time on appeal, which parts of the original sentencing assessment need another look?"
+   "How far should a court take a long family history into account when deciding a sentence?",
+   "What is needed so that someone who feels trapped at home can turn to an adult outside the family?"
   ],
   "n": "Death"
  },
  "120": {
   "t": "An explosion at a campaign event",
   "p": [
-   "The extent of the injuries alone could not show how much danger the crowd faced. The court examined both.",
-   "An explosion near the prime minister at a campaign event caused two minor injuries. The court found that the defendant sought attention for a grievance and threw the device toward a spot with several people close by."
+   "The defendant threw an explosive device near the prime minister at an election campaign event. It exploded, and two people there were slightly injured.",
+   "The defendant wanted to draw public attention to a grievance. Several people were close to the spot where the device was thrown. Although the injuries were minor, the court examined how likely it was that someone nearby could have died, and whether the defendant knew it."
   ],
-  "v": "Trial court · 10 years in prison",
-  "w": "The court found that the defendant went ahead despite recognizing the possibility of death. It stressed the risk to the crowd in sentencing for attempted murder and other offenses.",
+  "v": [
+   [
+    "Trial court",
+    "10 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant threw the device knowing that someone might die, and convicted the defendant of attempted murder. It stressed the danger of doing this where people had gathered, and set one sentence for that crime together with explosives and other offenses.",
   "q": [
-   "How should the reach of the danger and the harm that occurred be weighed?",
-   "Beyond the damage recorded, what evidence would show the danger to people at the scene?"
+   "When the injuries were minor but many people were put in danger, how should the sentence reflect that?",
+   "What would help everyone feel that they can be heard without turning to violence?"
   ],
   "n": "Fire or explosions"
  },
  "23": {
   "t": "A fire at a residential temple",
   "p": [
-   "The temple served as both a place of training and a home. The layout of its connected buildings mattered to the risk.",
-   "Troubled by conflicts at a temple, a trainee monk planned a fire to deflect suspicion. Flames spread between connected buildings. Others helped arrange partial compensation."
+   "The defendant, a monk in training at a temple, set fire to a temple building where people lived. The fire spread to other buildings connected by corridors.",
+   "The defendant was troubled by relationships at the temple and had grown resentful, and had prepared in advance to avoid suspicion. After the fire, people involved helped repay part of the loss."
   ],
-  "v": "Trial court · 5 years and 6 months in prison",
-  "w": "The court stressed planning and the danger of setting fire to combustible buildings. It also considered partial compensation, remorse and a clean record.",
+  "v": [
+   [
+    "Trial court",
+    "5 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the danger of a planned fire in buildings that burned easily. It also considered that part of the loss was repaid, that the defendant showed remorse and that the defendant had no criminal record.",
   "q": [
-   "How does the use of a building affect the danger of arson?",
-   "When should buildings linked by corridors be treated as a single structure?"
+   "How does the danger of arson change when people live in the building?",
+   "What would allow someone struggling within a small, closed group to seek help outside it?"
   ],
   "n": "Fire or explosions"
  },
  "16": {
   "t": "Violence within a shared home",
   "p": [
-   "The court examined how impaired self-control bore on criminal capacity and on the sentence itself.",
-   "After years in a controlling relationship, the defendant fatally stabbed a partner. The court rejected the claim that the partner had agreed to be killed. It found full criminal capacity despite some effects of illness."
+   "The defendant stabbed to death a partner with whom the defendant had lived for a long time. The court found that for many years the partner had made the defendant obey.",
+   "The defendant said the partner had agreed to be killed, but the court did not accept this. It recognized that illness had weakened the defendant’s self-control, yet found full criminal responsibility. The question was how the illness should count, both for responsibility and for the length of the sentence."
   ],
-  "v": "Trial court · 5 years and 6 months in prison",
-  "w": "The manner of attack showed strong intent to kill. The court also considered the strain of the relationship and the effects of illness when setting the term.",
+  "v": [
+   [
+    "Trial court",
+    "5 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "From the way the partner was stabbed, the court found a strong intent to kill. It also considered the strain of having been made to obey for many years and the effects of the illness when setting the sentence.",
   "q": [
-   "How far back should a court look in a long relationship?",
-   "What could help check a survivor’s account of the wishes of someone who has died?"
+   "When a killing happens within a long relationship, how far back should a court look?",
+   "How can people nearby notice that someone has long been made to obey a partner?"
   ],
   "n": "Death / Violence or confinement"
  },
  "131": {
   "t": "Children held hostage at home",
   "p": [
-   "Both the length of the ordeal and how it ended mattered to the sentence.",
-   "After entering a home, the defendant held two children hostage and demanded that police bring someone there. The child threatened with a knife was injured. Nearly six hours later, the defendant voluntarily released both."
+   "The defendant entered a home, took two young children hostage and demanded that police bring a certain person there.",
+   "The defendant held a knife to one of the children, and that child was injured. After about six hours the defendant released both voluntarily. In deciding the sentence, the court considered not only how long the children were in danger but also how the incident ended."
   ],
-  "v": "Trial court · 7 years in prison",
-  "w": "The court stressed prolonged danger and fear in the children’s own home. It gave particular credit for voluntary release when sentencing for the combined offenses.",
+  "v": [
+   [
+    "Trial court",
+    "7 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the children were exposed to fear and mortal danger for hours in their own home. It gave particular credit for the defendant’s decision to release them voluntarily. The sentence also covers other offenses, including causing injury.",
   "q": [
-   "How can a court assess the threat to children’s freedom and safety?",
-   "How much weight should a court give to the voluntary release of hostages?"
+   "What can a court use to judge how much fear and danger the children faced?",
+   "What support do children held hostage and their families need until they can feel safe again?"
   ],
   "n": "Harm to children / Violence or confinement"
  },
  "60": {
-  "t": "A lapse of attention or impairment from alcohol?",
+  "t": "Looking away, or the effect of alcohol?",
   "p": [
-   "A driver who had been drinking struck a car from behind. Children died and adults were injured. The courts examined the driver’s condition just before the crash.",
-   "The trial court attributed the collision to looking away. It found negligence causing death and injury, among other offenses, but found insufficient proof that alcohol had made normal driving difficult. The appellate court found that alcohol had left the driver unable to notice a vehicle that would ordinarily have been visible.",
-   "The Supreme Court considered the alcohol consumed, the time the car ahead went unnoticed, and conduct before and after the crash. The case also involved failures to provide aid and report the crash."
+   "The defendant drank alcohol, drove a car and hit the car ahead from behind. Children in that car died, and adults were injured. The dispute was over the defendant’s condition just before the crash.",
+   "The trial court said the cause was that the defendant had looked away, and convicted for professional negligence causing death and injury and other offenses. It did not find that alcohol had made normal driving difficult. The appellate court found that alcohol had left the defendant unable to notice a car that would normally have been noticed, and convicted for the more serious crime of dangerous driving.",
+   "The Supreme Court examined together how much the defendant had drunk, how long the car ahead went unnoticed and what the defendant did before and after the crash. The case also covered the failure to give the necessary help and to report the crash."
   ],
-  "v": "Trial: 7 years 6 months. Appeal: 20 years. Supreme Court: appeal dismissed.",
-  "w": "The majority found that alcohol had impaired the driver’s ability to recognize and respond to hazards ahead and that the driver knew of that impairment. It upheld the dangerous driving conviction. One justice disagreed that the evidence established either the required degree of impairment or awareness of it.",
+  "v": [
+   [
+    "Trial court",
+    "7 years and 6 months in prison (dangerous driving not found)"
+   ],
+   [
+    "Appellate court",
+    "20 years in prison (dangerous driving found)"
+   ],
+   [
+    "Supreme Court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The majority of the Supreme Court found that alcohol had made it difficult for the defendant to notice and respond to danger ahead, and that the defendant was aware of that condition. It upheld the appellate court’s conviction for dangerous driving causing death and injury. One justice dissented, saying that neither the condition nor the defendant’s awareness of it had been proven.",
   "q": [
-   "How would you separate the severity of the outcome from the evidence of the driver’s condition before the crash?",
-   "What could people agree on before drinking to prevent anyone from driving afterward?"
+   "How would you separate how serious the result was from whether the defendant’s condition just before the crash can be proven?",
+   "What could people agree on before they start drinking, so that no one drives afterward?"
   ],
   "n": "Harm to children / Death"
  },
  "102": {
-  "t": "Funds entrusted to a lawyer",
+  "t": "Money entrusted to a lawyer",
   "p": [
-   "For a client in custody, the purpose of the entrusted money was tied to the prospect of release.",
-   "A lawyer used about ¥11.95 million in client money for personal purposes. Among the three clients was a person in custody who had entrusted money for bail. The lawyer admitted the conduct and was expelled from the bar association."
+   "The defendant, then a lawyer, used about ¥11.95 million entrusted by three clients for personal purposes.",
+   "Part of the money had been handed over by a client in custody in order to be released on bail. The defendant admitted the facts and was expelled from the bar association. The court considered whether the sentence could be suspended."
   ],
-  "v": "Trial court · 2 years and 6 months in prison",
-  "w": "The court declined to suspend the term, stressing the breach of professional trust, especially the misuse of bail funds.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the abuse of the trust placed in lawyers. It gave particular weight to the use of money that a client in custody had put aside for bail, and did not suspend the sentence.",
   "q": [
-   "How should a breach of professional trust affect the sentence?",
-   "Who can verify how bail funds are used while a client is in custody?"
+   "How should a sentence reflect a lawyer’s betrayal of clients’ trust?",
+   "While a client is in custody, who can check how money entrusted for bail is being used?"
   ],
   "n": ""
  },
  "63": {
-  "t": "Prior violence and imminent danger",
+  "t": "A father, an adult son and a claim of self-defense",
   "p": [
-   "A fear arising from violence days earlier had to be assessed against conditions at the moment of the stabbing.",
-   "Six days after an assault by his adult son, a father fatally stabbed him. The father described acting in self-defense. The court found that the attack at that point was almost entirely one-sided."
+   "A father stabbed his adult son to death. The court found that his son had been violent toward him six days earlier. The father said he had acted to protect himself.",
+   "The court accepted that there were reasons he had come to fear his son. It then examined whether he was in immediate danger when he stabbed him, and found that the attack was almost entirely one-sided."
   ],
-  "v": "Trial court · 6 years in prison. Appellate court · Appeal dismissed.",
-  "w": "The appellate court found neither imminent danger nor a mistaken belief in such danger. It rejected both defenses and upheld the term.",
+  "v": [
+   [
+    "Trial court",
+    "6 years in prison"
+   ],
+   [
+    "Appellate court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court found that the father was not in immediate danger when he stabbed his son, and that he could not be said to have mistakenly believed he was. It accepted neither self-defense nor mistaken self-defense, and upheld the trial court’s sentence.",
   "q": [
-   "How can fear of future harm be distinguished from immediate danger?",
-   "Who could have helped family members stay apart in the interval between the two incidents?"
+   "How would you distinguish fear of violence that may come from danger that is present now?",
+   "In the six days between the son’s violence and the stabbing, who could have helped the two keep apart?"
   ],
   "n": "Death / Violence or confinement"
  },
  "129": {
   "t": "A death at a public service office",
   "p": [
-   "The court compared the applicant’s perception of the encounter with evidence of what the applicant did.",
-   "An applicant for public assistance believed staff were laughing at them and fatally stabbed the official handling the application. The dispute over intent turned in part on the reliability of statements made during the investigation."
+   "The defendant, who had come to apply for public assistance, stabbed to death the official handling the consultation. The defendant had wrongly believed that staff members were laughing at the defendant.",
+   "Whether the defendant intended to kill was disputed. The court examined whether the defendant’s statements during the investigation could be trusted, and considered them together with the force and number of the stabs."
   ],
-  "v": "Trial court · 15 years in prison",
-  "w": "The court found intent to kill from the force and repetition of the attack and the statements. It stressed the death and the wider impact.",
+  "v": [
+   [
+    "Trial court",
+    "15 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found intent to kill from the force and number of the stabs and from the defendant’s statements during the investigation. It stressed that an official was killed while working and the impact on society.",
   "q": [
-   "How can public offices protect both applicants and staff?",
-   "How could public-facing workplaces keep staff from dealing with danger alone?"
+   "How can both the people who come for help and the staff who receive them be kept safe?",
+   "What would keep a staff member at a public counter from having to face danger alone?"
   ],
   "n": "Death / Violence or confinement"
  },
  "84": {
   "t": "A series of residential fires",
   "p": [
-   "The court examined both the repeated acts and the defendant’s ability to control conduct at the time.",
-   "Watching a fire had briefly relieved the defendant’s distress, according to the findings. Eight fires followed the pattern of repeated fire-setting, with one home destroyed. The court found substantially diminished capacity."
+   "The defendant set one fire after another at homes and other places. The trial covered eight cases of arson and attempted arson. In one of them, a home burned to the ground.",
+   "The defendant was troubled, and because watching a fire brought brief relief, set fires again and again, according to the court. It found that the defendant was in a state of diminished capacity at the time: the ability to judge right from wrong or control actions was greatly reduced."
   ],
-  "v": "Trial court · 7 years in prison",
-  "w": "It weighed the danger to other people’s homes while recognizing diminished capacity and considering consequences already faced in society.",
+  "v": [
+   [
+    "Trial court",
+    "7 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the responsibility for putting one home after another in danger. It reduced the sentence because of diminished capacity, and also considered the social consequences the defendant had already faced.",
   "q": [
-   "How should repeated acts and diminished capacity be weighed together?",
-   "What support alongside a sentence could reduce the risk of another fire?"
+   "How would you weigh the repeated fires together with the defendant’s reduced self-control?",
+   "Besides punishment, what support could keep the same person from setting fires again?"
   ],
   "n": "Fire or explosions"
  },
  "66": {
   "t": "Fraud and personal relationships",
   "p": [
-   "What had been an intention to pay at trial had become actual compensation by the appeal.",
-   "The defendant cultivated relationships and obtained about ¥150 million from three people through false claims. A written guide also assisted another fraud. After trial a recipient of the proceeds paid ¥18 million to one victim."
+   "The defendant lied to three people who had feelings for the defendant and received a total of about ¥150 million from them.",
+   "The defendant had also written a guide on how to get money out of people by deception, and was charged with helping another person commit fraud. After the trial, a person who had received some of the money from the defendant paid ¥18 million to one of the victims. On appeal the court considered whether this payment should affect the sentence."
   ],
-  "v": "Trial court · 9 years in prison and an ¥8 million fine. Appellate court · 8 years and 6 months in prison with the same fine.",
-  "w": "The appellate court recognized the scale of harm but credited progress in compensation. It cut six months from the combined nine-year term and retained the fine.",
+  "v": [
+   [
+    "Trial court",
+    "9 years in prison and a fine of ¥8,000,000"
+   ],
+   [
+    "Appellate court",
+    "8 years and 6 months in prison and a fine of ¥8,000,000"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court recognized that the harm was very great, but took into account that payment to a victim had progressed after the trial. It cut the trial court’s term of 9 years by six months and left the fine of ¥8 million unchanged. The sentence also covers aiding fraud and tax evasion.",
   "q": [
-   "How do you establish which misrepresentations prompted a payment?",
-   "How should compensation paid by someone else affect the defendant’s sentence?"
+   "Beyond the money, what harm does a lie that exploits someone’s feelings do to the person deceived?",
+   "What would help people who realize they have been deceived seek help early, without feeling ashamed?"
   ],
   "n": ""
  },
  "124": {
   "t": "A pursuit and a fatal collision",
   "p": [
-   "The closing distance and braking helped the court assess whether dangerous driving showed intent sufficient for murder.",
-   "A car hit a motorcycle from behind, killing the rider. To test the defense claim that there had been no pursuit, the court examined how the car caught up and how much the driver tried to slow down at close range."
+   "A car driven by the defendant hit a motorcycle ahead of it from behind, and the motorcyclist died. The defendant was charged with murder.",
+   "The defense denied any intention to chase it. The court examined how the car caught up with the motorcycle and how much the defendant tried to slow down after getting close. The question was whether someone who drove so dangerously could be said to have intended to kill."
   ],
-  "v": "Trial court · 16 years in prison. Appellate court · Appeal dismissed.",
-  "w": "The appellate court found the driver recognized and accepted the risk of killing the rider. It upheld the murder conviction and sentence.",
+  "v": [
+   [
+    "Trial court",
+    "16 years in prison"
+   ],
+   [
+    "Appellate court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court found that the defendant knew the motorcyclist might die if the car kept going, and accepted that. It upheld the trial court’s murder conviction and sentence.",
   "q": [
-   "What can driving during a pursuit tell us about the outcome the driver foresaw?",
-   "What can braking after closing the gap tell us about a driver’s intentions, and where does that evidence run out?"
+   "What can the way a car was driven tell us about what the driver expected to happen?",
+   "What can drivers decide in advance so that anger on the road does not turn into dangerous driving?"
   ],
   "n": "Death"
  },
  "86": {
   "t": "Protecting a newborn",
   "p": [
-   "The judgment traces what the mother understood before delivery, when she acted and when she sought help.",
-   "After an unexpected birth, a mother endangered her newborn and later called an ambulance. The infant survived with severe lasting harm. The court found that the mother knew the child was hers when she acted."
+   "A mother who had just given birth was charged with attempted murder, accused of trying to cause the death of her newborn child. She had not realized that she was pregnant until she gave birth.",
+   "She later called an ambulance. The child survived, but with severe lasting harm. The court went through, in order, when she became aware of the pregnancy, what she understood at the time and when she called for help. It found that she knew the baby was her own child."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court found attempted murder because the mother understood the lethal consequences. It weighed the circumstances of the unexpected birth against the extreme danger and lasting harm.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the mother knew her child might die and convicted her of attempted murder. Even considering that the birth was unexpected, it judged the act dangerous and the result grave.",
   "q": [
-   "At what points could protection or support have been offered?",
-   "How could support reach someone struggling to describe difficulties in pregnancy or infant care?"
+   "At what point between pregnancy and birth could someone have helped the mother and child?",
+   "How can support reach a person who finds it hard to talk about difficulties with pregnancy or childcare?"
   ],
   "n": "Harm to children / Abuse or care"
  },
  "01": {
   "t": "Money entrusted to a postal employee",
   "p": [
-   "The case covered both diversion of entrusted money and collections made after the employee lost authority to work.",
-   "A postal employee diverted deposits and purchase payments, then continued collecting money after being barred from work. Over ¥90 million of a loss exceeding ¥113 million remained unpaid."
+   "The defendant, a postal employee, used money that customers had handed over for savings or goods for other purposes. Even after being barred from work, the defendant pretended to be on duty and took money from customers.",
+   "The losses exceeded ¥113 million in total, and more than ¥90 million had not yet been repaid. The defendant admitted the facts and sent customers letters of apology. The trial covered both embezzling entrusted money and obtaining money by pretending to be on duty."
   ],
-  "v": "Trial court · 6 years in prison",
-  "w": "The court stressed both total and individual losses. It credited efforts at restitution but noted how much remained unpaid.",
+  "v": [
+   [
+    "Trial court",
+    "6 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the total loss and the size of each customer’s loss. It recognized that the defendant had tried to repay the money but pointed out that a large amount was still unpaid.",
   "q": [
-   "What checks would help protect money entrusted to staff?",
-   "If an employee continues to call on customers after losing authority to collect money, how could customers be alerted promptly?"
+   "To protect customers’ money, who should check the amounts received, and how?",
+   "How could an employee who has been barred from work be stopped sooner from visiting customers?"
   ],
   "n": ""
  },
  "19": {
-  "t": "An altercation between service members",
+  "t": "A struggle between service members and excessive self-defense",
   "p": [
-   "The assessment of defensive intent changed when the court looked beyond the last part of the response to the entire sequence.",
-   "A service member struck back after being hit by a subordinate, who died. The trial court rejected a defensive purpose. The appeal retraced the response from the moment the defendant first came under attack."
+   "The defendant, a member of the Self-Defense Forces, used violence against a subordinate during a scuffle, and the subordinate died. The court found that, after being hit by the subordinate, the defendant hit back and struck the subordinate with a knee, among other acts.",
+   "The trial court did not accept that the defendant was acting in self-protection. The appellate court did not look only at the last part of the response. It examined the whole sequence from the first blow. Where the court began looking changed its view of whether this was self-protection."
   ],
-  "v": "The trial court rejected a defensive purpose. The appellate court set the judgment aside, found excessive self-defense and imposed 2 years and 6 months in prison.",
-  "w": "The appellate court found both aggression and a desire for protection. It held that the response went too far, recognized excessive self-defense and set aside the trial judgment.",
+  "v": [
+   [
+    "Trial court",
+    "Guilty (no intent of self-protection found)"
+   ],
+   [
+    "Appellate court",
+    "Trial judgment set aside; 2 years and 6 months in prison, with excessive self-defense found"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court accepted that the defendant meant both to attack and to act in self-protection. But it found that the response went beyond what was needed for protection, so it was excessive self-defense, not lawful self-defense. It set aside the trial judgment and imposed a new sentence.",
   "q": [
-   "How should a position of command affect responsibility?",
-   "What evidence supports a need to act, and what supports the amount of force used?"
+   "Does being the superior of the person who died affect how responsible the defendant is?",
+   "What does a workplace need in order to stop a dispute between a superior and a subordinate before force is used?"
   ],
   "n": "Death / Violence"
  },
  "89": {
   "t": "A family tries to stop drunk driving",
   "p": [
-   "The judgment weighed an attempt to prevent dangerous driving alongside the later decision to take a life.",
-   "A father and grandfather killed the father’s adult son, who had become violent at home when drinking. The family had just tried to prevent him from driving. This judgment concerns the father."
+   "A man killed his adult son together with his own father, the son’s grandfather. The court found that when the son drank, he sometimes became violent at home.",
+   "Just before the killing, the family had been trying to stop the son from driving after drinking. The court found that the father and the grandfather acted together to kill him. The person sentenced in this trial was the father. The court had to weigh the attempt to stop drunk driving and the killing that followed."
   ],
-  "v": "Trial court · 6 years in prison",
-  "w": "The court considered the strain on the family and the effort to prevent drunk driving. It still held the father seriously responsible for the intentional killing.",
+  "v": [
+   [
+    "Trial court",
+    "6 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court took into account the family’s hardship living with the son’s violence and their attempt to stop him from driving drunk. Even so, it found the father’s responsibility heavy because he had intentionally taken his son’s life.",
   "q": [
-   "How much private detail is necessary to understand a family’s circumstances?",
-   "Where could a family turn for help if trying to prevent drunk driving puts them at risk of violence?"
+   "How much does one need to know about a family’s private life to understand its circumstances?",
+   "Where can a family turn when trying to stop a relative from driving drunk may lead to violence?"
   ],
   "n": "Death / Violence or confinement"
  },
  "91": {
   "t": "A former coworker returns",
   "p": [
-   "The victim had set a boundary and continued ordinary contact at work. The judgment took this into account in assessing the motive.",
-   "The defendant grew resentful after a former colleague declined a relationship. Carrying a concealed knife, the defendant returned to the former workplace and waited for customers to leave before killing the colleague."
+   "The defendant went to a shop where the defendant used to work and killed a former coworker who was working there. The former coworker had earlier turned down a relationship, and the defendant had built up a one-sided grudge.",
+   "The defendant went to the shop with a hidden knife and waited until there were no customers. After turning down the relationship, the victim had gone on treating the defendant normally as a coworker. The court examined the motive and what the defendant did before the killing."
   ],
-  "v": "Trial court · 16 years in prison",
-  "w": "The court placed responsibility for the motive on the defendant and stressed the preparation. It considered the lack of convictions in sentencing for murder and carrying the knife.",
+  "v": [
+   [
+    "Trial court",
+    "16 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the victim was in no way to blame for the motive. It stressed that the defendant had brought a knife and waited for the customers to leave. It also considered that the defendant had no criminal record, and set one sentence covering the killing and the carrying of the knife.",
   "q": [
-   "What distinguishes a deteriorating relationship from evidence of planning?",
-   "How might a workplace respond if a former employee seeks access to a colleague?"
+   "How should a one-sided grudge, and bringing a knife and waiting, be weighed in deciding the sentence?",
+   "How should a workplace respond when someone who has left comes to see a former coworker?"
   ],
   "n": "Death / Violence or confinement"
  },
  "87": {
-  "t": "Childcare under pressure",
+  "t": "A parent exhausted by childcare",
   "p": [
-   "The reasons for reducing the sentence lay in the circumstances leading to the parent’s decision to kill.",
-   "A parent exhausted by daily caregiving killed a young child. The court found no planning and examined both the parent’s circumstances and a stated intention to seek treatment."
+   "A parent who was exhausted by caring for a young child day after day killed the child.",
+   "The court did not find that the killing had been planned. It examined how the defendant had been driven into a corner before deciding to kill. In court the defendant spoke of an intention to receive treatment."
   ],
-  "v": "Trial court · 4 years and 6 months in prison",
-  "w": "The court stressed the loss of a young life but reduced the sentence below the ordinary statutory minimum in light of the pressures and the parent’s condition.",
+  "v": [
+   [
+    "Trial court",
+    "4 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that a young child had been killed. But it took into account how the defendant, also in poor physical and mental health, had been driven into a corner, and imposed a sentence below the usual minimum for murder.",
   "q": [
-   "How could a court distinguish long-term pressures of care from decisions made on the day?",
-   "What would make it possible for an exhausted caregiver to get relief the same day they ask?"
+   "How would you separate the long burden of childcare from the decision the defendant made that day?",
+   "What would it take for a parent who says they are exhausted to get a break the same day?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "74": {
   "t": "An overnight bus crash",
   "p": [
-   "Tracing the trip back from the moment of sleep revealed an earlier opportunity to pull over and rest.",
-   "An overnight bus hit an expressway noise barrier. Seven passengers died and 38 were injured. Sleep deprivation was undisputed. A key question was whether the driver could have stopped after noticing drowsiness."
+   "An overnight bus driven by the defendant hit a noise barrier on an expressway. Seven passengers died and 38 were injured. The defendant had fallen asleep at the wheel.",
+   "It was undisputed that the defendant had not had enough sleep. The question was whether the defendant could have stopped driving after feeling sleepy. The court found that the defendant had felt sleepy before the crash and that there was somewhere to rest before reaching the crash site."
   ],
-  "v": "Trial court · 9 years and 6 months in prison, plus a fine of ¥2,000,000",
-  "w": "The court stressed that the driver could have stopped but continued, fell asleep and caused mass casualties. The sentence also covers transport law violations.",
+  "v": [
+   [
+    "Trial court",
+    "9 years and 6 months in prison and a fine of ¥2,000,000"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant could have stopped driving but went on, fell asleep and caused the deaths and injuries of many passengers. The sentence also covers other offenses, including running a bus service without permission.",
   "q": [
-   "What can drivers and those managing the service do to prevent this?",
-   "How could schedules allow a driver who feels drowsy to stop without fear of running late?"
+   "What can drivers, and the companies that manage bus services, each do to prevent the same kind of crash?",
+   "How should schedules be planned so that a sleepy driver can rest without worrying about delay?"
   ],
   "n": "Death"
  },
  "85": {
   "t": "The intermediary in a cash robbery",
   "p": [
-   "Communications and payment helped reveal the role of someone who did not carry out the attack in person.",
-   "The defendant supplied information and commissioned a robbery in which ¥384 million was taken. Others carried out the assault. The defendant also concealed the stolen cash and received about ¥40 million."
+   "The defendant passed information to accomplices and asked them to commit a robbery. They attacked a person and took ¥384 million in cash.",
+   "At the scene, the accomplices sprayed the victim with an irritant. The defendant was not there but was involved in hiding the stolen cash and received about ¥40 million. The court examined what role the defendant had played in the crime as a whole."
   ],
-  "v": "Trial court · 13 years in prison",
-  "w": "The court stressed the defendant’s role in arranging the robbery and handling the aftermath despite not personally attacking the victim. It also weighed the fear caused.",
+  "v": [
+   [
+    "Trial court",
+    "13 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that, although the defendant did not attack the victim in person, the defendant played a major part by asking others to commit the robbery and hiding the stolen cash. It also stressed the fear the victim suffered.",
   "q": [
-   "What dangers matter beyond the amount stolen?",
-   "If someone did not carry out the attack in person, what weight should be given to requesting the robbery and sharing its proceeds?"
+   "Besides the amount stolen, what dangers and harm should count when deciding the sentence?",
+   "What would help someone who is drawn into a robbery, or learns of the plan, stop before it happens?"
   ],
   "n": ""
  },
  "82": {
   "t": "Food labels and trust",
   "p": [
-   "The ingredients were difficult for buyers to check for themselves. That gave the label particular importance.",
-   "A company head sold mixed meat as pure ground beef and obtained over ¥39 million. Employees were instructed to cover up the substitution when buyers made unannounced inspections."
+   "The defendant, who ran a meat company, sold buyers ground beef mixed with other meat while claiming it was pure beef, and obtained more than ¥39 million.",
+   "The defendant wanted to increase the company’s profits. When buyers came for unannounced inspections, the defendant told employees to hide the fact that other meat was mixed in. It is hard for a buyer to tell by looking what is in ground meat. The court also considered the effect on consumers who trust food labels."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court stressed the financial losses to buyers and the damage to consumer confidence in food labels.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the buyers’ financial losses. It also gave weight to the worry spread among consumers, who rely on food labels when they buy.",
   "q": [
-   "How can we measure harm from false labeling?",
-   "What could purchase and sales records reveal if even surprise inspections fail to uncover false labeling?"
+   "Besides the money obtained, how should the harm from false labeling be measured?",
+   "What would let workers who notice wrongdoing at their company report it safely?"
   ],
   "n": ""
  },
  "13": {
   "t": "The role of a caller in a fraud ring",
   "p": [
-   "A phone call can perform a central part of a fraud even when someone else collects the cash or cards.",
-   "Calls from abroad purported to come from banking officials and others. Accomplices collected cards and other items. The court distinguished the organizer from the defendant who directly deceived people in Japanese."
+   "As a member of a fraud group, the defendant made calls to Japan from abroad and deceived people by pretending to be, among others, an official of an organization connected with banks.",
+   "Accomplices in Japan collected items such as bank cards from the people who believed the calls. Someone else had planned the fraud and recruited the members. The court examined how important the defendant’s role was, although the defendant did not collect any money or cards in person."
   ],
-  "v": "Trial court · 3 years in prison",
-  "w": "The court found the Japanese-speaking caller indispensable. It also considered the defendant’s subordinate role and offer of compensation.",
+  "v": [
+   [
+    "Trial court",
+    "3 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant’s role of deceiving people in Japanese was essential to the fraud. It also considered that the defendant was not the one who planned it and had offered to pay compensation.",
   "q": [
-   "How should responsibility be allocated across specialized roles?",
-   "How could financial institutions help people end a call and check a claim through a separate channel?"
+   "When a crime is divided into roles, how would you view the responsibility of the caller, the collector and the planner?",
+   "What can financial institutions do so that people hang up and check with someone else first?"
   ],
   "n": ""
  },
  "62": {
   "t": "Children left without care",
   "p": [
-   "The closing passage also calls for earlier detection of harm and support for struggling parents.",
-   "A mother stayed away for increasingly long periods, finally for about 50 days. Two young children left in a room could not obtain food on their own and died. The court examined intent to kill in the context of withholding care."
+   "A mother left her two young children in a room and did not come home, and both children died. About 50 days passed between the last time she left home and her return.",
+   "The periods she spent away had gradually become longer. The children could not get food for themselves. Whether the mother intended to kill was disputed. At the end of the judgment, the court also said that harm to children must be found earlier and that parents struggling to raise children need help."
   ],
-  "v": "Trial court · 30 years in prison",
-  "w": "The court found murder because she left them despite recognizing the lethal risk. It considered her circumstances as a parent and imposed the maximum fixed term.",
+  "v": [
+   [
+    "Trial court",
+    "30 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the mother knew the children were in danger of dying but did not return home, and convicted her of murder. After also considering how she had become isolated while raising them alone, it imposed the heaviest prison term with a fixed number of years.",
   "q": [
-   "How can society notice danger hidden inside a home?",
-   "If the child cannot speak directly, which services could share information and check for safety?"
+   "How can neighbors and society notice when a child is in danger inside a home?",
+   "When a child cannot tell anyone, who should check that the child is safe, and how?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "36": {
   "t": "A new hearing on criminal capacity",
   "p": [
-   "The distinction between a serious impairment and a complete loss of capacity shaped the new hearing.",
-   "A former employee fatally assaulted a business owner during a visit and surrendered the following day. After the Supreme Court sent the case back, the appellate court heard further evidence about capacity at the time of the assault."
+   "The defendant visited a former workplace and hit its owner, causing the owner’s death. The next day the defendant turned themselves in and explained what had happened.",
+   "The dispute was whether, at the time, the defendant had lost the ability to judge right from wrong and control actions, or whether that ability was only greatly reduced. A person found to have lost it is not punished. The Supreme Court set aside the appellate judgment, and the appellate court heard the case again."
   ],
-  "v": "Trial court · Acquittal. First appeal · 3 years in prison. The Supreme Court ordered a new appellate hearing. On remand · 2 years and 6 months in prison.",
-  "w": "On remand the court found substantially diminished capacity rather than a total loss of capacity. It weighed the death and voluntary surrender.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "First appeal",
+    "3 years in prison"
+   ],
+   [
+    "Supreme Court",
+    "A new appellate hearing was ordered"
+   ],
+   [
+    "Second appellate hearing",
+    "2 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "At the new hearing, the appellate court found that the defendant’s ability to judge and control actions was greatly reduced at the time but not lost. It decided the sentence in light of the owner’s death and the fact that the defendant had turned themselves in, among other things.",
   "q": [
-   "Which question did the court need to reconsider on remand?",
-   "What do the different rulings on this case reveal about the difficulties of assessing criminal capacity?"
+   "After the Supreme Court’s decision, what did the appellate court need to examine again?",
+   "When someone leaves a job with a dispute unresolved, where could it be talked through?"
   ],
   "n": "Death / Violence or confinement"
  },
  "76": {
-  "t": "A collision and the duty to stop",
+  "t": "A drunk driver who hit pedestrians and left",
   "p": [
-   "The court examined why the pedestrians went unnoticed and what the driver should have done after impact.",
-   "After drinking, a driver failed to see four pedestrians ahead and struck them from behind. Three died and one was seriously injured. The driver left without stopping to help."
+   "After drinking alcohol, the defendant drove a car and hit four people walking ahead from behind. Three died and one was seriously injured.",
+   "The defendant did not notice them until the car hit them, and left without helping. The trial examined both why the defendant had failed to notice the four people and what the defendant should have done after the collision."
   ],
-  "v": "Trial court · 22 years in prison",
-  "w": "The court found that alcohol impaired attention ahead to the point that normal driving was difficult. The deaths, injury and failure to stop all weighed heavily.",
+  "v": [
+   [
+    "Trial court",
+    "22 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that alcohol had made it difficult for the defendant to pay attention to the road and drive normally. In addition to the three deaths and the serious injury, it stressed that the defendant fled without helping.",
   "q": [
-   "How should responsibility for the crash and for leaving the scene be assessed separately?",
-   "Why assess the failure to help after the crash separately from the conduct that caused it?"
+   "How would you separate responsibility for hitting the people from responsibility for leaving without helping?",
+   "What would make a driver who causes a crash call for help at once instead of leaving?"
   ],
   "n": "Death"
  },
  "92": {
   "t": "Two attacks at night",
   "p": [
-   "In two attacks on separate victims, the court examined the attacker’s motives and actions.",
-   "Two separate knife attacks over about three weeks left two people injured and put both lives at risk. The court found that the attacker had selected strangers as targets for personal frustration."
+   "Within about three weeks, the defendant attacked two people with a knife in separate incidents on the street at night. Neither had any connection with the defendant.",
+   "The court found that the defendant had targeted them to vent personal frustration. Both were injured, and either could have died."
   ],
-  "v": "Trial court · 18 years in prison",
-  "w": "The court found two attempted murders and stressed the repeated use of potentially lethal violence against unrelated people.",
+  "v": [
+   [
+    "Trial court",
+    "18 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found the defendant guilty of attempted murder in both cases. It stressed that the defendant had taken personal frustration out on strangers and repeated attacks that could have been fatal.",
   "q": [
-   "How can we explain the danger without blaming those attacked?",
-   "When others notice warning signs, who can be alerted while protecting those at risk?"
+   "How can people be warned of the danger without blaming those who were attacked?",
+   "When someone notices signs that may lead to violence, whom should they tell to protect the people who may be targeted?"
   ],
   "n": "Violence or confinement"
  },
  "02": {
   "t": "An organization’s money",
   "p": [
-   "The injured organization itself sought leniency, raising the question of how a settlement bears on criminal responsibility.",
-   "The head of a childcare organization embezzled ¥251 million. A settlement included a ¥26 million payment and monthly repayments. The organization then asked the court for leniency."
+   "The defendant, who headed an organization that runs childcare centers, moved ¥251 million out of its accounts and took it.",
+   "The defendant later reached a settlement with the organization: a payment of ¥26 million, with the rest to be repaid monthly. The organization, although it was the victim, asked for a lighter sentence. The question was how the settlement and this request should affect the sentence."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court stressed the scale of the loss and disregard for rules on handling funds. It declined to suspend the sentence despite the settlement.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the size of the loss and the defendant’s weak sense of the rules for someone handling an organization’s money. Even with the settlement, it decided that the sentence could not be suspended.",
   "q": [
-   "Where does managerial discretion end and private use of funds begin?",
-   "How much weight should the court give to the organization’s request for leniency toward the person who controlled its funds?"
+   "Where is the line between the head of an organization spending money for work and spending it for personal use?",
+   "What system would let others check how the person at the top is using an organization’s money?"
   ],
   "n": ""
  },
  "79": {
   "t": "Violence during exam preparation",
   "p": [
-   "Prior conduct, physical evidence and later aid served different purposes in the court’s analysis.",
-   "A father who had previously displayed a knife while coaching his child for exams stabbed the child and took the child to hospital. The child died. The court examined the wound and earlier conduct to test the possibility of an accident."
+   "A knife held by a father struck his child, and the child died. For some time the father had been showing the child a knife while teaching the child for entrance exams.",
+   "The defense said the knife had struck by accident. The court examined the wound and the events leading up to it, and found that the father had stabbed the child. He had taken the child to hospital immediately afterward."
   ],
-  "v": "Trial court · 13 years in prison",
-  "w": "The court found intent to kill in light of the danger, even though the act was impulsive and death was not the father’s specific aim. It also considered the aid given and remorse.",
+  "v": [
+   [
+    "Trial court",
+    "13 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the father had stabbed the child. It said this was a sudden act and that causing death was not his aim, but found intent to kill from the danger of the act, among other things. It also considered that he had taken the child to hospital right away and showed remorse.",
   "q": [
-   "How should a caregiver’s account be tested against the child’s circumstances?",
-   "How might records made at the time help test an adult’s later account?"
+   "What should the father’s later account be compared with to see whether it is correct?",
+   "How can family, schools and tutors notice early when threats or violence are used in teaching a child?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "90": {
   "t": "A death on a hospital ward",
   "p": [
-   "Understanding the gap between the request and the sentence requires looking first at the type of punishment selected, then at the reduction.",
-   "A patient seeking to leave hospital killed another person on the ward. The court found substantially diminished capacity. Faced with a request for 20 years, it first examined the type of sentence to impose."
+   "The defendant, a hospital inpatient, killed another patient on the same ward. The court found that the motive was a wish to get out of the hospital.",
+   "The court found that the defendant was in a state of diminished capacity: illness had greatly reduced the ability to judge right from wrong or control actions. In Japan this finding requires a lighter sentence. Prosecutors had asked for 20 years. The court first chose the type of sentence, then considered how far to reduce it."
   ],
-  "v": "Trial court · 10 years in prison",
-  "w": "The court chose a fixed term over life imprisonment, applied a reduction for diminished capacity and imposed the maximum remaining term in light of the gravity of the act.",
+  "v": [
+   [
+    "Trial court",
+    "10 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the case did not go so far as to call for life imprisonment and chose a prison term with a fixed number of years. It then reduced the term for diminished capacity and imposed the heaviest sentence possible after the reduction, because it considered the killing so grave.",
   "q": [
-   "What should be examined to protect people receiving care?",
-   "When a patient wants to leave the ward, what should staff ask while considering other patients’ safety?"
+   "What should be examined after this case to protect people in hospital?",
+   "When a patient asks to leave the ward, what should the hospital ask about, with other patients’ safety also in mind?"
   ],
   "n": "Death / Violence or confinement"
  },
  "29": {
   "t": "Noise and a neighbor’s health",
   "p": [
-   "The judgment examines how injury can be established without physical contact.",
-   "A neighbor developed chronic headaches and sleep problems after repeated exposure to radio and alarm sounds directed at the home. The court examined their volume, timing and duration."
+   "The defendant repeatedly played a radio, alarm clocks and other sounds loudly toward the house next door. A person living there developed persistent headaches, trouble sleeping and other symptoms.",
+   "The defendant had never physically touched the neighbor. The question was whether this could still count as causing injury. The court examined how loud the sounds were, at what times of day they were played and how long they went on."
   ],
-  "v": "Trial court · 1 year in prison",
-  "w": "The court found that repeatedly exposing the neighbor to noise caused criminal injury. Continued attempts to justify the conduct also weighed against suspension.",
+  "v": [
+   [
+    "Trial court",
+    "1 year in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that damaging the neighbor’s health with noise amounted to the crime of causing injury. It also considered that the defendant kept insisting on being in the right, and imposed time in prison.",
   "q": [
-   "What evidence can establish the cumulative burden of repeated conduct?",
-   "How can a pattern be documented without leaving the entire burden to those affected?"
+   "How can harm that builds up little by little be proven in court?",
+   "What would it take to document repeated noise without leaving all the record-keeping to the person affected?"
   ],
   "n": "Harassment / Health effects"
  },
  "11": {
   "t": "Alcohol, medication and driving",
   "p": [
-   "The type and quantity of medication mattered alongside alcohol in assessing the driver’s condition.",
-   "A driver struck and killed a person after drinking and taking medication, including three times the prescribed dose of one drug. The court assessed attention and vehicle control at the time of impact."
+   "After drinking alcohol and taking medication, including drugs that cause sleepiness, the defendant drove a car and hit a person, who died.",
+   "The defendant had taken one of the drugs at three times the dose set by the doctor. The trial examined whether the defendant was able to pay attention to the road and control the car at the time."
   ],
-  "v": "Trial court · 7 years in prison",
-  "w": "The court found that alcohol and medication impaired attention and control, supporting dangerous driving causing death. It also considered expected compensation.",
+  "v": [
+   [
+    "Trial court",
+    "7 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that, because of the alcohol and medication, the defendant had difficulty paying attention to the road and controlling the car. It convicted for dangerous driving causing death and judged the responsibility heavy. It also considered that compensation was expected to be paid.",
   "q": [
-   "What evidence shows how a substance affected driving?",
-   "When and from whom should a driver learn how dose and alcohol can affect the use of prescribed medication?"
+   "What evidence shows that alcohol or medication affected someone’s driving?",
+   "When a person who is prescribed medication may drive, who should warn them, and when?"
   ],
   "n": "Death / Drugs"
  },
  "93": {
   "t": "An attack on a relative",
   "p": [
-   "The parties differed over what a single blow could show about intent.",
-   "A single stab wound seriously injured a relative. The defense disputed the strength of intent to kill. The court considered the number of blows alongside the site and force of the attack on a defenseless person."
+   "The defendant stabbed a relative with a knife and seriously injured them, and was charged with attempted murder. The defendant had been building up hatred toward this relative.",
+   "The defense said that, since there was only one stab, among other points, the defendant had no strong intent to kill. The court looked not only at the number of stabs but also at which part of the body was stabbed, and how hard, when the relative was not on guard."
   ],
-  "v": "Trial court · 8 years in prison",
-  "w": "The force used against a defenseless person indicated strong intent to kill. After weighing prior convictions and comparable sentences, the court found the ten-year request somewhat severe.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found a strong intent to kill because the defendant had used great force against someone who was not on guard. After looking at the defendant’s criminal record and sentences in similar cases, it said the 10 years requested by prosecutors was a little too heavy.",
   "q": [
-   "How can the competing accounts be checked?",
-   "When judging intent from a single act, what matters beyond the number of blows?"
+   "When the people involved give different accounts, what can they be checked against?",
+   "When hatred toward a relative grows, whom could a person talk to, so as to step away before it leads to violence?"
   ],
   "n": "Violence or confinement"
  },
  "95": {
   "t": "A sales visit and a robbery",
   "p": [
-   "Intent to take property and intent to kill required separate findings.",
-   "After a resident declined a sales pitch, the defendant entered the home, used violence and took ¥55,000 in cash and other property. When the resident tried to escape, the defendant continued the attack. The court found that the further violence was intended to prevent a report to the authorities."
+   "The defendant called at a home to sell goods, was turned down, and then went inside. The defendant used violence against the resident, causing injury, and took ¥55,000 in cash and other items.",
+   "When the resident tried to escape, the defendant used more violence to keep the resident from calling for help. Prosecutors said the defendant had tried to kill the resident and charged attempted murder in the course of robbery. The court examined separately whether the defendant meant to rob and whether the defendant meant to kill."
   ],
-  "v": "Trial court · 8 years in prison",
-  "w": "The court found intent to rob but insufficient proof of intent to kill. In sentencing for robbery causing injury and related conduct, it stressed the violence during the escape attempt.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison for breaking into a home and robbery causing injury (attempted murder in a robbery, as charged, was not found)"
+   ]
+  ],
+  "s": "",
+  "w": "Prosecutors had charged attempted murder in the course of robbery. The court found that the defendant meant to take money and goods, but said there was not enough proof of an intent to kill. It convicted the defendant of breaking into a home and robbery causing injury. It stressed the further violence against the resident who tried to escape.",
   "q": [
-   "How should the extent of the restraint on the victim’s freedom be assessed?",
-   "Which facts could test an account of why the violence continued after the taking?"
+   "Beyond the value of what was taken, how should we think about the harm to a person attacked in their own home?",
+   "What would help someone who is alone turn away a visitor safely?"
   ],
   "n": "Violence or confinement"
  },
  "20": {
   "t": "A dispute between neighbors",
   "p": [
-   "The court examined both the history of conflict and the defendant’s capacity for control at the time.",
-   "There had been problems including noise from a nearby workshop. The defendant attacked the owner on a public road, pursued the fleeing owner and killed them. The court found diminished capacity at the time."
+   "The defendant attacked and killed, in the street, a person who ran a workshop next to the defendant’s home. There had long been problems such as noise from the workshop.",
+   "The defendant attacked the victim on a road where other people were passing by, chased the victim, who was trying to flee, and attacked again. The court found that the defendant was in a state of diminished capacity at the time: the ability to judge right from wrong or control actions was greatly reduced."
   ],
-  "v": "Trial court · 8 years in prison",
-  "w": "The court stressed the danger of continuing the attack in public and the loss of life. It reduced the punishment for diminished capacity.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the danger of continuing the attack on a road with passersby and the responsibility for taking a life. It reduced the sentence because of diminished capacity.",
   "q": [
-   "How much weight should a long dispute carry?",
-   "How might a long-running noise dispute be addressed without requiring the neighbors to meet face to face?"
+   "How should a long conflict between neighbors be weighed when deciding the sentence?",
+   "What ways are there to settle a long-running noise problem without the neighbors having to meet?"
   ],
   "n": "Death / Violence"
  },
  "113": {
-  "t": "Responsibility at bath time",
+  "t": "A child’s death at bath time",
   "p": [
-   "The level of supervision needed over a given interval can depend on a child’s health that day.",
-   "A young child who had a fever and could barely walk unaided drowned in a bath. The adult present failed to notice for at least about four minutes that the child’s breathing was obstructed."
+   "A young child drowned in the bath. The defendant, who was there, was charged with causing death by gross negligence for not watching the child.",
+   "The child had had a fever since morning and could barely walk unaided during the day. The defendant knew this but looked away, and for at least about four minutes did not notice that the child’s mouth and nose were under water. The same trial covered hitting the child on the head the day before, and extorting and attempting to extort money from other people."
   ],
-  "v": "Trial court · 2 years and 6 months in prison",
-  "w": "The child’s condition and the length of time supported gross negligence causing death. The sentence also covers separate extortion and attempted extortion.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "Given the child’s condition and how long the defendant had looked away, the court found the carelessness extreme and convicted the defendant of causing death by gross negligence. It also convicted for hitting the child on the head the day before, but did not say that this caused the death. The sentence covers these two crimes together with extortion and attempted extortion of other people.",
   "q": [
-   "What evidence distinguishes accident, gross negligence and intentional harm?",
-   "Which changes in a sick child’s condition should adults share when taking turns supervising the child?"
+   "What evidence would tell apart an accident, extreme carelessness and an intentional act?",
+   "When a child is unwell, what should the adults looking after the child tell one another?"
   ],
   "n": "Harm to children / Death"
  },
  "98": {
   "t": "A fire in shared housing",
   "p": [
-   "The fire stopped short of burning the structure. The key issue was what risk the resident recognized at ignition.",
-   "Wanting to leave a shared residence, the defendant set bedding alight to cause a disturbance. The building did not burn. A central question was how far the resident understood that fire might spread to it."
+   "The defendant, who lived in a building shared by many people, set fire to the bedding in the defendant’s own room in order to cause a disturbance and get out of the building.",
+   "The bedding and other items burned, but the building itself did not. The dispute was therefore whether the defendant knew, when lighting the fire, that it might spread to the building."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court found the defendant recognized the risk of spread and convicted for attempted arson of an inhabited building. It also examined the motive.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant knew the fire might spread to the building, and convicted for attempted arson of an inhabited building. It also examined the motive: doing something so dangerous in order to get out of the building.",
   "q": [
-   "How should potential harm be weighed against actual damage?",
-   "How much does the fact that the building escaped damage tell us about the person’s state of mind when the fire was lit?"
+   "When the actual damage was small but great harm could have followed, how should the sentence reflect that?",
+   "Whom could someone desperate to leave where they live turn to before doing something dangerous?"
   ],
   "n": "Fire or explosions"
  },
  "99": {
   "t": "A proposed investment",
   "p": [
-   "The court looked back from an unfulfilled venture to what was known when the money was sought.",
-   "The promoter obtained ¥89 million from 47 people to establish companies dealing in fuel. One product was far from ready. While launches were postponed, recruitment continued in other regions."
+   "The defendant raised ¥89 million from 47 people by saying a new company would be set up to deal in fuel.",
+   "One of the fuels to be sold had not been completed, and there was no prospect of completing it soon. While putting off the company’s launch, the defendant went on raising money in other regions. The fact that a company never came into being is not enough to prove fraud. The court examined what the defendant knew when the money was being raised."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court found fraud in the gap between promises and reality and continued solicitation amid delays. It considered the losses and lack of prior convictions.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found fraud because what the defendant had said did not match the real state of the business, and because the defendant kept widening the search for investors while putting off the launch. It considered the size of the losses and the fact that the defendant had no criminal record, among other points.",
   "q": [
-   "How can a failed investment be distinguished from deception at the outset?",
-   "If fundraising continues after a project is delayed, what new information should prospective investors receive?"
+   "How can a business that simply failed be told apart from one meant to deceive from the start?",
+   "What can a person invited to invest check before handing over money, to spot a false explanation?"
   ],
   "n": ""
  },
  "75": {
   "t": "Two drivers at an intersection",
   "p": [
-   "The equal sentences followed different findings about each driver’s impact and subsequent conduct.",
-   "Two drivers raced through a red light after drinking. A’s collision killed three people. B killed someone thrown from the vehicle and left without helping. One other person was seriously injured in the crash."
+   "After drinking, two defendants, A and B, raced their cars into an intersection against a red light. A’s car hit another vehicle, and three people died. B’s car ran over and killed a person thrown from that vehicle. One other person was seriously injured.",
+   "B left without helping the person run over. Only A’s car had hit the vehicle directly. The questions were whether A and B could be said to have driven dangerously together, and how the differences in what they did should affect their sentences."
   ],
-  "v": "Trial court · 23 years in prison for each driver",
-  "w": "The court found joint dangerous driving. It weighed A’s collision and alcohol offense and B’s failures to help and report separately, imposing equal terms.",
+  "v": [
+   [
+    "Trial court",
+    "23 years in prison for each of A and B"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that A and B drove dangerously together. A had hit the vehicle directly and had also committed drunk driving. B had failed to help the person run over and to report to the police. After weighing each driver’s circumstances, it imposed the same sentence on both.",
   "q": [
-   "How did each driver’s actions contribute to the harm?",
-   "The drivers received equal terms. What weight would you give to their different actions and to the risk they created together?"
+   "How did A’s driving and B’s driving each lead to the harm?",
+   "How can people who are present stop someone from driving after drinking, or from racing?"
   ],
   "n": "Harm to children / Death"
  },
  "97": {
   "t": "Escaping from a moving vehicle",
   "p": [
-   "The victim’s last actions have to be understood in light of the confinement that preceded them.",
-   "The defendant confined a child in a car for a sexual purpose. Fearing harm, the child tried to escape on the expressway, was left unable to move on the road and died from injuries caused by a following vehicle. The trial also covered the robbery of a different person."
+   "The defendant tried to take a minor away for a sexual purpose, shut the child in a car and drove off. Fearing harm, the child got out of the car on an expressway to escape, was left unable to move on the road, was hit by a car coming from behind and died.",
+   "The question was how to connect the child’s own act of getting out of the car with the defendant’s act of shutting the child in. The same trial also covered a robbery in which the defendant took cash from a different person."
   ],
-  "v": "Trial court · 6 years in prison",
-  "w": "The court attributed the death during escape to confinement and sentenced for robbery as well. It considered the absence of prior convictions.",
+  "v": [
+   [
+    "Trial court",
+    "6 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the child’s death while trying to escape was the result of being shut in the car by the defendant. It set one sentence that also covers the robbery, and considered that the defendant had no criminal record, among other points.",
   "q": [
-   "How should an escape from danger figure in assessing causation?",
-   "Which constraints matter in assessing whether someone could safely seek help?"
+   "When a person who was shut in dies while trying to escape, how far does the responsibility of the one who shut them in extend?",
+   "How can people nearby, and society, notice and stop an attempt to take a child away?"
   ],
   "n": "Death of a child / Confinement for a sexual purpose"
  },
  "100": {
   "t": "Unauthorized account closures",
   "p": [
-   "The number of closures differed from the number of thefts. Following both the paperwork and the cash reveals the scope of the harm.",
-   "An employee responsible for accounts processed 30 unauthorized closures of term deposits over about two years. Cash was taken on 25 occasions. About ¥18.33 million of the roughly ¥52.7 million loss was repaid."
+   "The defendant, who worked at a financial institution, closed customers’ term deposits without permission and stole cash. At work the defendant was in charge of opening and closing accounts.",
+   "Over about two years there were 30 unauthorized closures and 25 thefts of cash. The losses came to about ¥52.7 million, of which about ¥18.33 million was repaid with help from relatives. The question was how much weight to give to using a position at work to repeat the crimes for so long."
   ],
-  "v": "Trial court · 4 years and 6 months in prison",
-  "w": "The court stressed repeated abuse of job responsibilities over time. It also credited repayment, remorse and a clean record.",
+  "v": [
+   [
+    "Trial court",
+    "4 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant had used a position at work and repeated the crimes for a long time. It also considered that part of the money had been repaid, that the defendant showed remorse and that the defendant had no criminal record.",
   "q": [
-   "At what stage should the account holder’s wishes be verified?",
-   "What might change if notices of account closure reached customers through a channel independent of the staff member handling the transaction?"
+   "When an account is being closed, at what stage should the owner’s wishes be confirmed?",
+   "What would change if notice of a closure were sent to the customer by a department other than the one that handled it?"
   ],
   "n": ""
  },
  "61": {
   "t": "Confinement and combined sentencing",
   "p": [
-   "Why could the sentence exceed the maximum for one offense? The Supreme Court explained the order in which a combined penalty is determined.",
-   "The case combined the abduction and confinement of a minor resulting in injury with theft. The confinement offense alone carried a ten-year maximum at the time. The trial court’s combined 14-year term raised a question about how those limits worked."
+   "The defendant abducted a minor, kept the minor confined for a long time and caused injury. A separate theft was tried in the same case.",
+   "Confinement causing injury alone carried a maximum of 10 years at the time. Combined with the theft, the maximum became 15 years. The trial court imposed 14 years for everything together. The appellate court thought the confinement could not count for more than 10 years and set that judgment aside. The Supreme Court had to decide how the sentence should be set."
   ],
-  "v": "The trial court imposed 14 years in prison. The Supreme Court set aside the appellate judgment and reinstated the original 14-year sentence.",
-  "w": "The Supreme Court held that individual ceilings did not separately constrain the combined range. It set aside the appellate judgment and upheld the trial term within a 15-year maximum.",
+  "v": [
+   [
+    "Trial court",
+    "14 years in prison"
+   ],
+   [
+    "Appellate court",
+    "Trial judgment set aside; the way the sentence was decided was held to be wrong"
+   ],
+   [
+    "Supreme Court",
+    "Appellate judgment overturned; the 14-year sentence from trial stands"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court said that when several crimes are tried together, the court sets one sentence within the overall maximum and is not bound separately by the maximum for each crime. Since the maximum here was 15 years, it held that the trial court’s sentence was allowed and set aside the appellate judgment.",
   "q": [
-   "What problems arise when several offenses are sentenced together?",
-   "If the maximum for the most serious offense always applied, how could the sentence reflect the other offenses tried with it?"
+   "When one sentence covers several crimes, how should the weight of each crime be considered?",
+   "What can police and communities do to find a missing person sooner?"
   ],
   "n": "Harm to a minor / Confinement"
  },
  "47": {
   "t": "A child’s report of violence",
   "p": [
-   "The danger persisted after temporary protection. The judgment explains how a written retraction came about.",
-   "After a child disclosed abuse, the father made the child write a retraction. The conduct examined at trial extended over a year. The child died after repeated violence and deprivation of food."
+   "A father repeatedly used violence against his child and withheld food, and the child died. The abuse examined at trial alone had gone on for more than a year.",
+   "Earlier the child had told adults about the violence and had been taken into temporary care by a child guidance center. The father later made the child write a statement saying that the report was not true. Even after the period in care, the child was still in danger."
   ],
-  "v": "Trial court · 16 years in prison",
-  "w": "The court stressed repeated abuse and efforts to silence the child during outside intervention. The sentence includes injury resulting in death and coercion.",
+  "v": [
+   [
+    "Trial court",
+    "16 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the father’s repeated abuse. It also gave weight to the fact that, when the authorities tried to help, he had made the child take back the report. The sentence covers injury resulting in death, forcing the child to write the statement, and other crimes.",
   "q": [
-   "What would help turn a child’s report into lasting protection?",
+   "When a child reports violence, what is needed to turn that report into lasting safety?",
    "If a child retracts a report in writing, how can an adult check that the child is safe to speak freely?"
   ],
   "n": "Harm to children / Death / Abuse or care"
@@ -802,675 +1256,1031 @@ window.LIBRARY_TEXT = {
  "08": {
   "t": "A death amid growing care needs",
   "p": [
-   "The judgment discusses both help that might have been sought before the killing and support promised afterward.",
-   "A husband’s condition deteriorated rapidly, requiring care at night. Overwhelmed by the prospect of continuing care, his wife killed him. The court examined the demands on her and the help potentially available."
+   "A wife who was caring for her husband killed him. His condition had suddenly worsened, and she had to care for him at night as well.",
+   "She felt driven into a corner by the thought that the care would go on and on. The court examined both how hard the caregiving had been and whether she could have asked people around her for help. After the killing, her family promised to support her."
   ],
-  "v": "Trial court · 2 years and 6 months in prison",
-  "w": "The court stressed that she continued despite his resistance. It also considered mounting care demands and the family support available to her in future.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that she did not stop even though her husband resisted. It also considered that the burden of care had grown and that her family would be able to support her from now on.",
   "q": [
-   "How should enduring pressures and immediate actions each be weighed?",
-   "When care needs extend into the night, what could support services offer before a family makes a formal request?"
+   "How would you weigh the long burden of care and what she did just before the killing?",
+   "When care becomes necessary at night too, what can support services do before the family applies for help?"
   ],
   "n": "Death / Violence or confinement"
  },
  "105": {
-  "t": "Public duties and a payment",
+  "t": "A payment to a public official",
   "p": [
-   "The recipient’s authority and the payer’s expectations helped show why the money constituted a bribe.",
-   "A tax office chief received ¥500,000 from a representative of a company under audit. Although the chief had not demanded it, the payment reflected both past favors and expectations of future ones."
+   "The defendant, who headed a tax office, received ¥500,000 in cash from a person connected with a company under tax audit.",
+   "The company’s side gave the money to thank the defendant for favorable treatment in an audit and in the hope of more in the future. The defendant had not asked for it. The court examined whether the money was tied to the defendant’s work as head of the tax office."
   ],
-  "v": "Trial court · 10 months in prison, plus a recovery order of ¥500,000",
-  "w": "The court found the chief understood the purpose of the payment. It stressed the duty to preserve public trust in impartial tax administration.",
+  "v": [
+   [
+    "Trial court",
+    "10 months in prison and a recovery order of ¥500,000"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant accepted the money knowing what it was for, and convicted the defendant of taking a bribe. It stressed that the defendant’s position required fair handling of taxes.",
   "q": [
-   "What evidence connects a payment to official duties?",
-   "What records could help check the parties’ accounts of why money changed hands?"
+   "What shows that a payment was tied to someone’s official work?",
+   "What would make it easier for a public official to refuse money offered by someone they deal with at work?"
   ],
   "n": ""
  },
  "118": {
   "t": "Racing on a public road",
   "p": [
-   "The drivers’ decision to race was unknown to a passenger traveling with them.",
-   "The driver who proposed a race on a public road cut in to startle the other driver. The vehicles collided. A passenger in the other car died without having known a race was underway."
+   "The defendant suggested a race to another driver on a public road. To startle that driver, the defendant recklessly cut in front of the other car at high speed, and the two cars collided.",
+   "A passenger in the other car died. The passenger did not know that a race was going on. The defendant was also charged with driving with alcohol above the legal limit. The court examined the danger of cutting in and the death of a person who had nothing to do with the race."
   ],
-  "v": "Trial court · 3 years and 6 months in prison",
-  "w": "The court stressed the risk to others and the death of an uninvolved passenger. The sentence includes driving with alcohol above the legal limit.",
+  "v": [
+   [
+    "Trial court",
+    "3 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant’s driving put others in danger and that a person who had nothing to do with the race died. The sentence also covers driving with alcohol above the legal limit.",
   "q": [
-   "How can we assess which risks the drivers understood together?",
-   "How would you assess each driver’s responsibility for the safety of a passenger unaware of the race?"
+   "What would show which dangers each of the two drivers understood?",
+   "What would help passengers say they want to get out when a driver is about to start a dangerous race?"
   ],
   "n": "Death"
  },
  "108": {
   "t": "Explosions at multiple sites",
   "p": [
-   "The number of sites, the explosions that occurred and the damage each tell a different part of the story.",
-   "A defendant with professional blasting experience placed explosives at three sites. Two exploded, damaging equipment and other property. The defendant later threatened another explosion and demanded money from police."
+   "The defendant placed explosives at three sites. Two of them went off, damaging equipment and other property. The defendant had previously worked with explosives used to break up rock and other material.",
+   "The defendant later warned the police that there would be another explosion and demanded money. The court considered not only the property actually damaged but also how much danger people nearby had been in."
   ],
-  "v": "Trial court · 10 years in prison",
-  "w": "The court stressed the risk to people nearby and the lack of compensation for property damage.",
+  "v": [
+   [
+    "Trial court",
+    "10 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the explosions put people nearby in danger. It also considered that the damage had not been paid for, among other points.",
   "q": [
-   "How should the potential spread of harm be assessed?",
-   "When several locations may be at risk, what information should residents receive, and when?"
+   "How should the sentence reflect that the harm could have been much greater than it was?",
+   "When several places may be in danger, when should residents be told, and how much?"
   ],
   "n": "Fire or explosions"
  },
  "27": {
   "t": "Violence against a parent",
   "p": [
-   "The court examined the delay in seeking help separately from responsibility for the assault.",
-   "A disagreement about a meal preceded a repeated assault that led to an elderly mother’s death. More than a day passed before emergency services were called. The court also considered the mother’s earlier refusal of an ambulance."
+   "The defendant used violence against the defendant’s elderly mother at home, and she died. The defendant said it had started with an exchange between them about a meal.",
+   "The defendant did not use a weapon but repeatedly used strong violence. The defendant called emergency services more than a day later. Before that, the mother had refused to have an ambulance called. The court examined responsibility for the violence separately from the reasons for the delay."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court stressed the severity of the one-sided assault. It also considered the mother’s initial refusal of an ambulance and the defendant’s remorse.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the severity of the one-sided violence. On the delay in calling for help, it took into account that the mother had refused to have an ambulance called. It also considered the defendant’s remorse.",
   "q": [
-   "How can families be helped to seek outside support?",
-   "If someone previously declined help and their condition worsens, how should the current need for assistance be assessed?"
+   "What would make it easier to seek outside help when there is violence at home?",
+   "When someone who has refused help gets worse, how should the people around them decide what to do?"
   ],
   "n": "Death / Violence or confinement"
  },
  "94": {
   "t": "A resident and a care worker",
   "p": [
-   "The judgment examined both the facility’s response to requests for help and the options open to the worker at the scene.",
-   "A care worker killed a resident after earlier requests for help from colleagues and supervisors had produced no action at the facility. The court found the worker left for another room during the incident and then continued the attack."
+   "The defendant, who worked at a care facility, killed a resident in the defendant’s care. The defendant had been struggling with how to care for the resident and had consulted supervisors and colleagues, but the facility had done nothing.",
+   "After using violence against the resident, the defendant went to another room, then came back and used violence again. The court examined both the facility’s response and whether the defendant could have acted differently on the spot."
   ],
-  "v": "Trial court · 17 years in prison",
-  "w": "The court stressed the worker’s duty to protect. It considered the lack of institutional support but found the worker could have stepped back and observed from a distance.",
+  "v": [
+   [
+    "Trial court",
+    "17 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the defendant, whose job was to protect the resident, bore heavy responsibility for continuing the attack. It considered that the facility had done nothing, but said the defendant could have stepped back and watched over the resident from a distance.",
   "q": [
-   "What records would allow an independent assessment of events in a care facility?",
-   "After a staff member raised concerns, how might a supervisor have checked the resident’s safety before the next shift?"
+   "What records are needed to find out later what happened in a care facility?",
+   "After being consulted by the defendant, how could a supervisor have made sure the resident was safe before the next shift?"
   ],
   "n": "Death / Violence or confinement"
  },
  "114": {
   "t": "A gap in essential care",
   "p": [
-   "The case reveals where continuity of essential care can break down when a sole caregiver is absent.",
-   "A child who needed regular assistance to breathe died at home. The parent, combining work with sole care responsibilities, had stayed away overnight despite knowing that another person’s help was essential."
+   "The defendant, a parent, left a child who needed regular medical care at home and stayed away overnight. The child died during that time.",
+   "To keep breathing, the child needed another person to give treatment at regular intervals, and the defendant knew this. The defendant was raising the child alone and working at the same time. The questions were how well the defendant understood the danger and how to weigh the daily burden."
   ],
-  "v": "Trial court · 2 years and 8 months in prison",
-  "w": "The court linked the death to the failure to provide essential care. It reduced the punishment in light of the usual care provided and the burden involved.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 8 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the child died because the defendant did not provide the care needed to protect the child’s life. It reduced the sentence in view of the care the defendant normally gave and how heavy the burden was.",
   "q": [
-   "How should dependence on others for basic safety affect the assessment?",
-   "Who could coordinate care if the person due to provide overnight medical support suddenly became unavailable?"
+   "How would you judge leaving behind a child who cannot protect themselves?",
+   "If the person who gives a child treatment at night suddenly becomes unavailable, where can a family turn for a replacement?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "71": {
   "t": "Manga distributed without permission",
   "p": [
-   "Making works available and handling the resulting proceeds raised separate questions.",
-   "A site repeatedly made manga images available without authorization while earning advertising revenue. The operator’s trial covered both copyright infringement and concealment of over ¥60 million in proceeds and related funds."
+   "Together with others, the defendant ran a website that published manga images without permission and earned money from advertising on it.",
+   "The trial covered copyright violation, for publishing manga without the creators’ permission, and the hiding of more than ¥60 million, including money gained through crime. Besides prison, the court set a fine, which is a punishment, and a recovery order, which makes an offender hand over money gained through crime."
   ],
-  "v": "Trial court · 3 years in prison, plus a fine of ¥10,000,000, plus a recovery order of ¥62,571,336",
-  "w": "The court stressed the scale of unauthorized distribution and concealment. It ordered recovery of the full amount at issue, including earnings associated with another site.",
+  "v": [
+   [
+    "Trial court",
+    "3 years in prison, a fine of ¥10,000,000 and a recovery order of ¥62,571,336"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the large number of manga published without permission and the hiding of the money. The hidden money included earnings from a different site. The court ordered the defendant to pay the state the full amount covered by the trial, which is called a recovery order.",
   "q": [
-   "Which acts establish a site operator’s responsibility?",
-   "How do the purposes of a fine and an order to recover criminal proceeds differ?"
+   "Which actions should be used to judge the responsibility of someone who ran the site?",
+   "What can readers check so that the works they enjoy bring money to the people who made them?"
   ],
   "n": ""
  },
  "96": {
   "t": "Roles in a shop robbery",
   "p": [
-   "A person taking orders in a group can still play an essential role at the scene.",
-   "Staff at a watch shop were threatened and an accomplice broke a display case. Acting on instructions in return for payment, the defendant removed and bagged 41 watches with a combined retail value of about ¥69 million."
+   "The defendant and accomplices broke into a watch shop, threatened the staff and took 41 watches with a total retail price of about ¥69 million.",
+   "The defendant went to the shop on someone’s instructions in order to be paid. An accomplice smashed a display case, and the defendant put the watches in a bag and carried them off. The question was how to weigh the fact that the defendant was only following instructions against how large a part the defendant played at the scene."
   ],
-  "v": "Trial court · 2 years and 8 months in prison",
-  "w": "The court recognized a subordinate position and remorse. The key role in removing the watches and the scale of loss warranted imprisonment.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 8 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court accepted that the defendant was following instructions and showed remorse. But it said the defendant played an important role by bagging the watches and carrying them off, and that the loss was large, so it chose time in prison.",
   "q": [
-   "How should shared responsibility and individual acts be explained?",
-   "How should awareness of the shop workers’ predicament affect the responsibility of a person following orders at the scene?"
+   "When a crime is committed with others, how much weight should be given to what the defendant did in person?",
+   "What kind of help would let someone being drawn into crime by the promise of money turn back?"
   ],
   "n": ""
  },
  "119": {
   "t": "A tunnel in the rain",
   "p": [
-   "Safe cornering speed depends on geometry and surface conditions. The court also examined speeds of other vehicles using this tunnel.",
-   "A car crossed into oncoming traffic on a wet bend in a tunnel, killing the other driver. The court estimated a speed of 90 to 100 km/h. The defendant had already driven through the tunnel in the other direction."
+   "A car driven by the defendant swerved into the oncoming lane inside a tunnel and hit another car. The driver of that car died. The road in the tunnel curved, and the surface was wet with rain.",
+   "The court found that the defendant’s car was going at about 90 to 100 km/h. The dispute was whether that speed made the car difficult to control on that road in that condition. The court also looked at the speeds of other cars using the tunnel. Before the crash, the defendant had already driven through it in the other direction."
   ],
-  "v": "Trial court · 4 years and 6 months in prison",
-  "w": "The court found control difficult at that speed given the road and its surface. It noted overconfidence despite limited experience.",
+  "v": [
+   [
+    "Trial court",
+    "4 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "Given the curve and the wet surface, the court found that the speed made the car difficult to control, and convicted for dangerous driving causing death and injury. It also said the defendant had relied too much on personal skill despite having little driving experience.",
   "q": [
-   "How should road conditions and speed be evaluated together?",
-   "How might the same speed be assessed on roads with different conditions?"
+   "How should road conditions be taken into account when judging whether a speed was dangerous?",
+   "What can those who teach driving do so that new drivers understand the danger of rain and curves?"
   ],
   "n": "Death"
  },
  "103": {
-  "t": "Who oversees a child’s financial guardian?",
+  "t": "Who watches over a child’s guardian?",
   "p": [
-   "A court-appointed guardian was prosecuted for misappropriating a child’s money.",
-   "Much of the money was intended to support a child who had lost both parents. The court found that the guardian had concealed some assets from the family court, filed false reports and repeatedly misappropriated funds over more than three years.",
-   "The defense argued that the family court’s oversight had contributed to the scale of the loss. The trial court found that the false reports made it difficult to locate undisclosed accounts."
+   "The defendant was the legal guardian of a child and used the child’s money for personal purposes. In Japan, a family court appoints such a guardian to manage a child’s property in place of the parents.",
+   "Much of the money was meant to support a child who had lost both parents. The court found that the defendant hid some assets from the family court, filed false reports and kept embezzling for more than three years.",
+   "The defense said the family court’s handling had also made the loss larger. The trial court said that, because the defendant gave false explanations, it would have been difficult to look into accounts that had not been reported."
   ],
-  "v": "Prosecution request: 10 years. Sendai District Court: 6 years in prison.",
-  "w": "The court stressed the loss of funds for the child’s future and the breach of a guardian’s public duty. It also considered sentences in similar cases and partial repayment. The sentence covered fraud and theft as well as embezzlement.",
+  "v": [
+   [
+    "Prosecution request",
+    "10 years in prison"
+   ],
+   [
+    "Trial court",
+    "6 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that money for the child’s future was lost and that the defendant betrayed a guardian’s public duty. It also considered sentences in similar cases and the fact that part of the money was repaid. The sentence covers fraud and theft as well as embezzlement.",
   "q": [
-   "When a guardian files false reports, how much independent verification should a supervisor undertake?",
-   "Who else could check the child’s assets, and what should they look for?"
+   "When a guardian files false reports, how far should the family court check for itself?",
+   "Besides the guardian, who should check what in order to protect a child’s money?"
   ],
   "n": "Harm to children / Bereavement"
  },
  "104": {
   "t": "Residents’ association dues",
   "p": [
-   "When money is recovered, who bore the cost can affect the weight given to that recovery.",
-   "An association treasurer diverted about ¥1.41 million in dues and also stole about ¥1.39 million at work. A payment to the employer came from the employer’s own insurance policy."
+   "The defendant, treasurer of a residents’ association, took about ¥1.41 million in fees collected from residents. The defendant also used a position as an employee to steal about ¥1.39 million in cash at work.",
+   "The employer received an insurance payment under a policy the employer had taken out itself. The question was whether that payment could be a reason to reduce the defendant’s sentence."
   ],
-  "v": "Trial court · 2 years and 4 months in prison",
-  "w": "The court stressed repeated abuse of position and knowledge. It distinguished the employer’s insurance from restitution by the defendant and considered remorse and a clean record.",
+  "v": [
+   [
+    "Trial court",
+    "2 years and 4 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant had used the positions of treasurer and employee and repeated the crimes many times. Because the insurance payment came from the employer’s own policy, it could not be treated like repayment by the defendant. The court did consider the defendant’s remorse and lack of a criminal record.",
   "q": [
-   "What accounting checks could protect residents’ funds?",
-   "How does an insurance payment under the victim’s own policy differ from repayment by the defendant?"
+   "To protect residents’ fees, who should check the accounts, and how?",
+   "What kind of check can even a small association keep up, so that accounts are not left to one person?"
   ],
   "n": ""
  },
  "51": {
-  "t": "When should a court depart from past sentences?",
+  "t": "What must a court explain to impose a heavier sentence?",
   "p": [
-   "A young child died after violence at home. Both parents were charged with causing injury resulting in death. The trial court imposed longer terms than the prosecution requested.",
-   "The courts found that each parent had repeatedly used violence and had knowingly allowed the other to do so. One parent directly inflicted the fatal injury. The courts held both responsible for the offense.",
-   "Prosecutors sought 10 years for each parent. The trial court gave each 15 years, citing ongoing abuse, the gravity of the harm and growing public concern for children’s safety. The appellate court upheld both terms."
+   "A young child died from violence by both parents. Both were charged with injury resulting in death. The trial court imposed sentences heavier than prosecutors had asked for.",
+   "Each parent had repeatedly used violence against the child, and each knew about the other’s violence and did not stop it. Only one directly inflicted the violence that caused the death, but the court held both responsible for injury resulting in death.",
+   "Prosecutors asked for 10 years for each parent. The trial court gave each 15 years, citing the continued abuse, the gravity of the harm and growing calls in society to protect children’s lives. The appellate court agreed."
   ],
-  "v": "Trial and appeal: 15 years each. Supreme Court: 10 years and 8 years.",
-  "w": "The Supreme Court said sentencing patterns could change. To preserve fairness across similar cases, a substantial departure needed specific, persuasive reasons. The courts had not provided them here. The parent who inflicted the fatal injury received 10 years and the other received 8.",
+  "v": [
+   [
+    "Trial and appellate courts",
+    "15 years in prison for each parent"
+   ],
+   [
+    "Supreme Court",
+    "10 years in prison for the parent who directly inflicted the violence and 8 years for the other"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court said that courts may depart from the usual sentences in similar cases. But to keep similar cases fair, they must explain specifically why a heavier sentence is needed. It found that explanation missing here. It sentenced the parent who directly inflicted the fatal violence to 10 years and the other parent to 8 years.",
   "q": [
-   "How would you balance consistency across similar cases with the particular circumstances of this one?",
-   "When adults outside a household notice signs of danger, how can they help protect a child without making the child tell the story over and over?"
+   "How would you balance fairness with similar cases against what is particular to this one?",
+   "When adults outside the home notice danger, what is needed to protect a child without making the child explain again and again?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "67": {
   "t": "Unwanted attention and violence",
   "p": [
-   "Survival left a long recovery and consequences for work. The judgment considered those harms too.",
-   "After giving unwanted gifts, the defendant reacted to rejection with a repeated knife attack. The victim suffered serious injuries and faced substantial disruption to work during rehabilitation."
+   "The defendant attacked a person with a knife and seriously injured them. The defendant had one-sided feelings for the victim and had been giving them presents, then became angry at being rejected and attacked again and again.",
+   "The victim survived but was still in rehabilitation after the attack, and it had a major effect on the victim’s work. The court examined whether the defendant intended to kill and the lasting effects on the victim’s life."
   ],
-  "v": "Trial court · 14 years and 6 months in prison",
-  "w": "The court found intent to kill and stressed the danger and lasting harm. It also considered an offer of compensation through counsel.",
+  "v": [
+   [
+    "Trial court",
+    "14 years and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant intended to kill. It stressed how dangerous the attack was and its lasting effects on the victim’s life. It also considered that the defendant had offered compensation through a lawyer, among other points.",
   "q": [
-   "How should the impact of the injuries on the victim’s ability to work affect the sentence?",
-   "At what stage could others act safely without adding to the burden on the person who said no?"
+   "How should the sentence reflect that the victim can no longer easily do the same work?",
+   "What can people nearby do early on without adding to the burden on the person who said no?"
   ],
   "n": "Violence or confinement"
  },
  "106": {
   "t": "A hostage at a news organization",
   "p": [
-   "The incident ended quickly, but the court also examined the danger of imitation.",
-   "Seeking a meeting with a company representative, the defendant took a receptionist hostage at knifepoint in a news office. The defendant was subdued quickly. The court also examined the influence of earlier similar incidents."
+   "At the office of a news organization, the defendant threatened a receptionist with a knife, took the receptionist hostage and demanded to meet the head of the organization.",
+   "The defendant was overpowered soon after the incident began. The defendant had modeled the act on similar past incidents. Although the incident was short, the court considered the danger that others might do the same."
   ],
-  "v": "Trial court · 2 years in prison",
-  "w": "The court noted that similar incidents had inspired the defendant and considered the wider risk. It imposed immediate imprisonment despite expressions of regret.",
+  "v": [
+   [
+    "Trial court",
+    "2 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the defendant had modeled the act on similar past incidents and that the danger could spread in society. Even considering that the defendant had apologized, among other points, it decided that time in prison was necessary.",
   "q": [
-   "How can the public be informed without spreading danger?",
-   "When earlier incidents inspired an act, which details help prevent recurrence and which can be left out?"
+   "How can the public be told about such an incident without encouraging others to copy it?",
+   "When a past incident was used as a model, how should what must be reported to prevent another be separated from what need not be described in detail?"
   ],
   "n": "Violence or confinement"
  },
  "121": {
-  "t": "How can a warning prevent a crash?",
+  "t": "How can warnings about drunk driving prevent a crash?",
   "p": [
-   "A truck driver who had been drinking at work struck children walking home from school. Some children died and others were seriously injured.",
-   "The court found that the driver had driven after drinking on duty before. Others had raised concerns and a supervisor had issued a warning. The driver knew children would be using that route at that time. The court found that the driver resumed driving immediately after drinking and fell asleep at the wheel because of the alcohol.",
-   "The driver admitted guilt in court. The court saw some effort to reflect on the harm and noted that compensation through insurance was expected."
+   "The defendant, who had been drinking at work, drove a truck and hit children walking home from school. Some of the children died and others were seriously injured.",
+   "The defendant knew that children used the road at that time of day. The defendant started driving again right after drinking and fell asleep because of the alcohol. The defendant had driven after drinking on the job before. People had raised concerns, and a supervisor had once given a warning.",
+   "The defendant admitted guilt in court. The court said the defendant showed signs of trying to reflect, and that insurance was expected to pay compensation."
   ],
-  "v": "Prosecution request: 15 years. Chiba District Court: 14 years in prison.",
-  "w": "The court found the driver guilty of dangerous driving causing death and injury. It gave substantial weight to the danger of the driving, the history of driving after drinking and the severity of the harm. It gave the mitigating circumstances little weight.",
+  "v": [
+   [
+    "Prosecution request",
+    "15 years in prison"
+   ],
+   [
+    "Trial court",
+    "14 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court convicted the defendant of dangerous driving causing death and injury. It stressed how dangerous the driving was, the repeated drunk driving and the gravity of the harm. It decided that points in the defendant’s favor, such as admitting guilt, could not reduce the sentence by much.",
   "q": [
-   "How should earlier warnings affect your assessment of the driver’s responsibility?",
-   "What would help a workplace prevent someone from driving after drinking, beyond giving a warning?"
+   "What do the earlier warnings mean when considering the defendant’s responsibility?",
+   "Beyond warning the person, what would make a workplace able to stop someone from driving after drinking?"
   ],
   "n": "Harm to children / Death"
  },
  "107": {
   "t": "A false warning about a flight",
   "p": [
-   "The record traces how one call led to additional checks and an actual departure delay.",
-   "During heightened security after a major terrorist attack, a caller falsely warned of danger on a departing flight. Extra checks on passengers and baggage delayed departure by one hour and 18 minutes."
+   "The defendant made a false call to an airline, saying there was danger on a flight about to leave. The flight left 1 hour and 18 minutes late.",
+   "A major terrorist attack had taken place before the call, and airlines had tightened security. After the call, the airline screened the passengers and their baggage strictly. The court examined how large an effect one phone call had and how much of it the defendant had expected."
   ],
-  "v": "Trial court · 1 year and 4 months in prison",
-  "w": "The court stressed exploitation of heightened security and substantial disruption. It declined to suspend the sentence even though the impact exceeded the defendant’s expectations.",
+  "v": [
+   [
+    "Trial court",
+    "1 year and 4 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant took advantage of a time when strict security was needed and seriously disrupted the airline’s work. Although the effect was greater than the defendant had expected, it did not suspend the sentence.",
   "q": [
-   "How should the social consequences of false information be assessed?",
-   "What does an organization need to check safety and decide when normal operations can resume?"
+   "How should a sentence reflect the effect of false information on society?",
+   "What should a company decide in advance so that, after a warning call, it can check safety and resume work?"
   ],
   "n": "False warning about a flight"
  },
  "80": {
   "t": "Evidence after a drowning",
   "p": [
-   "Evidence about how the death occurred, who had the opportunity and what motive existed addressed different questions.",
-   "A husband denied murdering his wife after she drowned at sea. The court examined who was nearby, whether he had time to act, and what insurance policies and earlier internet searches showed."
+   "A wife drowned in the sea. Her husband was charged with murder, accused of killing her. He said he had not killed her.",
+   "The court examined whether anyone else had been near the scene and whether the husband had enough time to drown her. It also looked at records of his internet searches and insurance contracts made before her death. With no direct witness, it reached its decision by putting several facts together."
   ],
-  "v": "Trial court · 19 years in prison",
-  "w": "The circumstances of the drowning and the scene led the court to find he killed her. Searches and policies supported planning and an insurance motive.",
+  "v": [
+   [
+    "Trial court",
+    "19 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "From how the wife had drowned and the circumstances at the scene, the court found that the husband killed her. From his earlier searches and the insurance contracts, it concluded that the killing was planned and was also aimed at obtaining insurance money.",
   "q": [
-   "Which evidence matters in determining whether a death was accidental?",
-   "What can a search record establish on its own? How might that change when considered alongside insurance records and events at the scene?"
+   "What evidence matters most in deciding whether a drowning was an accident?",
+   "What would help someone who feels their life is in danger within the family seek help early?"
   ],
   "n": "Death"
  },
  "109": {
   "t": "An explosion at a home",
   "p": [
-   "The judgment distinguished the defendant’s account of past harm from the circumstances of those placed at risk.",
-   "The defendant detonated an explosive at a former classmate’s parents’ home and possessed several other devices. The court considered alleged school bullying as part of the defense account."
+   "The defendant set off an explosive at the home of a former classmate’s parents. The defendant also kept several other explosives at a different place.",
+   "The defense said that bullying by this classmate at school lay behind it. The people put in danger were the classmate’s parents. The court considered how to treat this claim when deciding the sentence."
   ],
-  "v": "Trial court · 12 years in prison",
-  "w": "The court held that even if the reported events occurred, they could not justify endangering the family. It assessed risks from both use and possession.",
+  "v": [
+   [
+    "Trial court",
+    "12 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said that even if there had been bullying, it could not justify putting the family in danger. It considered both the danger of the explosion and the danger of keeping other explosives.",
   "q": [
-   "How can we establish who was exposed to danger?",
-   "How can a claim about past bullying be assessed without spreading unverified claims about other people?"
+   "What would show who was put in danger by the explosion, and how much?",
+   "How can we create places where people still hurting from past relationships can talk before they harm anyone?"
   ],
   "n": "Fire or explosions"
  },
  "68": {
   "t": "Confinement within a family",
   "p": [
-   "The case concerns both keeping a person confined and failing to take steps necessary to protect life.",
-   "The parents described a care arrangement. Their adult daughter remained unable to leave a small room freely for about ten years. Severely weakened, she died without essential care."
+   "Two parents kept their adult daughter shut in at home for about 10 years, and she died. She could not leave a small room of her own will.",
+   "The parents’ side said they had been giving her care suited to her condition. She grew extremely weak, but they did not give her the care she needed to stay alive. They were held to account both for confining her and for failing to give the care that would have protected her life."
   ],
-  "v": "Trial court · 13 years in prison for each parent",
-  "w": "The court stressed prolonged deprivation of liberty and dignity. It gave both parents the same sentence for confinement and failure to provide care resulting in death.",
+  "v": [
+   [
+    "Trial court",
+    "13 years in prison for each parent"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the parents had taken away their daughter’s freedom for so long and harmed her dignity as a person. It gave both parents the same sentence for confining her and for letting her die without the care she needed.",
   "q": [
-   "What is needed when someone cannot seek help from home?",
-   "When a family says an arrangement is for care, who could check directly what the person receiving care wants?"
+   "What can people outside do when someone at home cannot ask for help?",
+   "When a family says it is for the person’s care, who can ask the person directly what they want, and how?"
   ],
   "n": "Death / Violence or confinement"
  },
  "110": {
   "t": "A large woodland fire",
   "p": [
-   "One very large burn area stands out, but the judgment covers conduct at several locations.",
-   "After a fire burned about 310,000 square meters of woodland, four further woodland fires were set. The same trial also covered a fire in a factory break room and several thefts of tools and other items."
+   "The defendant set fire to woodland, and about 310,000 square meters burned. The defendant later set four more fires, in other woodland and elsewhere.",
+   "The defendant also entered a factory and set fire to a break room there, and stole tools and other items at a number of places. The trial covered all of these together, not only the large fire. With few similar cases, the question was how to set one sentence for everything."
   ],
-  "v": "Trial court · 18 years in prison",
-  "w": "With few comparable forest fires, the court considered the scale of damage alongside repeated fire-setting, unlawful entry and theft.",
+  "v": [
+   [
+    "Trial court",
+    "18 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "Because there were few cases of woodland fires this large, the court considered the sentence carefully. It set one sentence based on the scale of the damage together with the repeated fires, the unlawful entry and the thefts.",
   "q": [
-   "How should actual damage be compared with foreseeable harm?",
-   "How does the inclusion of theft charges affect a comparison with a sentence for a forest fire alone?"
+   "When the area that burned differs from what the defendant could have expected, which should count for more?",
+   "When fires are being set one after another, what does a community need in order to share information quickly and safely?"
   ],
   "n": "Fire or explosions"
  },
  "115": {
   "t": "A dependent parent left alone",
   "p": [
-   "Past care mattered both as support previously given and as evidence of familiarity with the mother’s needs.",
-   "The mother could not get up unaided. The defendant lived with her and provided daily care. She died from cold and malnutrition while the defendant was out for leisure without arranging replacement care."
+   "The defendant went out to have fun and left the defendant’s mother, who could not get up by herself, at home. During that time she died from lack of nutrition and from the cold.",
+   "The defendant lived alone with the mother and looked after her day to day. The defendant knew that she needed care but asked no one else to look after her. The care given until then counts in the defendant’s favor. At the same time it shows that the defendant knew leaving her without care was dangerous."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court stressed the duty of care and the known danger. Earlier caregiving and remorse did not warrant suspending the term.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant went out while knowing both the duty to protect her and the danger of leaving her. Even considering the care given until then and the defendant’s remorse, it decided that time in prison was necessary.",
   "q": [
-   "What circumstances establish a duty to provide protection?",
-   "When leaving someone who cannot get up unaided, who should check that care is in place until the caregiver returns?"
+   "In what circumstances can someone be said to have a duty to protect a family member?",
+   "When leaving a person who cannot get up alone, who should make sure, and how, that the person is safe until someone returns?"
   ],
   "n": "Death"
  },
  "56": {
   "t": "Sexual violence in a group",
   "p": [
-   "The court examined actions that encouraged others and prevented intervention during group sexual violence.",
-   "Three people were sexually assaulted while unable to resist at gatherings involving alcohol. The court found that the defendant planned the attacks, encouraged others to carry them out and obstructed a victim’s friend."
+   "Together with others, the defendant committed sexual violence against three people who were unable to resist, at gatherings where alcohol was served.",
+   "The defendant took part in planning the assaults and told others to carry them out. The court also found that the defendant kept a victim’s friend from coming to help. Since several people were involved, the trial examined the part each had played and how heavy the defendant’s responsibility was."
   ],
-  "v": "Trial court · 14 years in prison",
-  "w": "The court found the defendant led the offenses and bore particularly heavy responsibility among those involved.",
+  "v": [
+   [
+    "Trial court",
+    "14 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that the defendant led these crimes. Among the people involved, it judged the defendant’s responsibility to be especially heavy.",
   "q": [
-   "How should individual roles in a group be distinguished?",
-   "If someone is keeping friends away, how could a bystander respond while respecting the affected person’s wishes and safety?"
+   "When several people are involved in a crime, how should each person’s role be considered separately?",
+   "What can someone who notices that a friend is being kept away do, while protecting the victim’s wishes and safety?"
   ],
   "n": "Sexual violence"
  },
  "69": {
-  "t": "Medical practice and a patient’s wishes",
+  "t": "A killing on request and a separate murder",
   "p": [
-   "Two deaths under different circumstances appear in one judgment. The sentence cannot be attributed to the patient’s case alone.",
-   "A doctor killed a patient at the patient’s request after a brief meeting. The court found inadequate examination and confirmation of wishes and noted that the doctor waited for payment. It also found a central planning role in a separate murder."
+   "The defendant, a doctor, took the life of a patient at the patient’s request. Separately, the defendant was involved in the killing of another person. Both were tried together with the forgery of an official document.",
+   "After a brief exchange, the defendant met the patient for only about 15 minutes. The court found that the defendant did not examine the patient properly or make sure of the patient’s wishes, and acted only after waiting for payment. In the separate murder, it found that the defendant was at the center of the plan. The sentence combines these very different crimes."
   ],
-  "v": "Trial court · 18 years in prison",
-  "w": "The planning of the separate murder weighed especially heavily. The combined term also covers killing at the patient’s request and forgery of an official document.",
+  "v": [
+   [
+    "Trial court",
+    "18 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court gave particular weight to the planning of the separate murder. This sentence is not only for killing the patient on request. It also covers the separate murder and the forgery of an official document.",
   "q": [
-   "How should a person’s wishes and the actions of those involved be verified?",
-   "How does a person’s request relate to the purpose of the act and professional duties?"
+   "Who should make sure, and how, of what a person truly wants?",
+   "What is needed so that people with serious illness have both support to live and someone to talk to about their distress?"
   ],
   "n": "Death"
  },
  "53": {
   "t": "An infant’s death",
   "p": [
-   "The judgment considers opportunities to seek help before the violence occurred.",
-   "A father normally involved in caregiving violently shook his infant after prolonged crying. Despite immediate efforts to save the child, the infant died. The father admitted the offense in court."
+   "A father used violence against his baby, and the baby died. That night the baby had kept crying, and the father shook the baby violently, among other acts.",
+   "The father regularly took part in childcare. After shaking the baby, he immediately tried to save the baby’s life. In court he admitted the crime. The court considered whether he could have asked people around him for help before using violence."
   ],
-  "v": "Trial court · 5 years in prison",
-  "w": "The court noted that he had not seriously considered alternatives such as asking others for help. It also weighed immediate aid and remorse.",
+  "v": [
+   [
+    "Trial court",
+    "5 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court pointed out that the father used violence without seriously considering other ways, such as asking relatives to help with childcare. It also considered that he immediately tried to save the baby and that he showed remorse.",
   "q": [
-   "What evidence can establish what happened to a child unable to describe it?",
-   "How should attempts to save a life immediately afterwards affect the assessment of earlier conduct and the sentence?"
+   "What evidence can show what happened to a baby who cannot explain it?",
+   "When a baby keeps crying at night, whose help would let a parent step away and rest right away?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "101": {
-  "t": "Incapacitation and stolen cards",
+  "t": "Drugged at a meal and robbed of cards",
   "p": [
-   "Changes in consciousness and memory mattered to the assessment of danger in a property crime.",
-   "In four incidents over about two weeks, the defendant drugged dining companions and took nine credit cards. Some were used for purchases. The cardholders were compensated and settlements followed."
+   "The defendant gave drugs to people the defendant was eating with, left them unable to resist and took their credit cards. The defendant did this four times in about two weeks.",
+   "The defendant had prepared before meeting them. Nine cards were taken in all, and some were used for shopping. The defendant compensated the victims, and settlements were reached. The court considered not only the theft but also the danger of affecting the victims’ consciousness and memory with drugs."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "Planning, physical risk and actual card use weighed heavily. The court considered compensation and rehabilitation support in sentencing for four robberies by incapacitation and one fraud.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant had prepared in advance, had put the victims in physical danger with drugs and had actually used the stolen cards. It also considered the compensation and that people were ready to support the defendant’s rehabilitation. The sentence covers four cases of robbery by drugging and one of fraud.",
   "q": [
-   "How should the health risk and the defendant’s awareness of it be assessed?",
-   "How could a bystander help keep someone safe if they cannot communicate their wishes?"
+   "What would show how much danger the drugged victims were in, and whether the defendant knew it?",
+   "What can people nearby do when someone at a meal suddenly seems unwell?"
   ],
   "n": "Drugs"
  },
  "21": {
   "t": "An assault on an elderly acquaintance",
   "p": [
-   "Dangerous violence still left a question about proof of intent. Interpretation of the defendant’s words mattered here.",
-   "After criticism over behavior while drinking, the defendant repeatedly kicked an acquaintance lying in the street and caused injuries. Prosecutors alleged attempted murder. The defense disputed intent to kill and argued for an injury conviction."
+   "The defendant repeatedly kicked an elderly acquaintance who was lying in the street and injured them. It began when the acquaintance criticized the way the defendant behaved when drinking.",
+   "Prosecutors said the defendant had meant to kill and charged attempted murder. The defense said the crime went no further than causing injury. Just after the incident, the defendant had used words meaning “I’ll kill you.” The question was how to understand those words."
   ],
-  "v": "Trial court · 1 year and 6 months in prison",
-  "w": "The words might have reflected passing anger. The court found insufficient proof of intent to kill and convicted of injury rather than attempted murder.",
+  "v": [
+   [
+    "Trial court",
+    "1 year and 6 months in prison for causing injury (attempted murder, as charged, was not found)"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the words might have come from a moment of anger. It found that intent to kill had not been sufficiently proven and did not convict of attempted murder. The crime it recognized was causing injury.",
   "q": [
-   "How foreseeable was serious harm given the victim’s condition?",
-   "When words and actions suggest different intentions, what evidence could help interpret a remark made just after the event?"
+   "How far could the defendant foresee the danger of kicking an elderly person lying on the ground?",
+   "What would connect people who become violent when drinking with treatment or support before someone is hurt?"
   ],
   "n": "Violence or confinement"
  },
  "135": {
   "t": "A crash during a police pursuit",
   "p": [
-   "One sentence covers both traffic offenses and fraud. A comparison based on the crash alone would miss part of the judgment.",
-   "Fleeing police, the driver entered an intersection against a red light at about 160 km/h and hit two vehicles in succession. One person died and four were injured. The driver was also involved in a scheme to defraud older people."
+   "The defendant fled from the police in a car and drove into an intersection against a red light at about 160 km/h. The car hit two vehicles one after the other. One person died and four were injured.",
+   "In the same trial the defendant was also tried for fraud: together with others, the defendant had cheated older people out of money. The sentence covers the crash, the fraud and other offenses together. It cannot be compared with sentences in other traffic cases as if it were for the crash alone."
   ],
-  "v": "Trial court · 17 years in prison",
-  "w": "The court stressed the risk of running a red light at extreme speed and the resulting casualties. The combined term also reflects other conduct, including the role in fraud.",
+  "v": [
+   [
+    "Trial court",
+    "17 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the danger of running a red light at such high speed, and the death and injuries that resulted. The sentence also covers crimes separate from the crash, including fraud.",
   "q": [
-   "How should the driving and the risks to others be assessed?",
-   "Can we tell what the sentence for the crash alone would have been when the judgment also covers fraud?"
+   "How would you judge the danger that fleeing from the police created for people nearby?",
+   "How should police weigh the danger of chasing a fleeing car against the need to catch the driver?"
   ],
   "n": "Death"
  },
  "111": {
   "t": "A threat and a division of roles",
   "p": [
-   "The person who sent the message and the person who proposed it played different roles at different stages.",
-   "Seeking recognition in a group targeting someone for harassment, the defendant suggested sending a bomb threat to a university and looked up where to send it. Another member sent the message. The court also heard charges including forgery and copyright infringement."
+   "The defendant suggested to others in a group that they send a bomb threat to a university, and looked up where to send it. One of the others actually sent it.",
+   "The defendant wanted to be recognized within a group that harassed a particular person. In the same trial the defendant was also tried for other crimes, including forging documents and violating copyright law. The court examined how far the defendant, who had not sent the message, was involved in the threat."
   ],
-  "v": "Trial court · 3 years in prison",
-  "w": "The court stressed the proposal and preparation despite someone else sending the message. It also weighed repeated offenses motivated by the desire for recognition.",
+  "v": [
+   [
+    "Trial court",
+    "3 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court gave weight to the defendant’s role: although not the sender, the defendant had suggested the bomb threat and helped prepare it. It also considered that the defendant had committed several crimes for reasons such as wanting to be valued by the group.",
   "q": [
-   "How should responsibility for proposing and sending the threat be distinguished?",
-   "How much does it matter that the person who proposed the plan did not send the threat?"
+   "How would you view the responsibility of the person who suggested the threat and of the person who sent it?",
+   "What would let people inside a group that is harassing someone stop it?"
   ],
   "n": "Harassment / Bomb threat"
  },
  "112": {
   "t": "Repeated silent phone calls",
   "p": [
-   "Even a brief call can have a wider reach when repeated at a workplace.",
-   "Suspecting a partner of involvement with someone else, the defendant damaged a family’s car and distributed leaflets damaging their reputation. Calls to the family’s workplace, many of them silent, numbered 1,212."
+   "The defendant harassed a family again and again: damaging their car, handing out leaflets that harmed their reputation, and making a total of 1,212 silent and other calls to a family member’s workplace.",
+   "The defendant suspected that the defendant’s partner was also seeing someone else. Even if one call is short, repeated calls disrupt people’s work. The court considered the harm that had spread to both the family’s daily life and the workplace."
   ],
-  "v": "Trial court · 2 years in prison",
-  "w": "The court stressed the multiple forms of harm extending into daily life and work. It declined to suspend the term.",
+  "v": [
+   [
+    "Trial court",
+    "2 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant kept up the harassment in many ways, not only where the family lived but also at the workplace. It did not suspend the sentence.",
   "q": [
-   "How does harm change when short acts continue over time?",
-   "Who could handle and document calls at work while keeping the family’s private circumstances confidential?"
+   "How does the harm change when acts that are short on their own go on for a long time?",
+   "When harassing calls reach a workplace, who should keep records and respond without spreading the family’s private affairs?"
   ],
   "n": "Harassment"
  },
  "78": {
   "t": "Outside influence on a child’s care",
   "p": [
-   "The judgment examined how much influence a person outside the family exercised over finances and access to help.",
-   "An acquaintance deceived the mother into handing over most of her income. The acquaintance told her not to accept food from others or seek help from public services or a hospital. The restrictions continued even as the child grew dangerously weak. The child died after being deprived of adequate food."
+   "A child who was not given enough food died. The defendant, an acquaintance of the child’s mother, was charged with withholding food from the child together with the mother.",
+   "The court found that the defendant deceived the mother, took almost all of her income, and kept her from accepting food from others or seeking help from public offices or hospitals. Even after the child became extremely weak, the defendant did not change these instructions. The question was how far the defendant, who was not a member of the family, controlled their food and daily life."
   ],
-  "v": "Trial court · 15 years in prison",
-  "w": "The court stressed the acquaintance’s leading role in restricting food and awareness of the danger. The term includes failure of care causing death and property offenses.",
+  "v": [
+   [
+    "Trial court",
+    "15 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court judged the defendant’s responsibility heavy, finding that the defendant had made it hard for the mother to get food and knew that the child’s life was in danger. Besides letting the child die without necessary care, the sentence covers fraud and theft.",
   "q": [
-   "How should the roles of a parent and another adult be distinguished?",
-   "When someone restricts access to food or care, what would enable others to check directly on a child’s condition?"
+   "How would you separate the mother’s responsibility from that of the defendant, who was giving her instructions?",
+   "When someone keeps a family away from food or medical care, what is needed for others to check on the child directly?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "72": {
   "t": "A death at home and a new hearing",
   "p": [
-   "Could the same traces have arisen in another way? The court revisited the physical record alongside the defendant’s explanation.",
-   "A woman died at home. The trial court convicted her husband of murder. After the Supreme Court sent the case back, the appeals court examined what traces would have been left if events had unfolded as he described, comparing his account with evidence from the room and clothing."
+   "A wife died at home. Her husband was charged with murder, accused of killing her. He said she had taken her own life.",
+   "The trial court found that he had killed her. The Supreme Court said the appellate court’s examination had been insufficient and ordered it to hear the case again. At the new hearing, the court considered what marks should have been left in the room and on clothing if the husband’s explanation were true, and compared them with what was actually found."
   ],
-  "v": "The trial court imposed 11 years in prison. After the Supreme Court sent the case back, the appellate court dismissed the appeal and upheld the sentence.",
-  "w": "The appeals court reconsidered whether the woman might have taken her own life. It found no basis to overturn the trial court’s finding that her husband had killed her and dismissed the appeal.",
+  "v": [
+   [
+    "Trial court",
+    "11 years in prison"
+   ],
+   [
+    "First appeal",
+    "Conviction upheld"
+   ],
+   [
+    "Supreme Court",
+    "A new appellate hearing was ordered"
+   ],
+   [
+    "Second appellate hearing",
+    "Appeal dismissed; the 11-year sentence from trial stands"
+   ]
+  ],
+  "s": "",
+  "w": "At the new hearing, the appellate court also considered the possibility that the wife had taken her own life. It concluded that the trial court’s finding that the husband killed her was not unreasonable, and dismissed the husband’s appeal.",
   "q": [
-   "How should a court assess evidence when an alternative explanation is raised?",
-   "Which part of the scene record would you revisit to test another explanation?"
+   "When another explanation still seems possible, how should a court weigh the evidence?",
+   "When things reach a breaking point in a family, what would help both spouses seek help early?"
   ],
   "n": "Death / Mention of suicide"
  },
  "116": {
-  "t": "A parcel from abroad",
+  "t": "A parcel of drugs from abroad",
   "p": [
-   "The court examined both the recipient’s position in the group and awareness of what the package might contain.",
-   "A parcel sent from abroad contained about two kilograms of stimulant drugs. The person assigned to receive it in Japan was following instructions from others. The court found that the recipient acted for payment despite a strong suspicion that the parcel contained illegal drugs."
+   "A package containing about two kilograms of methamphetamine was sent to Japan from abroad. The defendant’s part was to receive it in Japan.",
+   "Bringing the drugs into Japan had been planned by an organized group, and the defendant was following other people’s instructions. The court examined what the defendant thought was in the package, and found that the defendant took on the job for money while strongly suspecting that illegal drugs were inside."
   ],
-  "v": "Trial court · 9 years in prison, plus a fine of ¥3,000,000",
-  "w": "The quantity created a substantial distribution risk. The court considered the recipient essential despite the subordinate position and noted the admission of facts.",
+  "v": [
+   [
+    "Trial court",
+    "9 years in prison and a fine of ¥3,000,000"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the amount was large and there was a great danger of the drugs spreading in Japan. Although the defendant was only following instructions, the role of receiving the package was essential. It also considered that the defendant had admitted the facts.",
   "q": [
-   "What evidence can establish knowledge of a package’s contents?",
-   "What might the explanation given to a recipient and the promised payment reveal when considered together?"
+   "What would show whether the defendant knew what was in the package?",
+   "What would help someone asked to receive a package without being told what is inside refuse and seek advice?"
   ],
   "n": "Drugs"
  },
  "54": {
-  "t": "What did the defendant know about the other person’s condition?",
+  "t": "Did the defendant know the person could not resist?",
   "p": [
-   "The person’s condition and the defendant’s knowledge were distinct issues. The Supreme Court also examined the appellate procedure.",
-   "The case concerned a sexual act involving a person who had fallen asleep after drinking. The trial court found that the person could not resist but acquitted because it had doubts about what the defendant knew. The appeals court questioned the defendant about what was visible at the time."
+   "The defendant performed a sexual act on a person who had fallen asleep after drinking. The dispute was whether the defendant knew that the person was unable to resist.",
+   "The trial court accepted that the victim had been unable to resist but acquitted the defendant because doubt remained about whether the defendant knew this. The appellate court questioned the defendant directly about what the defendant had seen of the victim’s condition. The Supreme Court also considered the procedure for changing a trial court’s acquittal into a conviction."
   ],
-  "v": "Trial court · Acquittal. Appellate court · 4 years in prison. Supreme Court · Appeal dismissed.",
-  "w": "The appellate court found awareness and convicted. The Supreme Court dismissed the appeal, holding that the appellate court could decide the case after examining evidence on the central issue.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "Appellate court",
+    "4 years in prison"
+   ],
+   [
+    "Supreme Court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court found that the defendant knew the victim was unable to resist, and convicted. The Supreme Court dismissed the appeal, saying there was no problem with the procedure because the appellate court had examined evidence on the disputed point itself before giving judgment.",
   "q": [
-   "What evidence could establish inability to resist, and what could show that the defendant knew about it?",
-   "Before reaching a different result from the trial court, which facts would you want the appellate judges to examine directly?"
+   "What would show that the victim was unable to resist, and what would show that the defendant knew it?",
+   "What can people nearby do to keep safe someone who has fallen asleep after drinking?"
   ],
   "n": "Sexual violence"
  },
  "117": {
-  "t": "Conduct after a parent’s death",
+  "t": "A pension collected after a mother’s death",
   "p": [
-   "The conduct tried here began after the mother died. The sentence did not assign responsibility for her death.",
-   "When the defendant’s mother died, the two had been living together. Fearing the loss of the income needed to get by, the defendant concealed her body at home, left the death unreported and continued collecting benefits. A suspended sentence in another case was still in effect."
+   "When the mother the defendant lived with died, the defendant hid her body at home, did not report the death and went on receiving her pension and other payments.",
+   "The defendant thought it would be impossible to live if the payments stopped. At the time, the defendant was under a suspended sentence from an earlier, separate case. The mother’s death itself was not treated as a crime. The trial was about what the defendant did afterward."
   ],
-  "v": "Trial court · 1 year and 6 months in prison",
-  "w": "The court sentenced for concealing the body and fraudulently collecting benefits. It considered the admission and the care previously given to the mother.",
+  "v": [
+   [
+    "Trial court",
+    "1 year and 6 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The defendant was sentenced for hiding the mother’s body and for obtaining the pension and other payments by deception. The court also considered that the defendant admitted the facts and had cared for the mother while she was alive.",
   "q": [
-   "How can we distinguish a death from conduct that follows it?",
-   "When and where could someone get help if a family member’s death would cut off their means of support?"
+   "How would you separate the mother’s death from what the defendant did afterward?",
+   "When someone who lived on a relative’s pension loses that relative and cannot get by, where can they turn?"
   ],
   "n": "Death"
  },
  "126": {
   "t": "Violence after a relationship ended",
   "p": [
-   "Danger continued after the report and the order. The judgment traces what happened after the order was issued.",
-   "The victim had sought police help over a former partner’s conduct. About six weeks after a restraining order was issued, the former partner pursued the victim in the street and continued the fatal attack after the victim fell."
+   "The defendant killed a former partner in the street. The defendant was under an order not to stalk this person.",
+   "The victim had consulted the police about the defendant’s earlier behavior. About a month and a half after the order was issued, the defendant chased the victim in the street and went on attacking even after the victim fell. The victim had asked for help and an order had been issued, but the victim was still not kept safe."
   ],
-  "v": "Trial court · 20 years in prison",
-  "w": "The court stressed resentment over the police report and persistent violence showing strong intent to kill. The sentence includes stalking law violations and injury to another person.",
+  "v": [
+   [
+    "Trial court",
+    "20 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant resented the victim for going to the police, and kept attacking with a strong intent to kill. The sentence also covers stalking, injuring a different person and other offenses.",
   "q": [
-   "How can people who report danger be protected?",
-   "After a restraining order is issued, how could safety be checked without waiting for the person at risk to make another report?"
+   "How can people who report danger to the police be kept safe?",
+   "After an order is issued, is there a way to check on safety without waiting for the victim to report again?"
   ],
   "n": "Death / Violence or confinement"
  },
  "127": {
   "t": "Evidence linking five incidents",
   "p": [
-   "The court looked at similarities and differences to decide what later events meant for the earlier ones.",
-   "Five incidents involving explosions occurred in roughly two months. The defendant denied involvement. As the court compared documents and surveillance footage, the defense pointed to another similar incident that occurred after the arrest."
+   "Five incidents involving explosions took place over about two months. The defendant was charged with causing all five but denied any involvement.",
+   "The court examined documents, security camera footage and other evidence, and considered many facts together. The defense pointed out that a similar incident had also taken place after the defendant’s arrest. The court compared what that incident and the five charged incidents had in common and how they differed."
   ],
-  "v": "Trial court · 18 years in prison",
-  "w": "The court identified differences in the later incidents and relied on several strands of circumstantial evidence to establish involvement. It weighed escalating danger and sentenced for theft and other offenses as well.",
+  "v": [
+   [
+    "Trial court",
+    "18 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court said the incident after the arrest differed in some respects. Although there was no direct evidence, it found, by putting many facts together, that the defendant had caused the five incidents. It stressed the repeated dangerous acts and set one sentence that also covers theft and other crimes.",
   "q": [
-   "What evidence links several incidents to one person?",
-   "Which differences between the incidents matter when deciding whether one person was responsible?"
+   "What evidence is needed to say that several incidents were caused by the same person?",
+   "When people fear another incident, how can a community stay safe without suspecting others on the basis of rumor?"
   ],
   "n": "Fire or explosions"
  },
  "128": {
   "t": "A promise of investment returns",
   "p": [
-   "A payment to an investor and proof of the claimed investment profits are different things.",
-   "Despite substantial debts, the defendant claimed to have made a fortune abroad and promised to protect investors’ principal and pay monthly returns of 2 to 3 percent. Some investors believed the pitch and recruited others. Eight people put in a total of ¥100 million."
+   "The defendant raised a total of ¥100 million from eight people by falsely claiming to be a wealthy person who had succeeded abroad and promising high returns. In fact the defendant was deeply in debt.",
+   "The defendant promised that the money would certainly be returned and that 2 to 3 percent would be paid every month. Some people who believed this went on to invite others. Even when returns are paid at first, that does not mean the promised profits were being made. The court examined how the money was raised and how the harm spread."
   ],
-  "v": "Trial court · 8 years in prison, plus a fine of ¥2,000,000",
-  "w": "The court stressed how a payment record and recruitment network spread the harm. It added a fine to discourage financial gain from unlawful fundraising.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison and a fine of ¥2,000,000"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant won people’s trust by paying returns at first and spread the harm through personal connections. So that no one would profit from money raised illegally, it imposed a fine in addition to prison.",
   "q": [
-   "How should the initial pitch be checked against actual cash flows?",
-   "Which records would help a prospective investor check the source of the first payouts?"
+   "How can what was said when raising the money be compared with where the money actually went?",
+   "How could someone who was invited to invest find out where the first payments came from?"
   ],
   "n": ""
  },
  "125": {
-  "t": "A duty to protect a child",
+  "t": "A child without enough food or medical care",
   "p": [
-   "To assess the practical possibility of seeking help, the court examined the relationship and specific actions.",
-   "A young child whose food was restricted at home became malnourished and died without necessary medical care. The mother’s defense argued that her husband exercised psychological control over her. The appeals court examined occasions when she resisted him and opportunities she had to act independently."
+   "A young child died without enough food or medical care. The mother was charged with letting the child die by failing to give necessary care.",
+   "At home the child’s food was restricted, and the child had become malnourished. The defense said that the mother was under her husband’s psychological control and could not act freely. The appellate court looked one by one at times when she had resisted him and chances she had to act on her own judgment, and considered whether she really could have asked for help."
   ],
-  "v": "Trial court · 8 years in prison. Appellate court · Appeal dismissed.",
-  "w": "The appellate court acknowledged how difficult resistance could be and assessed the extent of control. It found the sentence for failure of care was not excessive.",
+  "v": [
+   [
+    "Trial court",
+    "8 years in prison"
+   ],
+   [
+    "Appellate court",
+    "Appeal dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court accepted that it was hard for the mother to go against her husband. But it found that his control was not so strong that she could not resist at all, and that she could have taken the child to a hospital. It held that the trial court’s sentence was not too heavy and dismissed her appeal.",
   "q": [
-   "How should power within a family affect judgments about the ability to seek help?",
-   "Does being able to resist someone on one occasion establish that help could have been sought on another?"
+   "How does a difference in power within a family affect whether someone could have asked for help?",
+   "What can people outside do to help both a parent who is being controlled at home and a child who is growing weaker?"
   ],
   "n": "Harm to children / Death / Abuse or care"
  },
  "132": {
   "t": "Hostages on a coach",
   "p": [
-   "The passengers’ release did not end the danger for the driver.",
-   "Seeking public attention, the defendant threatened the driver of a moving coach with a knife and demanded that the driver contact police while driving. At a rest area, 33 passengers held hostage were released. The driver remained on board with the defendant."
+   "On a moving highway bus, the defendant threatened the driver with a knife and took the driver and passengers hostage. The defendant wanted to attract public attention.",
+   "The defendant told the driver to contact the police while continuing to drive. The 33 passengers were released at a rest area on the way, but the driver stayed on the bus and went on dealing with the defendant. The danger to the driver was not over when the passengers got off."
   ],
-  "v": "Trial court · 4 years in prison",
-  "w": "The court stressed the danger in transit and the driver’s continuing fear after passengers left. It also considered family support.",
+  "v": [
+   [
+    "Trial court",
+    "4 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed the danger created on a moving bus and the fear the driver went on feeling even after the passengers got off. It also considered that the family would support the defendant’s rehabilitation, among other points.",
   "q": [
-   "How should the threat to passenger safety be assessed?",
-   "How can others support frontline decisions when passengers are in danger?"
+   "What would show how much danger the passengers on the moving bus were in?",
+   "When a driver has to deal with something like this alone, how can the bus company and the police help?"
   ],
   "n": "Violence or confinement"
  },
  "133": {
   "t": "Counterfeit banknotes",
   "p": [
-   "The number of notes made differs from the number whose use was tried.",
-   "The defendant produced 18 counterfeit ¥10,000 notes. The charges covered both the production of the notes and the use of three of them to make payments. Afterwards the defendant deleted the data used to make them."
+   "The defendant made 18 counterfeit ¥10,000 bills and was also charged with using three of them.",
+   "After the crime, the defendant deleted the data used to make the bills. Besides the preparation and the attempt to hide evidence, the court considered whether the defendant had an environment that would support rehabilitation."
   ],
-  "v": "Trial court · 1 year and 8 months in prison",
-  "w": "The court stressed planning and an attempt to conceal evidence. It also considered support for rehabilitation, including an offer of continued employment.",
+  "v": [
+   [
+    "Trial court",
+    "1 year and 8 months in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court stressed that the defendant had prepared in advance and had tried to hide evidence. It also considered support for rehabilitation, such as the employer’s offer to let the defendant keep working.",
   "q": [
-   "How can production and intent to use be distinguished?",
-   "How might conduct after the event affect assessment of the offense and future prevention?"
+   "How would you separate the crime of making counterfeit bills from the crime of using them?",
+   "What should someone do, for safety, if a bill they receive seems wrong?"
   ],
   "n": ""
  },
  "134": {
   "t": "Fire near a home",
   "p": [
-   "The court distinguished the initial purpose from awareness as the fire grew.",
-   "Late at night, when a fire would be hard to spot, the defendant lit one close to a house in a densely built area. As more material was added, the fire grew. It spread to the house and killed two residents. The court could not establish that burning the house had been the aim from the start."
+   "Late at night, in an area where houses stood close together, the defendant lit a fire right next to a house. As the defendant kept adding things that burn, the fire grew, spread to the house and killed two residents.",
+   "The court did not find that the defendant had meant to burn the house from the start. It looked separately at when the fire was first lit and when it was made bigger, and considered how far the defendant understood the danger of its spreading."
   ],
-  "v": "Trial court · 16 years in prison",
-  "w": "The court found intent to commit arson in light of later conduct. It stressed the spread risk and deaths. The sentence also covers burning waste and misappropriating bicycles.",
+  "v": [
+   [
+    "Trial court",
+    "16 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that, while making the fire bigger, the defendant went on even though aware that it might spread to the house, and convicted for arson. It stressed the danger of the fire spreading and the two deaths. The sentence also covers burning waste and taking bicycles that had left their owners’ possession.",
   "q": [
-   "How foreseeable was the spread of the fire?",
-   "How did the foreseeable risks change between lighting the fire and making it larger?"
+   "How far could the defendant foresee the danger of the fire spreading to the house?",
+   "What would help someone who sees a fire near homes report it without hesitation?"
   ],
   "n": "Death / Fire or explosions"
  },
  "136": {
   "t": "Two children on a road at night",
   "p": [
-   "The court reconstructed the driver’s condition before the truck veered toward the edge of the road.",
-   "After drinking, the driver of a small truck dozed off at the wheel at night and struck two children at the edge of the road. Both died. The driver had repeatedly driven after drinking. The court examined how far the driver recognized the degree of impairment that night."
+   "The defendant, who had been drinking, drove a small truck at night and fell asleep. The truck hit two children at the side of the road, and both died.",
+   "The defendant had repeatedly driven after drinking before. It was disputed whether the defendant knew that driving normally had become difficult. The court looked at the defendant’s condition before setting off and at exchanges with people nearby."
   ],
-  "v": "Trial court · 14 years in prison",
-  "w": "The court found alcohol made normal driving difficult. It stressed the danger and two deaths. The sentence also covers damage to testing equipment.",
+  "v": [
+   [
+    "Trial court",
+    "14 years in prison"
+   ]
+  ],
+  "s": "",
+  "w": "The court found that, because of alcohol, it was difficult for the defendant to drive normally. It stressed how dangerous the driving was and the two deaths. The sentence also covers breaking equipment used for an alcohol test.",
   "q": [
-   "How can children be kept safe without blaming them for their movements?",
-   "Who could help prevent the next trip if someone knows a driver has repeatedly driven after drinking?"
+   "What is needed to keep children safe on the road at night, without blaming them for what they did?",
+   "If you know someone drives after drinking, whom can you turn to in order to stop the next drive?"
   ],
   "n": "Harm to children / Death"
  },
  "137": {
   "t": "Subsidies for a school operator",
   "p": [
-   "One judgment changed the outcome for one defendant and left the other’s sentence intact. This comparison concerns A.",
-   "A, the former chair of an educational corporation, received five years in prison at trial for involvement in false subsidy claims concerning construction costs, teacher numbers and other matters. A challenged the severity of the sentence. The appeals court examined each defendant’s part in the applications."
+   "A school corporation reported false information when applying for subsidies, in an application about construction costs and in others about the number of teachers and other matters. A, who chaired the corporation, and another defendant, B, were charged with fraud and other crimes.",
+   "The trial court sentenced A to 5 years. A appealed, saying this was too heavy. The appellate court examined how far A and B had each been involved in each application. It was B’s sentence that changed on appeal; A’s stayed the same."
   ],
-  "v": "A received 5 years in prison at both stages. B’s 3-year prison sentence, suspended for 5 years at trial, was replaced on appeal by 2 years and 6 months to serve.",
-  "w": "The appellate court found that approving and participating in a plan proposed by others still carried responsibility. It upheld A’s term and imposed two years and six months on B.",
+  "v": [
+   [
+    "Defendant A",
+    "5 years in prison at both the trial and appellate courts"
+   ],
+   [
+    "Defendant B",
+    "3 years in prison, suspended for 5 years, at the trial court; 2 years and 6 months in prison, not suspended, at the appellate court"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court said that even if other people had suggested it, A had approved it and taken part, so A’s responsibility was the same. A’s 5-year sentence was upheld. For B, however, the court also convicted on some applications for which the trial court had acquitted. It imposed 2 years and 6 months in prison without suspension.",
   "q": [
-   "How should the application process and each participant’s role be assessed?",
-   "If a suspended sentence becomes a prison term to serve, what does comparing only the number of months miss?"
+   "When many people were involved in an application, how can each person’s role be confirmed?",
+   "What is needed for both those who grant subsidies and those who apply for them to catch false information early?"
   ],
   "n": ""
  },
  "40": {
   "t": "Publishing file-sharing software",
   "p": [
-   "The case tested when users’ conduct can give rise to liability for the person who supplied the technology.",
-   "A developer released file-sharing software free of charge with a warning against unlawful use. The program had legitimate applications, and the developer knew that some users infringed copyright. Prosecutors argued that making the program available amounted to assisting those infringements."
+   "The defendant developed software for exchanging files and released it free of charge. Users infringed copyright with it, and the defendant was charged with helping them do so.",
+   "The software also had uses that did not break the law, and the defendant had included a warning not to use it illegally. At the same time, the defendant knew that some people used it to infringe copyright. The dispute was in what cases someone who releases software is responsible for what its users do."
   ],
-  "v": "Trial court · A ¥1.5 million fine. Appellate court · Acquittal. Supreme Court · Prosecution appeal dismissed.",
-  "w": "The Supreme Court majority found insufficient proof that the developer recognized and accepted a high probability of infringing use beyond isolated users in these circumstances. It dismissed the prosecution’s appeal.",
+  "v": [
+   [
+    "Trial court",
+    "A fine of ¥1,500,000"
+   ],
+   [
+    "Appellate court",
+    "Not guilty"
+   ],
+   [
+    "Supreme Court",
+    "The prosecution’s appeal was dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court majority said it had not been proven that the defendant knew it was highly likely that many people would use the software to infringe copyright, and accepted this. It dismissed the prosecution’s appeal against the appellate court’s acquittal. There was also a dissent.",
   "q": [
-   "How far should a technology provider’s responsibility extend?",
-   "At what stage could a developer or operator explain what users need to know?"
+   "How far should a developer be responsible for what users do?",
+   "When and how should a developer tell users what they need to know before using the software?"
   ],
   "n": ""
  },
  "44": {
   "t": "Unexpected activity on a website",
   "p": [
-   "The court distinguished behavior visitors would not expect from behavior wrongful enough to meet the charged offense.",
-   "A site operator installed a program that used visitors’ devices to mine cryptocurrency while the page was open. Visitors were given no advance explanation or opportunity to consent. The Supreme Court examined the purpose of the program and compared the load on devices with that of ordinary online ads."
+   "The defendant put a program on the defendant’s own website. It made visitors’ computers do calculations for obtaining cryptocurrency. The defendant was charged with storing a malicious program.",
+   "Visitors were given no explanation beforehand and no way to refuse. The court considered separately whether the program did something visitors did not expect and whether it was wrongful enough to be a crime. It compared the load on the computers with the load when ordinary ads are displayed."
   ],
-  "v": "Trial court · Acquittal. Appellate court · A ¥100,000 fine. Supreme Court · Trial acquittal restored.",
-  "w": "The Supreme Court found the behavior contrary to users’ intentions. It found the specific load and manner of use did not meet the required threshold of wrongfulness and restored the trial acquittal.",
+  "v": [
+   [
+    "Trial court",
+    "Not guilty"
+   ],
+   [
+    "Appellate court",
+    "A fine of ¥100,000"
+   ],
+   [
+    "Supreme Court",
+    "Appellate judgment overturned; the acquittal stands"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court accepted that the program did something visitors could not expect. But it said the load on the computers was not very different from that of ads and did not go beyond what society can accept. It held that this was not a “wrongful” program that counts as a crime and upheld the trial court’s acquittal.",
   "q": [
-   "How can a court determine what users would expect?",
-   "Even with a load similar to an ad, why might a visitor want to know how a device is being used?"
+   "How should we decide what visitors to a website expect it to do?",
+   "When a website uses visitors’ computers, what should its creator tell them, and where?"
   ],
   "n": ""
  },
  "12": {
   "t": "A snack served in a care home",
   "p": [
-   "The case tested the boundary between a desirable safety check and a duty enforceable by criminal law.",
-   "A care facility changed the type of snack a resident was to receive. Unaware of the change, an assistant nurse served a doughnut. After the resident died, the nurse was charged with causing death through professional negligence. The appeals court looked at how readily the change could have come to the nurse’s attention during routine duties."
+   "At a care facility, the defendant, an assistant nurse, served a resident a doughnut as a snack. The resident ate it and later died. The defendant was charged with causing death through professional negligence.",
+   "About a week earlier, this resident’s snacks had been changed to soft food. The defendant did not know this. The appellate court examined whether the defendant had had chances to learn of the change during ordinary work. The question was not only whether checking would have been safer but whether failing to check was a crime."
   ],
-  "v": "Trial court · Conviction. Appellate court · Acquittal.",
-  "w": "The court found choking or death very difficult to foresee and no breach of a criminal duty of care in failing to check here. It reversed the conviction without deciding the disputed cause of death.",
+  "v": [
+   [
+    "Trial court",
+    "A fine of ¥200,000"
+   ],
+   [
+    "Appellate court",
+    "Trial judgment overturned; not guilty"
+   ]
+  ],
+  "s": "",
+  "w": "The appellate court said it was not easy for the defendant to learn of the change, and that the chance of foreseeing the resident’s death was quite low. It held that not checking before serving was not carelessness serious enough to be a crime and overturned the trial court’s conviction. It did not decide what had caused the death.",
   "q": [
-   "How should the danger foreseeable at that moment be assessed?",
-   "What could make a change in snack requirements visible to the person serving food just before handing it out?"
+   "How can the danger that could be foreseen at the time be judged without using what became known later?",
+   "What could be changed so that the person serving snacks notices a change just before handing them out?"
   ],
   "n": "Death / Care"
  },
  "T01": {
   "t": "Tattooing and medical practice",
   "p": [
-   "Does a health risk alone determine whether something is medical practice? The purpose of the work mattered.",
-   "A tattoo artist carried out work at clients’ request without a medical license. Prosecutors pointed to possible health risks. After the lower courts reached different conclusions, the Supreme Court considered how tattoos are applied, why people seek them and how society understands the practice."
+   "The defendant, a tattoo artist without a medical license, tattooed customers at their request. The defendant was charged under the Medical Practitioners Act with practicing medicine without being a doctor.",
+   "Prosecutors said that tattooing carries a risk of harming people’s health. The trial and appellate courts reached different conclusions. The question was whether a health risk alone makes something an act that only doctors may do. The Supreme Court considered not only how tattoos are done but also why people get them and how society sees them."
   ],
-  "v": "Trial court · A ¥150,000 fine. Appellate court · Acquittal. Supreme Court · Prosecution appeal dismissed.",
-  "w": "The Supreme Court held that this decorative or expressive work requested by clients fell outside medical care and health guidance. It dismissed the prosecution’s appeal and upheld the acquittal.",
+  "v": [
+   [
+    "Trial court",
+    "A fine of ¥150,000"
+   ],
+   [
+    "Appellate court",
+    "Not guilty"
+   ],
+   [
+    "Supreme Court",
+    "The prosecution’s appeal was dismissed"
+   ]
+  ],
+  "s": "",
+  "w": "The Supreme Court held that tattooing people at their request, for decoration or expression, is not medical care or health guidance. It dismissed the prosecution’s appeal and upheld the appellate court’s acquittal.",
   "q": [
-   "Which activities should be reserved for physicians?",
-   "If the same technique can serve different purposes, what would help determine whether it amounts to medical practice?"
+   "How should we decide what only doctors are allowed to do?",
+   "What rules and knowledge are needed to protect the health of both tattoo artists and their customers?"
   ],
   "n": ""
  }
