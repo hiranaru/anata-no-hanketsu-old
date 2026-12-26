@@ -304,7 +304,7 @@ window.LIBRARY_TEXT = {
     "18 years in prison"
    ],
    [
-    "Second appellate hearing",
+    "Appeal after remand",
     "Appeal dismissed"
    ]
   ],
@@ -403,7 +403,7 @@ window.LIBRARY_TEXT = {
  "16": {
   "t": "Violence within a shared home",
   "p": [
-   "The defendant stabbed to death a partner with whom the defendant had lived for a long time. The court found that for many years the partner had made the defendant obey.",
+   "The defendant stabbed to death a partner with whom the defendant had lived for about two years. The court found that during that time the partner had used violence and abusive language and kept the defendant under control.",
    "The defendant said the partner had agreed to be killed, but the court did not accept this. It recognized that illness had weakened the defendant’s self-control, yet found full criminal responsibility. The question was how the illness should count, both for responsibility and for the length of the sentence."
   ],
   "v": [
@@ -413,10 +413,10 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "From the way the partner was stabbed, the court found a strong intent to kill. It also considered the strain of having been made to obey for many years and the effects of the illness when setting the sentence.",
+  "w": "From the way the partner was stabbed, the court found a strong intent to kill. When setting the sentence, it also considered the strain of living under violence and abuse and the effects of the illness.",
   "q": [
-   "When a killing happens within a long relationship, how far back should a court look?",
-   "How can people nearby notice that someone has long been made to obey a partner?"
+   "When a killing happens within a violent relationship, how far back should a court look?",
+   "How can people nearby notice that someone is living with a partner’s violence or abuse?"
   ],
   "n": "Death / Violence or confinement"
  },
@@ -849,7 +849,7 @@ window.LIBRARY_TEXT = {
     "A new appellate hearing was ordered"
    ],
    [
-    "Second appellate hearing",
+    "Appeal after remand",
     "2 years and 6 months in prison"
    ]
   ],
@@ -885,7 +885,7 @@ window.LIBRARY_TEXT = {
   "t": "Two attacks at night",
   "p": [
    "Within about three weeks, the defendant attacked two people with a knife in separate incidents on the street at night. Neither had any connection with the defendant.",
-   "The court found that the defendant had targeted them to vent personal frustration. Both were injured, and either could have died."
+   "The defendant denied being the attacker. The court examined the DNA type of blood in the defendant’s car, fingerprints on a bicycle found near one scene and a confession made during the investigation, among other evidence, and found that the defendant had carried out both attacks to vent personal frustration. Both victims were injured, and either could have died."
   ],
   "v": [
    [
@@ -894,7 +894,7 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court found the defendant guilty of attempted murder in both cases. It stressed that the defendant had taken personal frustration out on strangers and repeated attacks that could have been fatal.",
+  "w": "The court found that the defendant carried out both attacks. For the first, it relied on evidence including the DNA type of blood in the defendant’s car; for the second, on the similar method and fingerprints on a bicycle found nearby, among other things. It stressed that the defendant had taken personal frustration out on strangers and repeated attacks that could have been fatal.",
   "q": [
    "How can people be warned of the danger without blaming those who were attacked?",
    "When someone notices signs that may lead to violence, whom should they tell to protect the people who may be targeted?"
@@ -905,7 +905,7 @@ window.LIBRARY_TEXT = {
   "t": "An organization’s money",
   "p": [
    "The defendant, who headed an organization that runs childcare centers, moved ¥251 million out of its accounts and took it.",
-   "The defendant later reached a settlement with the organization: a payment of ¥26 million, with the rest to be repaid monthly. The organization, although it was the victim, asked for a lighter sentence. The question was how the settlement and this request should affect the sentence."
+   "The defendant later reached a settlement with the organization: a payment of ¥26 million, plus ¥30,000 every month. The organization, although it was the victim, asked for a lighter sentence. The question was how the settlement and this request should affect the sentence."
   ],
   "v": [
    [
@@ -1232,8 +1232,8 @@ window.LIBRARY_TEXT = {
  "08": {
   "t": "A death amid growing care needs",
   "p": [
-   "A wife who was caring for her husband killed him. His condition had suddenly worsened, and she had to care for him at night as well.",
-   "She felt driven into a corner by the thought that the care would go on and on. The court examined both how hard the caregiving had been and whether she could have asked people around her for help. After the killing, her family promised to support her."
+   "A wife who was caring for her husband killed him. His dementia had suddenly worsened. He had wandered outside in the middle of the night, and the burden of care had grown. She herself had a physical disability caused by illness.",
+   "She felt driven into a corner by the thought that the care would go on and on. The court said that, besides the hardship of caregiving, a dislike of her husband that had built up over the marriage also lay behind the killing. It then examined whether she could have asked people around her for help. After the killing, her family promised to support her."
   ],
   "v": [
    [
@@ -1242,10 +1242,10 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court stressed that she did not stop even though her husband resisted. It also considered that the burden of care had grown and that her family would be able to support her from now on.",
+  "w": "The court stressed that she did not stop even though her husband resisted. It also said that, partly out of a long-held dislike of him, she had not looked hard enough for other options. On the other side, it considered that the burden of care had grown and that her family would be able to support her from now on.",
   "q": [
    "How would you weigh the long burden of care and what she did just before the killing?",
-   "When care becomes necessary at night too, what can support services do before the family applies for help?"
+   "When the burden of care suddenly grows, what can support services do before the family applies for help?"
   ],
   "n": "Death / Violence or confinement"
  },
@@ -1312,8 +1312,8 @@ window.LIBRARY_TEXT = {
  "94": {
   "t": "A resident and a care worker",
   "p": [
-   "The defendant, who worked at a care facility, killed a resident in the defendant’s care. The defendant had been struggling with how to care for the resident and had consulted supervisors and colleagues, but the facility had done nothing.",
-   "After using violence against the resident, the defendant went to another room, then came back and used violence again. The court examined both the facility’s response and whether the defendant could have acted differently on the spot."
+   "The defendant, who worked at a care facility, killed a resident in the defendant’s care. The defendant was troubled by the way the resident repeatedly behaved toward the defendant alone, and had consulted supervisors and colleagues, but the facility had done nothing.",
+   "After using violence against the resident, the defendant went to another room to get something, came back and used violence again. The court examined both the facility’s failure to respond and whether the defendant could have acted differently on the spot."
   ],
   "v": [
    [
@@ -1588,7 +1588,7 @@ window.LIBRARY_TEXT = {
   "t": "An explosion at a home",
   "p": [
    "The defendant set off an explosive at the home of a former classmate’s parents. The defendant also kept several other explosives at a different place.",
-   "The defense said that bullying by this classmate at school lay behind it. The people put in danger were the classmate’s parents. The court considered how to treat this claim when deciding the sentence."
+   "The defense said that bullying by this classmate at school lay behind it. The court did not find that there had been serious bullying. The people put in danger were the classmate’s parents, whom the defendant had never met."
   ],
   "v": [
    [
@@ -1597,7 +1597,7 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court said that even if there had been bullying, it could not justify putting the family in danger. It considered both the danger of the explosion and the danger of keeping other explosives.",
+  "w": "The court did not find that there had been serious bullying. It said that even if things had happened as the defendant claimed, that could not justify an attempt on anyone’s life. It considered both the danger of the explosion and the danger of keeping other explosives.",
   "q": [
    "What would show who was put in danger by the explosion, and how much?",
    "How can we create places where people still hurting from past relationships can talk before they harm anyone?"
@@ -1864,7 +1864,7 @@ window.LIBRARY_TEXT = {
     "A new appellate hearing was ordered"
    ],
    [
-    "Second appellate hearing",
+    "Appeal after remand",
     "Appeal dismissed; the 11-year sentence from trial stands"
    ]
   ],
@@ -1948,7 +1948,7 @@ window.LIBRARY_TEXT = {
   "t": "Violence after a relationship ended",
   "p": [
    "The defendant killed a former partner in the street. The defendant was under an order not to stalk this person.",
-   "The victim had consulted the police about the defendant’s earlier behavior. About a month and a half after the order was issued, the defendant chased the victim in the street and went on attacking even after the victim fell. The victim had asked for help and an order had been issued, but the victim was still not kept safe."
+   "The victim had consulted the police about the defendant’s earlier behavior. About a month and a half after the order was issued, the defendant chased the victim in the street and went on attacking even after the victim fell. The court did not find it proven that the defendant had been lying in wait. The victim had asked for help and an order had been issued, but the victim was still not kept safe."
   ],
   "v": [
    [
@@ -2052,7 +2052,7 @@ window.LIBRARY_TEXT = {
   "t": "Fire near a home",
   "p": [
    "Late at night, in an area where houses stood close together, the defendant lit a fire right next to a house. As the defendant kept adding things that burn, the fire grew, spread to the house and killed two residents.",
-   "The court did not find that the defendant had meant to burn the house from the start. It looked separately at when the fire was first lit and when it was made bigger, and considered how far the defendant understood the danger of its spreading."
+   "The court considered where the defendant lit the fire and how the defendant fed it to decide whether the defendant knew it could spread to the house. It did not find that the defendant had intended from the outset to burn the house down."
   ],
   "v": [
    [
@@ -2061,7 +2061,7 @@ window.LIBRARY_TEXT = {
    ]
   ],
   "s": "",
-  "w": "The court found that, while making the fire bigger, the defendant went on even though aware that it might spread to the house, and convicted for arson. It stressed the danger of the fire spreading and the two deaths. The sentence also covers burning waste and taking bicycles that had left their owners’ possession.",
+  "w": "The court found the defendant guilty of arson because the defendant was aware that the fire might spread to the house. It attributed the two deaths to gross negligence. The sentence also covered unlawful waste burning and taking bicycles that were no longer in their owners’ possession.",
   "q": [
    "How far could the defendant foresee the danger of the fire spreading to the house?",
    "What would help someone who sees a fire near homes report it without hesitation?"

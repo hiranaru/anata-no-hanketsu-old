@@ -129,7 +129,7 @@ const BASIS = L('この裁判で裁判所が認めたことをもとに、判決
 /* 決めた文字の前でだけ折り返す */
 const ph = (t, at) => { if (EN) return esc(t); const i = t.indexOf(at); return i < 1 ? esc(t) : `<span class="ph">${esc(t.slice(0, i))}</span><span class="ph">${esc(t.slice(i))}</span>`; };
 /* 求刑。どの裁判で求めた刑かを添える。判決文に書かれていない時は、どこで確かめたかも書く */
-const via = c => c.via === 'lawfirm' ? L('（法律事務所の記事で確認）', ' (from an article on a law firm’s website)') : '';
+const via = c => c.via === 'lawfirm' ? L('（法律事務所の記事で確認）', ' (from an article on a law firm’s website)') : c.via === 'news' ? L('（報道で確認）', ' (from news reports)') : '';
 const req = c => c.request || L('未確認', 'Not confirmed');
 const reqNote = c => { const again = c.sk === 'remand';
   if (!c.request) return L('求刑を確認できていません。', 'We have not confirmed what prosecutors asked for.');

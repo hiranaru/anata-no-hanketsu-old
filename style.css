@@ -54,6 +54,7 @@ section+section{margin-top:48px}
 :lang(en) .pick button,:lang(en) .yr{font-size:1rem;line-height:1.25}
 :lang(en) .tri>span{grid-template-columns:7.8em minmax(0,1fr)}
 :lang(en) .record>div{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}
+@media(max-width:340px){:lang(en) .record>div{grid-template-columns:minmax(0,5fr) minmax(0,11fr);column-gap:12px}}
 :lang(en) .record .b dd{font-size:clamp(1.125rem,5vw,1.375rem)}
 .logo.en{width:min(74vw,340px)}
 .gate .logo.en{width:min(52vw,220px)}
